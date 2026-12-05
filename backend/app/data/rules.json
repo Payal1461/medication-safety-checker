@@ -1,0 +1,51 @@
+[
+  {
+    "id": "DUP-001",
+    "type": "duplicate",
+    "message": "These medicines may share the same active ingredient.",
+    "question": "Do I need both of these medicines?",
+    "source": "Own logic: same active ingredient in more than one medicine"
+  },
+  {
+    "id": "BEERS-ASP-PRIMARY",
+    "type": "age_risk",
+    "ingredients": ["aspirin"],
+    "min_age": 65,
+    "needs": "previous_heart_event",
+    "fire_if": false,
+    "ask": "Any previous heart attack, stroke or stent?",
+    "message": "Aspirin taken only to prevent a first heart problem is often reviewed in older adults.",
+    "question": "Do I still need aspirin, given I have had no heart attack, stroke or stent?",
+    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  },
+  {
+    "id": "BEERS-ANTIHIST1",
+    "type": "age_risk",
+    "classes": ["first_gen_antihistamine"],
+    "min_age": 65,
+    "message": "This type of allergy or cold medicine can cause drowsiness and confusion in older people.",
+    "question": "Is there a safer option than this medicine for my age?",
+    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  },
+  {
+    "id": "BEERS-SULFONYLUREA",
+    "type": "age_risk",
+    "classes": ["sulfonylurea"],
+    "min_age": 65,
+    "message": "Some diabetes medicines of this type can cause low blood sugar in older people.",
+    "question": "Is this diabetes medicine still the right choice for my age?",
+    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  },
+  {
+    "id": "BEERS-NSAID-CHRONIC",
+    "type": "age_risk",
+    "classes": ["oral_nsaid"],
+    "min_age": 65,
+    "needs": "taking_regularly",
+    "fire_if": true,
+    "ask": "Do you take your pain medicine (like ibuprofen) regularly, for more than 2 weeks?",
+    "message": "Pain medicines of this type are often reviewed in older people when taken regularly.",
+    "question": "Are the dose and duration of this pain medicine right for me?",
+    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  }
+]

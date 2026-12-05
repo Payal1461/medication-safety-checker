@@ -1,0 +1,6 @@
+{
+  "_comment": "SAMPLE groupings. Verify every member against the AGS Beers 2023 tables before relying on them.",
+  "oral_nsaid": ["ibuprofen", "diclofenac", "naproxen"],
+  "sulfonylurea": ["glimepiride", "glibenclamide", "gliclazide", "glipizide"],
+  "first_gen_antihistamine": ["chlorpheniramine", "diphenhydramine", "promethazine", "hydroxyzine"]
+}

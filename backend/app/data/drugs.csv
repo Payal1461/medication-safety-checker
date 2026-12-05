@@ -1,0 +1,20 @@
+name,type,ingredients,source_note
+dolo 650,brand,paracetamol,SAMPLE - verify against the medicine strip
+crocin,brand,paracetamol,SAMPLE - verify against the medicine strip
+combiflam,brand,ibuprofen;paracetamol,SAMPLE - verify against the medicine strip
+ecosprin 75,brand,aspirin,SAMPLE - verify against the medicine strip
+brufen,brand,ibuprofen,SAMPLE - verify against the medicine strip
+amaryl,brand,glimepiride,SAMPLE - verify against the medicine strip
+paracetamol,generic,paracetamol,generic name
+ibuprofen,generic,ibuprofen,generic name
+diclofenac,generic,diclofenac,generic name
+naproxen,generic,naproxen,generic name
+aspirin,generic,aspirin,generic name
+glimepiride,generic,glimepiride,generic name
+glibenclamide,generic,glibenclamide,generic name
+gliclazide,generic,gliclazide,generic name
+glipizide,generic,glipizide,generic name
+chlorpheniramine,generic,chlorpheniramine,generic name
+diphenhydramine,generic,diphenhydramine,generic name
+promethazine,generic,promethazine,generic name
+hydroxyzine,generic,hydroxyzine,generic name
