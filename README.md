@@ -7,7 +7,6 @@ questions to ask the doctor.
 **It is a screening aid only. It does not diagnose, prescribe, or tell anyone to stop a medicine.
 No personal health data is stored.**
 
-Built for the SciX India Hackathon (Pharma, software).
 
 ## How it works
 
