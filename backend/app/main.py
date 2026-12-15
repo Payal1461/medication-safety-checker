@@ -4,11 +4,11 @@ from pydantic import BaseModel, Field
 
 from . import engine
 
-app = FastAPI(title="Medication Safety Checker API", version="0.1.0")
+app = FastAPI(title="Medication Safety Checker API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],  # React dev servers
+    allow_origins=["http://localhost:5173", "http://localhost:3000"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -20,10 +20,12 @@ class NormalizeRequest(BaseModel):
 
 class QuestionsRequest(NormalizeRequest):
     age: int = Field(ge=0, le=120)
+    conditions: list[str] = []
+    answers: dict[str, bool] = {}
 
 
 class CheckRequest(QuestionsRequest):
-    answers: dict[str, bool] = {}
+    pass
 
 
 @app.get("/health")
@@ -31,22 +33,32 @@ def health():
     return {"status": "ok"}
 
 
+@app.get("/conditions")
+def conditions():
+    """Tick-list of conditions the rules can use."""
+    return {"conditions": engine.conditions_list()}
+
+
+@app.get("/coverage")
+def coverage():
+    """How many STOPP/START criteria are implemented, verified and not assessable."""
+    return engine.coverage()
+
+
 @app.post("/normalize")
 def normalize(req: NormalizeRequest):
-    """Step 1: show the user what each medicine was matched to (they confirm fuzzy matches)."""
     return {"medicines": engine.normalize(req.medicines)}
 
 
 @app.post("/questions")
 def questions(req: QuestionsRequest):
-    """Step 2: which follow-up questions are needed for THESE medicines."""
-    return {"questions": engine.required_questions(engine.normalize(req.medicines), req.age)}
+    normalized = engine.normalize(req.medicines)
+    return {"questions": engine.required_questions(normalized, req.age, req.conditions, req.answers)}
 
 
 @app.post("/check")
 def check(req: CheckRequest):
-    """Step 3: run the rules and return the report."""
     normalized = engine.normalize(req.medicines)
-    report = engine.run_checks(normalized, req.age, req.answers)
+    report = engine.run_checks(normalized, req.age, req.answers, req.conditions)
     report["medicines"] = normalized
     return report
