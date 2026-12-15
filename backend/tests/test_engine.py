@@ -1,58 +1,114 @@
-from app import engine
+"""Engine tests. They check that the engine implements each rule as written (developer tests).
+They are NOT clinical validation: that needs pharmacist-labelled prescriptions (see evaluation/)."""
 from fastapi.testclient import TestClient
+
+from app import engine
 from app.main import app
 
 client = TestClient(app)
 
 
-def types(report):
+def check(meds, age=72, answers=None, conditions=None):
+    return engine.run_checks(engine.normalize(meds), age, answers or {}, conditions or [])
+
+
+def ids(report):
     return [f["rule_id"] for f in report["flags"]]
 
 
-def test_exact_and_fuzzy_match():
+# ---- names ----
+def test_brand_generic_typo_and_noise():
     assert engine.normalize_one("Combiflam")["ingredients"] == ["ibuprofen", "paracetamol"]
+    assert engine.normalize_one("Ecosprin 75 mg tab")["ingredients"] == ["aspirin"]
     fuzzy = engine.normalize_one("Ecosprn 75")
     assert fuzzy["match_type"] == "fuzzy" and fuzzy["ingredients"] == ["aspirin"]
     assert engine.normalize_one("zzzxxyy")["match_type"] == "unknown"
 
 
-def test_duplicate_paracetamol():
-    n = engine.normalize(["Dolo 650", "Combiflam"])
-    assert "DUP-001" in types(engine.run_checks(n, 72, {}))
+# ---- core rule types ----
+def test_ingredient_duplicate():
+    assert "DUP-001" in ids(check(["Dolo 650", "Combiflam"]))
 
 
-def test_aspirin_fires_only_without_heart_event():
-    n = engine.normalize(["Ecosprin 75"])
-    assert "BEERS-ASP-PRIMARY" in types(engine.run_checks(n, 72, {"previous_heart_event": False}))
-    assert "BEERS-ASP-PRIMARY" not in types(engine.run_checks(n, 72, {"previous_heart_event": True}))
+def test_interaction_pair_and_single_combination_product():
+    assert "STOPP-B3" in ids(check(["Metolar", "Calaptin"]))
+    assert "STOPP-B3" not in ids(check(["Metolar"]))
+    assert "STOPP-C10" in ids(check(["Brufen", "Warfarin"]))
 
 
-def test_missing_answer_is_not_assessed_not_guessed():
-    n = engine.normalize(["Ecosprin 75"])
-    report = engine.run_checks(n, 72, {})
-    assert "BEERS-ASP-PRIMARY" not in types(report)
-    assert report["not_assessed"][0]["rule_id"] == "BEERS-ASP-PRIMARY"
+def test_age_threshold():
+    assert "STOPP-D24" in ids(check(["Avil"], age=70))
+    assert ids(check(["Avil"], age=60)) == []
 
 
-def test_age_below_threshold_skips_age_rules():
-    n = engine.normalize(["glimepiride"])
-    assert engine.run_checks(n, 50, {})["flags"] == []
-    assert "BEERS-SULFONYLUREA" in types(engine.run_checks(n, 70, {}))
+def test_answer_gates_the_flag_and_missing_answer_is_not_guessed():
+    assert "STOPP-C16" in ids(check(["Ecosprin 75"], answers={"has_vascular_disease": False}))
+    assert "STOPP-C16" not in ids(check(["Ecosprin 75"], answers={"has_vascular_disease": True}))
+    r = check(["Ecosprin 75"])
+    assert "STOPP-C16" not in ids(r)
+    assert any(x["rule_id"] == "STOPP-C16" for x in r["not_assessed"])
 
 
-def test_questions_depend_on_medicines():
-    q = engine.required_questions(engine.normalize(["Dolo 650"]), 72)
-    assert q == []
-    keys = [x["key"] for x in engine.required_questions(engine.normalize(["Ecosprin 75", "Brufen"]), 72)]
-    assert set(keys) == {"previous_heart_event", "taking_regularly"}
+def test_condition_gate_and_skipped_report():
+    assert "STOPP-J2" in ids(check(["Actos"], conditions=["heart_failure"]))
+    assert "STOPP-J2" not in ids(check(["Actos"], conditions=["diabetes"]))
+    r = check(["Actos"])
+    assert "STOPP-J2" in r["checks_needing_conditions"] and "STOPP-J2" not in ids(r)
 
 
-def test_api_flow():
-    body = {"age": 72, "medicines": ["Dolo 650", "Combiflam", "Ecosprin 75"],
-            "answers": {"previous_heart_event": False, "taking_regularly": True}}
+def test_condition_exclusion():
+    base = dict(answers={"dual_antiplatelet_over_4_weeks": True})
+    assert "STOPP-C3" in ids(check(["Ecosprin 75", "Clopilet"], conditions=["previous_stroke"], **base))
+    assert "STOPP-C3" not in ids(check(["Ecosprin 75", "Clopilet"], conditions=["previous_stroke", "coronary_stent"], **base))
+
+
+def test_missing_medicine_rules():
+    assert "START-F3" in ids(check(["Brufen"]))
+    assert "START-F3" not in ids(check(["Brufen", "Pan 40"]))
+    assert "START-B2" in ids(check(["Dolo 650"], conditions=["vascular_disease"]))
+    assert "START-B2" not in ids(check(["Atorva"], conditions=["vascular_disease"]))
+
+
+def test_missing_all_reports_what_is_absent():
+    r = check(["Wysolone", "Fosamax"], answers={"steroid_long_term": True})
+    f = [x for x in r["flags"] if x["rule_id"] == "START-H2"]
+    assert f and "vitamin d" in f[0]["message"] and "bisphosphonate" not in f[0]["message"]
+
+
+def test_absence_logic_on_stopp_rules():
+    assert "STOPP-C7" in ids(check(["Clopilet"], conditions=["atrial_fibrillation"]))
+    assert "STOPP-C7" not in ids(check(["Clopilet", "Eliquis"], conditions=["atrial_fibrillation"]))
+
+
+def test_class_level_duplicate_and_anticholinergic_burden():
+    assert "STOPP-A3" in ids(check(["Brufen", "Voveran"], answers={"taken_daily": True}))
+    assert "STOPP-A3" not in ids(check(["Brufen", "Combiflam"], answers={"taken_daily": True}))
+    assert "STOPP-M1" in ids(check(["Avil", "Oxytol"]))
+    assert "STOPP-M1" not in ids(check(["Avil"]))
+
+
+def test_not_assessable_never_fires_and_coverage_is_honest():
+    na = {r["id"] for r in engine.RULES if r["category"] == "not_assessable"}
+    r = check(["Digoxin", "Glycomet", "Lasix"], conditions=["heart_failure"])
+    assert not (set(ids(r)) & na)
+    cov = engine.coverage()
+    assert cov["assessable"] + len(cov["not_assessable"]) == cov["total_rules"]
+    assert cov["by_status"].get("verified", 0) == 0     # nothing is verified until a pharmacist signs off
+
+
+def test_prototype_notice_while_unverified():
+    assert check(["Ecosprin 75"], answers={"has_vascular_disease": False})["prototype_notice"]
+
+
+# ---- API ----
+def test_api_flow_questions_then_check():
+    body = {"age": 72, "medicines": ["Dolo 650", "Combiflam", "Ecosprin 75"]}
+    qs = client.post("/questions", json=body).json()["questions"]
+    keys = {q["key"] for q in qs}
+    assert {"has_vascular_disease", "aspirin_high_dose_long_term"} <= keys
+    body["answers"] = {k: False for k in keys}
     r = client.post("/check", json=body)
-    assert r.status_code == 200
-    ids = [f["rule_id"] for f in r.json()["flags"]]
-    assert {"DUP-001", "BEERS-ASP-PRIMARY", "BEERS-NSAID-CHRONIC"} <= set(ids)
-    assert "disclaimer" in r.json()
+    assert r.status_code == 200 and "STOPP-C16" in ids(r.json())
     assert client.post("/check", json={"age": 72, "medicines": []}).status_code == 422
+    assert len(client.get("/conditions").json()["conditions"]) > 50
+    assert client.get("/coverage").json()["assessable"] > 100
