@@ -1,6 +1,579 @@
 {
-  "_comment": "SAMPLE groupings. Verify every member against the AGS Beers 2023 tables before relying on them.",
-  "oral_nsaid": ["ibuprofen", "diclofenac", "naproxen"],
-  "sulfonylurea": ["glimepiride", "glibenclamide", "gliclazide", "glipizide"],
-  "first_gen_antihistamine": ["chlorpheniramine", "diphenhydramine", "promethazine", "hydroxyzine"]
+ "_comment": "DRAFT class memberships. A pharmacist must confirm every list.",
+ "beta_blocker": [
+  "atenolol",
+  "metoprolol",
+  "bisoprolol",
+  "carvedilol",
+  "propranolol",
+  "nebivolol",
+  "labetalol",
+  "sotalol",
+  "nadolol"
+ ],
+ "non_selective_beta_blocker": [
+  "propranolol",
+  "nadolol",
+  "sotalol",
+  "carvedilol",
+  "labetalol"
+ ],
+ "calcium_channel_blocker": [
+  "amlodipine",
+  "nifedipine",
+  "felodipine",
+  "cilnidipine",
+  "lercanidipine",
+  "verapamil",
+  "diltiazem"
+ ],
+ "loop_diuretic": [
+  "furosemide",
+  "torsemide",
+  "bumetanide"
+ ],
+ "thiazide_diuretic": [
+  "hydrochlorothiazide",
+  "chlorthalidone",
+  "indapamide",
+  "metolazone"
+ ],
+ "centrally_acting_antihypertensive": [
+  "methyldopa",
+  "clonidine",
+  "moxonidine",
+  "rilmenidine",
+  "guanfacine"
+ ],
+ "ace_inhibitor": [
+  "enalapril",
+  "ramipril",
+  "lisinopril",
+  "perindopril",
+  "captopril",
+  "benazepril",
+  "fosinopril",
+  "quinapril"
+ ],
+ "arb": [
+  "losartan",
+  "telmisartan",
+  "olmesartan",
+  "valsartan",
+  "candesartan",
+  "irbesartan",
+  "azilsartan"
+ ],
+ "aldosterone_antagonist": [
+  "spironolactone",
+  "eplerenone"
+ ],
+ "potassium_sparing_diuretic": [
+  "amiloride",
+  "triamterene"
+ ],
+ "alpha_blocker_antihypertensive": [
+  "doxazosin",
+  "terazosin",
+  "prazosin"
+ ],
+ "antihypertensive": [
+  "beta_blocker",
+  "calcium_channel_blocker",
+  "loop_diuretic",
+  "thiazide_diuretic",
+  "centrally_acting_antihypertensive",
+  "ace_inhibitor",
+  "arb",
+  "aldosterone_antagonist",
+  "alpha_blocker_antihypertensive"
+ ],
+ "pde5_inhibitor": [
+  "sildenafil",
+  "tadalafil",
+  "vardenafil",
+  "avanafil"
+ ],
+ "nitrate": [
+  "isosorbide_mononitrate",
+  "isosorbide_dinitrate",
+  "glyceryl_trinitrate"
+ ],
+ "nsaid": [
+  "ibuprofen",
+  "diclofenac",
+  "naproxen",
+  "aceclofenac",
+  "nimesulide",
+  "piroxicam",
+  "ketorolac",
+  "indomethacin",
+  "mefenamic_acid",
+  "etoricoxib",
+  "celecoxib",
+  "meloxicam"
+ ],
+ "nsaid_non_cox2": [
+  "ibuprofen",
+  "diclofenac",
+  "naproxen",
+  "aceclofenac",
+  "nimesulide",
+  "piroxicam",
+  "ketorolac",
+  "indomethacin",
+  "mefenamic_acid",
+  "meloxicam"
+ ],
+ "systemic_corticosteroid": [
+  "prednisolone",
+  "prednisone",
+  "methylprednisolone",
+  "dexamethasone",
+  "deflazacort",
+  "hydrocortisone",
+  "betamethasone"
+ ],
+ "statin": [
+  "atorvastatin",
+  "rosuvastatin",
+  "simvastatin",
+  "pravastatin",
+  "pitavastatin",
+  "lovastatin"
+ ],
+ "antiplatelet": [
+  "aspirin",
+  "clopidogrel",
+  "prasugrel",
+  "ticagrelor",
+  "ticlopidine",
+  "dipyridamole"
+ ],
+ "vitamin_k_antagonist": [
+  "warfarin",
+  "acenocoumarol"
+ ],
+ "factor_xa_inhibitor": [
+  "rivaroxaban",
+  "apixaban",
+  "edoxaban"
+ ],
+ "anticoagulant": [
+  "vitamin_k_antagonist",
+  "dabigatran",
+  "factor_xa_inhibitor"
+ ],
+ "macrolide": [
+  "azithromycin",
+  "clarithromycin",
+  "erythromycin",
+  "roxithromycin"
+ ],
+ "p_gp_inhibitor": [
+  "amiodarone",
+  "carvedilol",
+  "ciclosporin",
+  "dronedarone",
+  "itraconazole",
+  "ketoconazole",
+  "macrolide",
+  "quinine",
+  "ranolazine",
+  "tamoxifen",
+  "ticagrelor",
+  "verapamil"
+ ],
+ "ssri": [
+  "fluoxetine",
+  "sertraline",
+  "paroxetine",
+  "citalopram",
+  "escitalopram",
+  "fluvoxamine"
+ ],
+ "snri": [
+  "venlafaxine",
+  "desvenlafaxine",
+  "duloxetine"
+ ],
+ "tca": [
+  "amitriptyline",
+  "nortriptyline",
+  "imipramine",
+  "clomipramine",
+  "doxepin",
+  "dosulepin"
+ ],
+ "antidepressant": [
+  "ssri",
+  "snri",
+  "tca",
+  "mirtazapine",
+  "bupropion",
+  "trazodone",
+  "vortioxetine",
+  "agomelatine"
+ ],
+ "non_tca_antidepressant": [
+  "ssri",
+  "snri",
+  "mirtazapine",
+  "bupropion",
+  "trazodone",
+  "vortioxetine",
+  "agomelatine"
+ ],
+ "antipsychotic": [
+  "haloperidol",
+  "risperidone",
+  "olanzapine",
+  "quetiapine",
+  "clozapine",
+  "aripiprazole",
+  "chlorpromazine",
+  "trifluoperazine",
+  "amisulpride",
+  "sulpiride",
+  "lurasidone",
+  "paliperidone",
+  "flupentixol",
+  "fluphenazine",
+  "thioridazine"
+ ],
+ "antipsychotic_anticholinergic": [
+  "chlorpromazine",
+  "clozapine",
+  "olanzapine",
+  "flupentixol",
+  "fluphenazine",
+  "thioridazine"
+ ],
+ "antipsychotic_except_clozapine_quetiapine": [
+  "haloperidol",
+  "risperidone",
+  "olanzapine",
+  "aripiprazole",
+  "chlorpromazine",
+  "trifluoperazine",
+  "amisulpride",
+  "sulpiride",
+  "lurasidone",
+  "paliperidone",
+  "flupentixol",
+  "fluphenazine",
+  "thioridazine"
+ ],
+ "benzodiazepine": [
+  "alprazolam",
+  "clonazepam",
+  "diazepam",
+  "lorazepam",
+  "chlordiazepoxide",
+  "nitrazepam",
+  "oxazepam",
+  "clobazam",
+  "midazolam",
+  "temazepam"
+ ],
+ "z_drug": [
+  "zolpidem",
+  "zopiclone",
+  "eszopiclone",
+  "zaleplon"
+ ],
+ "first_generation_antihistamine": [
+  "chlorpheniramine",
+  "diphenhydramine",
+  "promethazine",
+  "hydroxyzine",
+  "pheniramine",
+  "cyproheptadine",
+  "dimenhydrinate",
+  "meclizine",
+  "doxylamine",
+  "triprolidine",
+  "brompheniramine"
+ ],
+ "systemic_antimuscarinic": [
+  "oxybutynin",
+  "tolterodine",
+  "trospium",
+  "solifenacin",
+  "darifenacin",
+  "fesoterodine"
+ ],
+ "potent_anticholinergic": [
+  "tca",
+  "chlorpromazine",
+  "clozapine",
+  "thioridazine",
+  "first_generation_antihistamine",
+  "systemic_antimuscarinic",
+  "hyoscine",
+  "procyclidine",
+  "benztropine",
+  "tizanidine",
+  "trihexyphenidyl"
+ ],
+ "anticholinergic_burden_drugs": [
+  "systemic_antimuscarinic",
+  "tca",
+  "first_generation_antihistamine",
+  "antipsychotic",
+  "hyoscine",
+  "dicyclomine",
+  "flavoxate"
+ ],
+ "anticholinergic_antiparkinson": [
+  "biperiden",
+  "orphenadrine",
+  "procyclidine",
+  "trihexyphenidyl"
+ ],
+ "acetylcholinesterase_inhibitor": [
+  "donepezil",
+  "rivastigmine",
+  "galantamine"
+ ],
+ "nootropic": [
+  "piracetam",
+  "aniracetam",
+  "ginkgo_biloba",
+  "phosphatidylserine",
+  "modafinil",
+  "omega_3",
+  "panax_ginseng",
+  "creatine"
+ ],
+ "dopamine_agonist": [
+  "pramipexole",
+  "ropinirole",
+  "rotigotine",
+  "bromocriptine"
+ ],
+ "opioid": [
+  "morphine",
+  "tramadol",
+  "codeine",
+  "fentanyl",
+  "buprenorphine",
+  "oxycodone",
+  "tapentadol",
+  "pethidine",
+  "methadone",
+  "pentazocine",
+  "dihydrocodeine"
+ ],
+ "oral_iron": [
+  "ferrous_sulphate",
+  "ferrous_fumarate",
+  "ferrous_ascorbate",
+  "ferrous_bisglycinate",
+  "ferrous_gluconate",
+  "carbonyl_iron",
+  "iron_polymaltose",
+  "ferric_ammonium_citrate"
+ ],
+ "constipating_drug": [
+  "systemic_antimuscarinic",
+  "oral_iron",
+  "opioid",
+  "verapamil",
+  "aluminium_hydroxide"
+ ],
+ "laxative": [
+  "lactulose",
+  "macrogol",
+  "bisacodyl",
+  "senna",
+  "sodium_picosulfate",
+  "liquid_paraffin",
+  "magnesium_hydroxide",
+  "lactitol",
+  "ispaghula",
+  "glycerin"
+ ],
+ "osmotic_laxative": [
+  "lactulose",
+  "macrogol",
+  "lactitol",
+  "sorbitol"
+ ],
+ "fibre_supplement": [
+  "ispaghula",
+  "psyllium",
+  "methylcellulose",
+  "sterculia",
+  "bran"
+ ],
+ "ppi": [
+  "omeprazole",
+  "esomeprazole",
+  "pantoprazole",
+  "rabeprazole",
+  "lansoprazole",
+  "dexrabeprazole",
+  "ilaprazole"
+ ],
+ "h2_blocker": [
+  "famotidine",
+  "ranitidine",
+  "cimetidine",
+  "nizatidine"
+ ],
+ "gabapentinoid": [
+  "gabapentin",
+  "pregabalin"
+ ],
+ "antiepileptic": [
+  "carbamazepine",
+  "oxcarbazepine",
+  "phenytoin",
+  "valproate",
+  "levetiracetam",
+  "lamotrigine",
+  "topiramate",
+  "phenobarbital",
+  "lacosamide"
+ ],
+ "alpha_1_blocker": [
+  "tamsulosin",
+  "silodosin",
+  "alfuzosin",
+  "doxazosin",
+  "terazosin",
+  "prazosin"
+ ],
+ "alpha_1_blocker_except_silodosin": [
+  "tamsulosin",
+  "alfuzosin",
+  "doxazosin",
+  "terazosin",
+  "prazosin"
+ ],
+ "lama": [
+  "tiotropium",
+  "umeclidinium",
+  "aclidinium",
+  "glycopyrronium"
+ ],
+ "laba": [
+  "formoterol",
+  "salmeterol",
+  "indacaterol",
+  "olodaterol",
+  "vilanterol",
+  "bambuterol"
+ ],
+ "inhaled_corticosteroid": [
+  "budesonide_inhaled",
+  "beclometasone_inhaled",
+  "fluticasone_inhaled",
+  "ciclesonide_inhaled",
+  "mometasone_inhaled"
+ ],
+ "thiazolidinedione": [
+  "pioglitazone",
+  "rosiglitazone"
+ ],
+ "sglt2_inhibitor": [
+  "dapagliflozin",
+  "empagliflozin",
+  "canagliflozin",
+  "ertugliflozin"
+ ],
+ "long_half_life_sulfonylurea": [
+  "glibenclamide",
+  "chlorpropamide",
+  "glimepiride"
+ ],
+ "systemic_oestrogen": [
+  "estradiol_oral",
+  "estradiol_valerate",
+  "conjugated_oestrogens"
+ ],
+ "vaginal_oestrogen": [
+  "estradiol_vaginal",
+  "estriol_vaginal",
+  "promestriene"
+ ],
+ "progestogen": [
+  "norethisterone",
+  "medroxyprogesterone",
+  "dydrogesterone",
+  "progesterone"
+ ],
+ "systemic_androgen": [
+  "testosterone"
+ ],
+ "dmard": [
+  "methotrexate",
+  "leflunomide",
+  "sulfasalazine",
+  "hydroxychloroquine",
+  "tofacitinib",
+  "baricitinib"
+ ],
+ "oral_bisphosphonate": [
+  "alendronate",
+  "risedronate",
+  "ibandronate"
+ ],
+ "bisphosphonate": [
+  "oral_bisphosphonate",
+  "zoledronic_acid"
+ ],
+ "anti_resorptive": [
+  "bisphosphonate",
+  "denosumab",
+  "raloxifene"
+ ],
+ "vitamin_d": [
+  "cholecalciferol",
+  "ergocalciferol",
+  "alfacalcidol",
+  "calcitriol"
+ ],
+ "calcium": [
+  "calcium_carbonate",
+  "calcium_citrate"
+ ],
+ "xanthine_oxidase_inhibitor": [
+  "allopurinol",
+  "febuxostat"
+ ],
+ "five_alpha_reductase_inhibitor": [
+  "finasteride",
+  "dutasteride"
+ ],
+ "antibiotic": [
+  "amoxicillin",
+  "clavulanic_acid",
+  "azithromycin",
+  "clarithromycin",
+  "erythromycin",
+  "ciprofloxacin",
+  "levofloxacin",
+  "ofloxacin",
+  "norfloxacin",
+  "cefixime",
+  "cefuroxime",
+  "cefpodoxime",
+  "ceftriaxone",
+  "doxycycline",
+  "cotrimoxazole",
+  "nitrofurantoin",
+  "metronidazole",
+  "linezolid"
+ ],
+ "probiotic": [
+  "bacillus_clausii",
+  "saccharomyces_boulardii",
+  "lactobacillus",
+  "bifidobacterium"
+ ],
+ "topical_lidocaine_patch": [
+  "lidocaine_patch"
+ ]
 }

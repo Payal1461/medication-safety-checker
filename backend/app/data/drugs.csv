@@ -1,20 +1,521 @@
 name,type,ingredients,source_note
-dolo 650,brand,paracetamol,SAMPLE - verify against the medicine strip
-crocin,brand,paracetamol,SAMPLE - verify against the medicine strip
-combiflam,brand,ibuprofen;paracetamol,SAMPLE - verify against the medicine strip
-ecosprin 75,brand,aspirin,SAMPLE - verify against the medicine strip
-brufen,brand,ibuprofen,SAMPLE - verify against the medicine strip
-amaryl,brand,glimepiride,SAMPLE - verify against the medicine strip
-paracetamol,generic,paracetamol,generic name
-ibuprofen,generic,ibuprofen,generic name
-diclofenac,generic,diclofenac,generic name
-naproxen,generic,naproxen,generic name
+aceclofenac,generic,aceclofenac,generic name
+acenocoumarol,generic,acenocoumarol,generic name
+aclidinium,generic,aclidinium,generic name
+agomelatine,generic,agomelatine,generic name
+alendronate,generic,alendronate,generic name
+alfacalcidol,generic,alfacalcidol,generic name
+alfuzosin,generic,alfuzosin,generic name
+allopurinol,generic,allopurinol,generic name
+alprazolam,generic,alprazolam,generic name
+aluminium hydroxide,generic,aluminium_hydroxide,generic name
+amiloride,generic,amiloride,generic name
+amiodarone,generic,amiodarone,generic name
+amisulpride,generic,amisulpride,generic name
+amitriptyline,generic,amitriptyline,generic name
+amlodipine,generic,amlodipine,generic name
+amoxicillin,generic,amoxicillin,generic name
+aniracetam,generic,aniracetam,generic name
+apixaban,generic,apixaban,generic name
+aripiprazole,generic,aripiprazole,generic name
 aspirin,generic,aspirin,generic name
-glimepiride,generic,glimepiride,generic name
-glibenclamide,generic,glibenclamide,generic name
-gliclazide,generic,gliclazide,generic name
-glipizide,generic,glipizide,generic name
+atenolol,generic,atenolol,generic name
+atorvastatin,generic,atorvastatin,generic name
+avanafil,generic,avanafil,generic name
+azilsartan,generic,azilsartan,generic name
+azithromycin,generic,azithromycin,generic name
+bacillus clausii,generic,bacillus_clausii,generic name
+bambuterol,generic,bambuterol,generic name
+baricitinib,generic,baricitinib,generic name
+beclometasone inhaled,generic,beclometasone_inhaled,generic name
+benazepril,generic,benazepril,generic name
+benztropine,generic,benztropine,generic name
+betamethasone,generic,betamethasone,generic name
+bifidobacterium,generic,bifidobacterium,generic name
+biperiden,generic,biperiden,generic name
+bisacodyl,generic,bisacodyl,generic name
+bisoprolol,generic,bisoprolol,generic name
+bran,generic,bran,generic name
+bromocriptine,generic,bromocriptine,generic name
+brompheniramine,generic,brompheniramine,generic name
+budesonide inhaled,generic,budesonide_inhaled,generic name
+bumetanide,generic,bumetanide,generic name
+buprenorphine,generic,buprenorphine,generic name
+bupropion,generic,bupropion,generic name
+calcitriol,generic,calcitriol,generic name
+calcium carbonate,generic,calcium_carbonate,generic name
+calcium citrate,generic,calcium_citrate,generic name
+canagliflozin,generic,canagliflozin,generic name
+candesartan,generic,candesartan,generic name
+captopril,generic,captopril,generic name
+carbamazepine,generic,carbamazepine,generic name
+carbidopa,generic,carbidopa,generic name
+carbonyl iron,generic,carbonyl_iron,generic name
+carvedilol,generic,carvedilol,generic name
+cefixime,generic,cefixime,generic name
+cefpodoxime,generic,cefpodoxime,generic name
+ceftriaxone,generic,ceftriaxone,generic name
+cefuroxime,generic,cefuroxime,generic name
+celecoxib,generic,celecoxib,generic name
+cetirizine,generic,cetirizine,generic name
+chlordiazepoxide,generic,chlordiazepoxide,generic name
 chlorpheniramine,generic,chlorpheniramine,generic name
+chlorpromazine,generic,chlorpromazine,generic name
+chlorpropamide,generic,chlorpropamide,generic name
+chlorthalidone,generic,chlorthalidone,generic name
+cholecalciferol,generic,cholecalciferol,generic name
+ciclesonide inhaled,generic,ciclesonide_inhaled,generic name
+ciclosporin,generic,ciclosporin,generic name
+cilnidipine,generic,cilnidipine,generic name
+cimetidine,generic,cimetidine,generic name
+ciprofloxacin,generic,ciprofloxacin,generic name
+citalopram,generic,citalopram,generic name
+clarithromycin,generic,clarithromycin,generic name
+clavulanic acid,generic,clavulanic_acid,generic name
+clobazam,generic,clobazam,generic name
+clomipramine,generic,clomipramine,generic name
+clonazepam,generic,clonazepam,generic name
+clonidine,generic,clonidine,generic name
+clopidogrel,generic,clopidogrel,generic name
+clozapine,generic,clozapine,generic name
+codeine,generic,codeine,generic name
+colchicine,generic,colchicine,generic name
+conjugated oestrogens,generic,conjugated_oestrogens,generic name
+cotrimoxazole,generic,cotrimoxazole,generic name
+creatine,generic,creatine,generic name
+cyproheptadine,generic,cyproheptadine,generic name
+dabigatran,generic,dabigatran,generic name
+dapagliflozin,generic,dapagliflozin,generic name
+darifenacin,generic,darifenacin,generic name
+deflazacort,generic,deflazacort,generic name
+denosumab,generic,denosumab,generic name
+desmopressin,generic,desmopressin,generic name
+desvenlafaxine,generic,desvenlafaxine,generic name
+dexamethasone,generic,dexamethasone,generic name
+dexrabeprazole,generic,dexrabeprazole,generic name
+diazepam,generic,diazepam,generic name
+diclofenac,generic,diclofenac,generic name
+dicyclomine,generic,dicyclomine,generic name
+digoxin,generic,digoxin,generic name
+dihydrocodeine,generic,dihydrocodeine,generic name
+diltiazem,generic,diltiazem,generic name
+dimenhydrinate,generic,dimenhydrinate,generic name
 diphenhydramine,generic,diphenhydramine,generic name
-promethazine,generic,promethazine,generic name
+dipyridamole,generic,dipyridamole,generic name
+domperidone,generic,domperidone,generic name
+donepezil,generic,donepezil,generic name
+dosulepin,generic,dosulepin,generic name
+doxazosin,generic,doxazosin,generic name
+doxepin,generic,doxepin,generic name
+doxycycline,generic,doxycycline,generic name
+doxylamine,generic,doxylamine,generic name
+dronedarone,generic,dronedarone,generic name
+duloxetine,generic,duloxetine,generic name
+dutasteride,generic,dutasteride,generic name
+dydrogesterone,generic,dydrogesterone,generic name
+edoxaban,generic,edoxaban,generic name
+empagliflozin,generic,empagliflozin,generic name
+enalapril,generic,enalapril,generic name
+eplerenone,generic,eplerenone,generic name
+ergocalciferol,generic,ergocalciferol,generic name
+ertugliflozin,generic,ertugliflozin,generic name
+erythromycin,generic,erythromycin,generic name
+escitalopram,generic,escitalopram,generic name
+esomeprazole,generic,esomeprazole,generic name
+estradiol oral,generic,estradiol_oral,generic name
+estradiol vaginal,generic,estradiol_vaginal,generic name
+estradiol valerate,generic,estradiol_valerate,generic name
+estriol vaginal,generic,estriol_vaginal,generic name
+eszopiclone,generic,eszopiclone,generic name
+etoricoxib,generic,etoricoxib,generic name
+famotidine,generic,famotidine,generic name
+febuxostat,generic,febuxostat,generic name
+felodipine,generic,felodipine,generic name
+fentanyl,generic,fentanyl,generic name
+ferric ammonium citrate,generic,ferric_ammonium_citrate,generic name
+ferrous ascorbate,generic,ferrous_ascorbate,generic name
+ferrous bisglycinate,generic,ferrous_bisglycinate,generic name
+ferrous fumarate,generic,ferrous_fumarate,generic name
+ferrous gluconate,generic,ferrous_gluconate,generic name
+ferrous sulphate,generic,ferrous_sulphate,generic name
+fesoterodine,generic,fesoterodine,generic name
+fexofenadine,generic,fexofenadine,generic name
+finasteride,generic,finasteride,generic name
+flavoxate,generic,flavoxate,generic name
+fluoxetine,generic,fluoxetine,generic name
+flupentixol,generic,flupentixol,generic name
+fluphenazine,generic,fluphenazine,generic name
+fluticasone inhaled,generic,fluticasone_inhaled,generic name
+fluvoxamine,generic,fluvoxamine,generic name
+folic acid,generic,folic_acid,generic name
+formoterol,generic,formoterol,generic name
+fosinopril,generic,fosinopril,generic name
+furosemide,generic,furosemide,generic name
+gabapentin,generic,gabapentin,generic name
+galantamine,generic,galantamine,generic name
+ginkgo biloba,generic,ginkgo_biloba,generic name
+glibenclamide,generic,glibenclamide,generic name
+glimepiride,generic,glimepiride,generic name
+glycerin,generic,glycerin,generic name
+glyceryl trinitrate,generic,glyceryl_trinitrate,generic name
+glycopyrronium,generic,glycopyrronium,generic name
+guanfacine,generic,guanfacine,generic name
+haloperidol,generic,haloperidol,generic name
+hydrochlorothiazide,generic,hydrochlorothiazide,generic name
+hydrocortisone,generic,hydrocortisone,generic name
+hydroxychloroquine,generic,hydroxychloroquine,generic name
 hydroxyzine,generic,hydroxyzine,generic name
+hyoscine,generic,hyoscine,generic name
+ibandronate,generic,ibandronate,generic name
+ibuprofen,generic,ibuprofen,generic name
+ilaprazole,generic,ilaprazole,generic name
+imipramine,generic,imipramine,generic name
+indacaterol,generic,indacaterol,generic name
+indapamide,generic,indapamide,generic name
+indomethacin,generic,indomethacin,generic name
+irbesartan,generic,irbesartan,generic name
+iron polymaltose,generic,iron_polymaltose,generic name
+isosorbide dinitrate,generic,isosorbide_dinitrate,generic name
+isosorbide mononitrate,generic,isosorbide_mononitrate,generic name
+ispaghula,generic,ispaghula,generic name
+itraconazole,generic,itraconazole,generic name
+ketoconazole,generic,ketoconazole,generic name
+ketorolac,generic,ketorolac,generic name
+labetalol,generic,labetalol,generic name
+lacosamide,generic,lacosamide,generic name
+lactitol,generic,lactitol,generic name
+lactobacillus,generic,lactobacillus,generic name
+lactulose,generic,lactulose,generic name
+lamotrigine,generic,lamotrigine,generic name
+lansoprazole,generic,lansoprazole,generic name
+leflunomide,generic,leflunomide,generic name
+lercanidipine,generic,lercanidipine,generic name
+levetiracetam,generic,levetiracetam,generic name
+levocetirizine,generic,levocetirizine,generic name
+levodopa,generic,levodopa,generic name
+levofloxacin,generic,levofloxacin,generic name
+levothyroxine,generic,levothyroxine,generic name
+lidocaine patch,generic,lidocaine_patch,generic name
+linezolid,generic,linezolid,generic name
+liquid paraffin,generic,liquid_paraffin,generic name
+lisinopril,generic,lisinopril,generic name
+lorazepam,generic,lorazepam,generic name
+losartan,generic,losartan,generic name
+lovastatin,generic,lovastatin,generic name
+lurasidone,generic,lurasidone,generic name
+macrogol,generic,macrogol,generic name
+magnesium hydroxide,generic,magnesium_hydroxide,generic name
+meclizine,generic,meclizine,generic name
+medroxyprogesterone,generic,medroxyprogesterone,generic name
+mefenamic acid,generic,mefenamic_acid,generic name
+megestrol,generic,megestrol,generic name
+meloxicam,generic,meloxicam,generic name
+memantine,generic,memantine,generic name
+metformin,generic,metformin,generic name
+methadone,generic,methadone,generic name
+methotrexate,generic,methotrexate,generic name
+methylcellulose,generic,methylcellulose,generic name
+methyldopa,generic,methyldopa,generic name
+methylprednisolone,generic,methylprednisolone,generic name
+metoclopramide,generic,metoclopramide,generic name
+metolazone,generic,metolazone,generic name
+metoprolol,generic,metoprolol,generic name
+metronidazole,generic,metronidazole,generic name
+midazolam,generic,midazolam,generic name
+mirtazapine,generic,mirtazapine,generic name
+modafinil,generic,modafinil,generic name
+mometasone inhaled,generic,mometasone_inhaled,generic name
+montelukast,generic,montelukast,generic name
+morphine,generic,morphine,generic name
+moxonidine,generic,moxonidine,generic name
+nadolol,generic,nadolol,generic name
+naproxen,generic,naproxen,generic name
+nebivolol,generic,nebivolol,generic name
+nifedipine,generic,nifedipine,generic name
+nimesulide,generic,nimesulide,generic name
+nitrazepam,generic,nitrazepam,generic name
+nitrofurantoin,generic,nitrofurantoin,generic name
+nizatidine,generic,nizatidine,generic name
+norethisterone,generic,norethisterone,generic name
+norfloxacin,generic,norfloxacin,generic name
+nortriptyline,generic,nortriptyline,generic name
+ofloxacin,generic,ofloxacin,generic name
+olanzapine,generic,olanzapine,generic name
+olmesartan,generic,olmesartan,generic name
+olodaterol,generic,olodaterol,generic name
+omega 3,generic,omega_3,generic name
+omeprazole,generic,omeprazole,generic name
+ondansetron,generic,ondansetron,generic name
+orphenadrine,generic,orphenadrine,generic name
+oxazepam,generic,oxazepam,generic name
+oxcarbazepine,generic,oxcarbazepine,generic name
+oxybutynin,generic,oxybutynin,generic name
+oxycodone,generic,oxycodone,generic name
+paliperidone,generic,paliperidone,generic name
+panax ginseng,generic,panax_ginseng,generic name
+pantoprazole,generic,pantoprazole,generic name
+paracetamol,generic,paracetamol,generic name
+paroxetine,generic,paroxetine,generic name
+pentazocine,generic,pentazocine,generic name
+perindopril,generic,perindopril,generic name
+pethidine,generic,pethidine,generic name
+pheniramine,generic,pheniramine,generic name
+phenobarbital,generic,phenobarbital,generic name
+phenytoin,generic,phenytoin,generic name
+phosphatidylserine,generic,phosphatidylserine,generic name
+pioglitazone,generic,pioglitazone,generic name
+piracetam,generic,piracetam,generic name
+piroxicam,generic,piroxicam,generic name
+pitavastatin,generic,pitavastatin,generic name
+pramipexole,generic,pramipexole,generic name
+prasugrel,generic,prasugrel,generic name
+pravastatin,generic,pravastatin,generic name
+prazosin,generic,prazosin,generic name
+prednisolone,generic,prednisolone,generic name
+prednisone,generic,prednisone,generic name
+pregabalin,generic,pregabalin,generic name
+prochlorperazine,generic,prochlorperazine,generic name
+procyclidine,generic,procyclidine,generic name
+progesterone,generic,progesterone,generic name
+promestriene,generic,promestriene,generic name
+promethazine,generic,promethazine,generic name
+propranolol,generic,propranolol,generic name
+psyllium,generic,psyllium,generic name
+quetiapine,generic,quetiapine,generic name
+quinapril,generic,quinapril,generic name
+quinine,generic,quinine,generic name
+rabeprazole,generic,rabeprazole,generic name
+raloxifene,generic,raloxifene,generic name
+ramipril,generic,ramipril,generic name
+ranitidine,generic,ranitidine,generic name
+ranolazine,generic,ranolazine,generic name
+rilmenidine,generic,rilmenidine,generic name
+risedronate,generic,risedronate,generic name
+risperidone,generic,risperidone,generic name
+rivaroxaban,generic,rivaroxaban,generic name
+rivastigmine,generic,rivastigmine,generic name
+ropinirole,generic,ropinirole,generic name
+rosiglitazone,generic,rosiglitazone,generic name
+rosuvastatin,generic,rosuvastatin,generic name
+rotigotine,generic,rotigotine,generic name
+roxithromycin,generic,roxithromycin,generic name
+saccharomyces boulardii,generic,saccharomyces_boulardii,generic name
+salmeterol,generic,salmeterol,generic name
+senna,generic,senna,generic name
+sertraline,generic,sertraline,generic name
+sildenafil,generic,sildenafil,generic name
+silodosin,generic,silodosin,generic name
+simvastatin,generic,simvastatin,generic name
+sitagliptin,generic,sitagliptin,generic name
+sodium picosulfate,generic,sodium_picosulfate,generic name
+solifenacin,generic,solifenacin,generic name
+sorbitol,generic,sorbitol,generic name
+sotalol,generic,sotalol,generic name
+spironolactone,generic,spironolactone,generic name
+sterculia,generic,sterculia,generic name
+sulfasalazine,generic,sulfasalazine,generic name
+sulpiride,generic,sulpiride,generic name
+tadalafil,generic,tadalafil,generic name
+tamoxifen,generic,tamoxifen,generic name
+tamsulosin,generic,tamsulosin,generic name
+tapentadol,generic,tapentadol,generic name
+telmisartan,generic,telmisartan,generic name
+temazepam,generic,temazepam,generic name
+terazosin,generic,terazosin,generic name
+teriparatide,generic,teriparatide,generic name
+testosterone,generic,testosterone,generic name
+theophylline,generic,theophylline,generic name
+thioridazine,generic,thioridazine,generic name
+ticagrelor,generic,ticagrelor,generic name
+ticlopidine,generic,ticlopidine,generic name
+tiotropium,generic,tiotropium,generic name
+tizanidine,generic,tizanidine,generic name
+tofacitinib,generic,tofacitinib,generic name
+tolterodine,generic,tolterodine,generic name
+topiramate,generic,topiramate,generic name
+torsemide,generic,torsemide,generic name
+tramadol,generic,tramadol,generic name
+trazodone,generic,trazodone,generic name
+triamterene,generic,triamterene,generic name
+trifluoperazine,generic,trifluoperazine,generic name
+trihexyphenidyl,generic,trihexyphenidyl,generic name
+triprolidine,generic,triprolidine,generic name
+trospium,generic,trospium,generic name
+umeclidinium,generic,umeclidinium,generic name
+valproate,generic,valproate,generic name
+valsartan,generic,valsartan,generic name
+vardenafil,generic,vardenafil,generic name
+venlafaxine,generic,venlafaxine,generic name
+verapamil,generic,verapamil,generic name
+vilanterol,generic,vilanterol,generic name
+vildagliptin,generic,vildagliptin,generic name
+vortioxetine,generic,vortioxetine,generic name
+warfarin,generic,warfarin,generic name
+zaleplon,generic,zaleplon,generic name
+zoledronic acid,generic,zoledronic_acid,generic name
+zolpidem,generic,zolpidem,generic name
+zopiclone,generic,zopiclone,generic name
+dolo 650,brand,paracetamol,DRAFT brand composition - confirm on the strip
+crocin,brand,paracetamol,DRAFT brand composition - confirm on the strip
+calpol,brand,paracetamol,DRAFT brand composition - confirm on the strip
+combiflam,brand,ibuprofen;paracetamol,DRAFT brand composition - confirm on the strip
+brufen,brand,ibuprofen,DRAFT brand composition - confirm on the strip
+voveran,brand,diclofenac,DRAFT brand composition - confirm on the strip
+voltaren,brand,diclofenac,DRAFT brand composition - confirm on the strip
+zerodol p,brand,aceclofenac;paracetamol,DRAFT brand composition - confirm on the strip
+nise,brand,nimesulide,DRAFT brand composition - confirm on the strip
+naprosyn,brand,naproxen,DRAFT brand composition - confirm on the strip
+arcoxia,brand,etoricoxib,DRAFT brand composition - confirm on the strip
+ecosprin 75,brand,aspirin,DRAFT brand composition - confirm on the strip
+ecosprin 150,brand,aspirin,DRAFT brand composition - confirm on the strip
+disprin,brand,aspirin,DRAFT brand composition - confirm on the strip
+clopilet,brand,clopidogrel,DRAFT brand composition - confirm on the strip
+plavix,brand,clopidogrel,DRAFT brand composition - confirm on the strip
+brilinta,brand,ticagrelor,DRAFT brand composition - confirm on the strip
+acitrom,brand,acenocoumarol,DRAFT brand composition - confirm on the strip
+eliquis,brand,apixaban,DRAFT brand composition - confirm on the strip
+xarelto,brand,rivaroxaban,DRAFT brand composition - confirm on the strip
+pradaxa,brand,dabigatran,DRAFT brand composition - confirm on the strip
+lipitor,brand,atorvastatin,DRAFT brand composition - confirm on the strip
+atorva,brand,atorvastatin,DRAFT brand composition - confirm on the strip
+rosuvas,brand,rosuvastatin,DRAFT brand composition - confirm on the strip
+crestor,brand,rosuvastatin,DRAFT brand composition - confirm on the strip
+telma,brand,telmisartan,DRAFT brand composition - confirm on the strip
+telma h,brand,telmisartan;hydrochlorothiazide,DRAFT brand composition - confirm on the strip
+amlokind,brand,amlodipine,DRAFT brand composition - confirm on the strip
+amlong,brand,amlodipine,DRAFT brand composition - confirm on the strip
+stamlo,brand,amlodipine,DRAFT brand composition - confirm on the strip
+losar,brand,losartan,DRAFT brand composition - confirm on the strip
+losar h,brand,losartan;hydrochlorothiazide,DRAFT brand composition - confirm on the strip
+met xl,brand,metoprolol,DRAFT brand composition - confirm on the strip
+metolar,brand,metoprolol,DRAFT brand composition - confirm on the strip
+concor,brand,bisoprolol,DRAFT brand composition - confirm on the strip
+nebicard,brand,nebivolol,DRAFT brand composition - confirm on the strip
+tenormin,brand,atenolol,DRAFT brand composition - confirm on the strip
+inderal,brand,propranolol,DRAFT brand composition - confirm on the strip
+ciplar,brand,propranolol,DRAFT brand composition - confirm on the strip
+cardace,brand,ramipril,DRAFT brand composition - confirm on the strip
+envas,brand,enalapril,DRAFT brand composition - confirm on the strip
+lasix,brand,furosemide,DRAFT brand composition - confirm on the strip
+lasilactone,brand,furosemide;spironolactone,DRAFT brand composition - confirm on the strip
+aldactone,brand,spironolactone,DRAFT brand composition - confirm on the strip
+lanoxin,brand,digoxin,DRAFT brand composition - confirm on the strip
+sorbitrate,brand,isosorbide_dinitrate,DRAFT brand composition - confirm on the strip
+isordil,brand,isosorbide_dinitrate,DRAFT brand composition - confirm on the strip
+cordarone,brand,amiodarone,DRAFT brand composition - confirm on the strip
+calaptin,brand,verapamil,DRAFT brand composition - confirm on the strip
+dilzem,brand,diltiazem,DRAFT brand composition - confirm on the strip
+glycomet,brand,metformin,DRAFT brand composition - confirm on the strip
+amaryl,brand,glimepiride,DRAFT brand composition - confirm on the strip
+daonil,brand,glibenclamide,DRAFT brand composition - confirm on the strip
+diamicron,brand,gliclazide,DRAFT brand composition - confirm on the strip
+januvia,brand,sitagliptin,DRAFT brand composition - confirm on the strip
+forxiga,brand,dapagliflozin,DRAFT brand composition - confirm on the strip
+jardiance,brand,empagliflozin,DRAFT brand composition - confirm on the strip
+actos,brand,pioglitazone,DRAFT brand composition - confirm on the strip
+avil,brand,pheniramine,DRAFT brand composition - confirm on the strip
+cetzine,brand,cetirizine,DRAFT brand composition - confirm on the strip
+zyrtec,brand,cetirizine,DRAFT brand composition - confirm on the strip
+allegra,brand,fexofenadine,DRAFT brand composition - confirm on the strip
+phenergan,brand,promethazine,DRAFT brand composition - confirm on the strip
+atarax,brand,hydroxyzine,DRAFT brand composition - confirm on the strip
+periactin,brand,cyproheptadine,DRAFT brand composition - confirm on the strip
+benadryl,brand,diphenhydramine,DRAFT brand composition - confirm on the strip
+alprax,brand,alprazolam,DRAFT brand composition - confirm on the strip
+restyl,brand,alprazolam,DRAFT brand composition - confirm on the strip
+calmpose,brand,diazepam,DRAFT brand composition - confirm on the strip
+valium,brand,diazepam,DRAFT brand composition - confirm on the strip
+ativan,brand,lorazepam,DRAFT brand composition - confirm on the strip
+rivotril,brand,clonazepam,DRAFT brand composition - confirm on the strip
+lonazep,brand,clonazepam,DRAFT brand composition - confirm on the strip
+clonotril,brand,clonazepam,DRAFT brand composition - confirm on the strip
+nitrest,brand,nitrazepam,DRAFT brand composition - confirm on the strip
+zolfresh,brand,zolpidem,DRAFT brand composition - confirm on the strip
+nexito,brand,escitalopram,DRAFT brand composition - confirm on the strip
+zoloft,brand,sertraline,DRAFT brand composition - confirm on the strip
+daxid,brand,sertraline,DRAFT brand composition - confirm on the strip
+prozac,brand,fluoxetine,DRAFT brand composition - confirm on the strip
+fludac,brand,fluoxetine,DRAFT brand composition - confirm on the strip
+tryptomer,brand,amitriptyline,DRAFT brand composition - confirm on the strip
+duzela,brand,duloxetine,DRAFT brand composition - confirm on the strip
+cymbalta,brand,duloxetine,DRAFT brand composition - confirm on the strip
+mirtaz,brand,mirtazapine,DRAFT brand composition - confirm on the strip
+remeron,brand,mirtazapine,DRAFT brand composition - confirm on the strip
+risperdal,brand,risperidone,DRAFT brand composition - confirm on the strip
+oleanz,brand,olanzapine,DRAFT brand composition - confirm on the strip
+serenace,brand,haloperidol,DRAFT brand composition - confirm on the strip
+largactil,brand,chlorpromazine,DRAFT brand composition - confirm on the strip
+seroquel,brand,quetiapine,DRAFT brand composition - confirm on the strip
+aricept,brand,donepezil,DRAFT brand composition - confirm on the strip
+exelon,brand,rivastigmine,DRAFT brand composition - confirm on the strip
+admenta,brand,memantine,DRAFT brand composition - confirm on the strip
+syndopa,brand,levodopa;carbidopa,DRAFT brand composition - confirm on the strip
+tidomet,brand,levodopa;carbidopa,DRAFT brand composition - confirm on the strip
+pacitane,brand,trihexyphenidyl,DRAFT brand composition - confirm on the strip
+mirapex,brand,pramipexole,DRAFT brand composition - confirm on the strip
+detrusitol,brand,tolterodine,DRAFT brand composition - confirm on the strip
+vesicare,brand,solifenacin,DRAFT brand composition - confirm on the strip
+oxytol,brand,oxybutynin,DRAFT brand composition - confirm on the strip
+urimax,brand,tamsulosin,DRAFT brand composition - confirm on the strip
+veltam,brand,tamsulosin,DRAFT brand composition - confirm on the strip
+dutas,brand,dutasteride,DRAFT brand composition - confirm on the strip
+finast,brand,finasteride,DRAFT brand composition - confirm on the strip
+tadacip,brand,tadalafil,DRAFT brand composition - confirm on the strip
+viagra,brand,sildenafil,DRAFT brand composition - confirm on the strip
+manforce,brand,sildenafil,DRAFT brand composition - confirm on the strip
+pan 40,brand,pantoprazole,DRAFT brand composition - confirm on the strip
+pantocid,brand,pantoprazole,DRAFT brand composition - confirm on the strip
+nexpro,brand,esomeprazole,DRAFT brand composition - confirm on the strip
+omez,brand,omeprazole,DRAFT brand composition - confirm on the strip
+razo,brand,rabeprazole,DRAFT brand composition - confirm on the strip
+rabeloc,brand,rabeprazole,DRAFT brand composition - confirm on the strip
+famocid,brand,famotidine,DRAFT brand composition - confirm on the strip
+cremaffin,brand,liquid_paraffin;magnesium_hydroxide,DRAFT brand composition - confirm on the strip
+duphalac,brand,lactulose,DRAFT brand composition - confirm on the strip
+dulcolax,brand,bisacodyl,DRAFT brand composition - confirm on the strip
+wysolone,brand,prednisolone,DRAFT brand composition - confirm on the strip
+omnacortil,brand,prednisolone,DRAFT brand composition - confirm on the strip
+medrol,brand,methylprednisolone,DRAFT brand composition - confirm on the strip
+dexona,brand,dexamethasone,DRAFT brand composition - confirm on the strip
+defcort,brand,deflazacort,DRAFT brand composition - confirm on the strip
+shelcal,brand,calcium_carbonate;cholecalciferol,DRAFT brand composition - confirm on the strip
+uprise d3,brand,cholecalciferol,DRAFT brand composition - confirm on the strip
+zyloric,brand,allopurinol,DRAFT brand composition - confirm on the strip
+uloric,brand,febuxostat,DRAFT brand composition - confirm on the strip
+folitrax,brand,methotrexate,DRAFT brand composition - confirm on the strip
+folvite,brand,folic_acid,DRAFT brand composition - confirm on the strip
+hcqs,brand,hydroxychloroquine,DRAFT brand composition - confirm on the strip
+tegretol,brand,carbamazepine,DRAFT brand composition - confirm on the strip
+eptoin,brand,phenytoin,DRAFT brand composition - confirm on the strip
+levipil,brand,levetiracetam,DRAFT brand composition - confirm on the strip
+keppra,brand,levetiracetam,DRAFT brand composition - confirm on the strip
+oxetol,brand,oxcarbazepine,DRAFT brand composition - confirm on the strip
+lyrica,brand,pregabalin,DRAFT brand composition - confirm on the strip
+gabapin,brand,gabapentin,DRAFT brand composition - confirm on the strip
+tramazac,brand,tramadol,DRAFT brand composition - confirm on the strip
+ultracet,brand,tramadol;paracetamol,DRAFT brand composition - confirm on the strip
+durogesic,brand,fentanyl,DRAFT brand composition - confirm on the strip
+thyronorm,brand,levothyroxine,DRAFT brand composition - confirm on the strip
+eltroxin,brand,levothyroxine,DRAFT brand composition - confirm on the strip
+perinorm,brand,metoclopramide,DRAFT brand composition - confirm on the strip
+stemetil,brand,prochlorperazine,DRAFT brand composition - confirm on the strip
+emeset,brand,ondansetron,DRAFT brand composition - confirm on the strip
+augmentin,brand,amoxicillin;clavulanic_acid,DRAFT brand composition - confirm on the strip
+azithral,brand,azithromycin,DRAFT brand composition - confirm on the strip
+ciplox,brand,ciprofloxacin,DRAFT brand composition - confirm on the strip
+cifran,brand,ciprofloxacin,DRAFT brand composition - confirm on the strip
+taxim o,brand,cefixime,DRAFT brand composition - confirm on the strip
+norflox,brand,norfloxacin,DRAFT brand composition - confirm on the strip
+enterogermina,brand,bacillus_clausii,DRAFT brand composition - confirm on the strip
+econorm,brand,saccharomyces_boulardii,DRAFT brand composition - confirm on the strip
+maxepa,brand,omega_3,DRAFT brand composition - confirm on the strip
+nootropil,brand,piracetam,DRAFT brand composition - confirm on the strip
+spiriva,brand,tiotropium,DRAFT brand composition - confirm on the strip
+foracort,brand,formoterol;budesonide_inhaled,DRAFT brand composition - confirm on the strip
+seroflo,brand,salmeterol;fluticasone_inhaled,DRAFT brand composition - confirm on the strip
+fosamax,brand,alendronate,DRAFT brand composition - confirm on the strip
+actonel,brand,risedronate,DRAFT brand composition - confirm on the strip
+prolia,brand,denosumab,DRAFT brand composition - confirm on the strip
+forteo,brand,teriparatide,DRAFT brand composition - confirm on the strip
+progynova,brand,estradiol_valerate,DRAFT brand composition - confirm on the strip
+premarin,brand,conjugated_oestrogens,DRAFT brand composition - confirm on the strip

@@ -1,51 +1,3045 @@
 [
-  {
-    "id": "DUP-001",
-    "type": "duplicate",
-    "message": "These medicines may share the same active ingredient.",
-    "question": "Do I need both of these medicines?",
-    "source": "Own logic: same active ingredient in more than one medicine"
+ {
+  "id": "DUP-001",
+  "category": "duplicate",
+  "group": "A",
+  "status": "drafted",
+  "source": "Own logic: same active ingredient in more than one medicine",
+  "topic": "Same active ingredient in more than one medicine",
+  "message": "These medicines may share the same active ingredient.",
+  "question": "Do I need both of these medicines?",
+  "min_age": 0
+ },
+ {
+  "id": "STOPP-A1",
+  "group": "D",
+  "topic": "Medicine with no clear reason for use",
+  "source": "STOPP v3 A1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs the prescriber's reason for each medicine"
+ },
+ {
+  "id": "STOPP-A2",
+  "group": "D",
+  "topic": "Medicine used longer than its set duration",
+  "source": "STOPP v3 A2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs start date and each drug's defined duration"
+ },
+ {
+  "id": "STOPP-A3",
+  "group": "B",
+  "topic": "Two same-class medicines taken daily",
+  "source": "STOPP v3 A3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "duplicate",
+  "status": "drafted",
+  "message": "Two same-class medicines taken daily: two medicines of the same type are both on the list.",
+  "question": "Do I need both of these medicines?",
+  "classes": [
+   "nsaid",
+   "ssri",
+   "loop_diuretic",
+   "ace_inhibitor",
+   "anticoagulant",
+   "antipsychotic",
+   "opioid"
+  ],
+  "ans": {
+   "taken_daily": true
   },
-  {
-    "id": "BEERS-ASP-PRIMARY",
-    "type": "age_risk",
-    "ingredients": ["aspirin"],
-    "min_age": 65,
-    "needs": "previous_heart_event",
-    "fire_if": false,
-    "ask": "Any previous heart attack, stroke or stent?",
-    "message": "Aspirin taken only to prevent a first heart problem is often reviewed in older adults.",
-    "question": "Do I still need aspirin, given I have had no heart attack, stroke or stent?",
-    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  "ask": {
+   "taken_daily": "Are both taken every day (not only when needed)?"
   },
-  {
-    "id": "BEERS-ANTIHIST1",
-    "type": "age_risk",
-    "classes": ["first_gen_antihistamine"],
-    "min_age": 65,
-    "message": "This type of allergy or cold medicine can cause drowsiness and confusion in older people.",
-    "question": "Is there a safer option than this medicine for my age?",
-    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  "note": "Class-level duplicate; different from the ingredient-level duplicate rule"
+ },
+ {
+  "id": "STOPP-B1",
+  "group": "D",
+  "topic": "Digoxin in heart failure with normal pumping",
+  "source": "STOPP v3 B1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs ejection fraction (heart scan result)"
+ },
+ {
+  "id": "STOPP-B2",
+  "group": "D",
+  "topic": "Verapamil or diltiazem in severe heart failure",
+  "source": "STOPP v3 B2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs heart failure class and ejection fraction"
+ },
+ {
+  "id": "STOPP-B3",
+  "group": "A",
+  "topic": "Beta-blocker with verapamil or diltiazem",
+  "source": "STOPP v3 B3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Beta-blocker with verapamil or diltiazem: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "beta_blocker"
+  ],
+  "b": [
+   "verapamil",
+   "diltiazem"
+  ]
+ },
+ {
+  "id": "STOPP-B4",
+  "group": "D",
+  "topic": "Heart-rate-lowering drugs with slow pulse or heart block",
+  "source": "STOPP v3 B4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs pulse rate or ECG"
+ },
+ {
+  "id": "STOPP-B5",
+  "group": "B",
+  "topic": "Beta-blocker alone for plain high blood pressure",
+  "source": "STOPP v3 B5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Beta-blocker alone for plain high blood pressure: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "beta_blocker"
+  ],
+  "ans": {
+   "beta_blocker_only_for_bp": true
   },
-  {
-    "id": "BEERS-SULFONYLUREA",
-    "type": "age_risk",
-    "classes": ["sulfonylurea"],
-    "min_age": 65,
-    "message": "Some diabetes medicines of this type can cause low blood sugar in older people.",
-    "question": "Is this diabetes medicine still the right choice for my age?",
-    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  "ask": {
+   "beta_blocker_only_for_bp": "Is the beta-blocker the only blood pressure medicine, and taken only for high blood pressure (not for angina, heart rhythm or another heart problem)?"
   },
-  {
-    "id": "BEERS-NSAID-CHRONIC",
-    "type": "age_risk",
-    "classes": ["oral_nsaid"],
-    "min_age": 65,
-    "needs": "taking_regularly",
-    "fire_if": true,
-    "ask": "Do you take your pain medicine (like ibuprofen) regularly, for more than 2 weeks?",
-    "message": "Pain medicines of this type are often reviewed in older people when taken regularly.",
-    "question": "Are the dose and duration of this pain medicine right for me?",
-    "source": "AGS Beers 2023 (VERIFY table and row before use)"
+  "note": "BORDERLINE: family may not know the full reason"
+ },
+ {
+  "id": "STOPP-B6",
+  "group": "D",
+  "topic": "Amiodarone as first choice for fast rhythms",
+  "source": "STOPP v3 B6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs rhythm diagnosis and treatment line"
+ },
+ {
+  "id": "STOPP-B7",
+  "group": "D",
+  "topic": "Loop diuretic as first choice for blood pressure",
+  "source": "STOPP v3 B7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs treatment line and whether heart failure needs it"
+ },
+ {
+  "id": "STOPP-B8",
+  "group": "D",
+  "topic": "Loop diuretic for ankle swelling without a cause",
+  "source": "STOPP v3 B8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs clinical or test evidence of the cause"
+ },
+ {
+  "id": "STOPP-B9",
+  "group": "C",
+  "topic": "Thiazide diuretic with gout or abnormal blood salts",
+  "source": "STOPP v3 B9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Thiazide diuretic with gout or abnormal blood salts: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "thiazide_diuretic"
+  ],
+  "cond": [
+   "gout"
+  ],
+  "note": "PARTIAL: only the gout part is assessable; the blood-salt part needs lab values"
+ },
+ {
+  "id": "STOPP-B10",
+  "group": "C",
+  "topic": "Loop diuretic for blood pressure with bladder leakage",
+  "source": "STOPP v3 B10 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Loop diuretic for blood pressure with bladder leakage: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "loop_diuretic"
+  ],
+  "cond": [
+   "urinary_incontinence"
+  ],
+  "ans": {
+   "loop_diuretic_for_bp": true
+  },
+  "ask": {
+   "loop_diuretic_for_bp": "Is the water tablet (loop diuretic) taken for high blood pressure?"
+  },
+  "note": "Also depends on it being used for blood pressure"
+ },
+ {
+  "id": "STOPP-B11",
+  "group": "A",
+  "topic": "Centrally acting blood pressure medicines",
+  "source": "STOPP v3 B11 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Centrally acting blood pressure medicines: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "centrally_acting_antihypertensive"
+  ]
+ },
+ {
+  "id": "STOPP-B12",
+  "group": "D",
+  "topic": "ACE inhibitor or ARB with high potassium",
+  "source": "STOPP v3 B12 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs blood potassium value"
+ },
+ {
+  "id": "STOPP-B13",
+  "group": "B",
+  "topic": "Aldosterone blocker with potassium-raising drugs, unmonitored",
+  "source": "STOPP v3 B13 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Aldosterone blocker with potassium-raising drugs, unmonitored: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "aldosterone_antagonist"
+  ],
+  "b": [
+   "ace_inhibitor",
+   "arb",
+   "potassium_sparing_diuretic"
+  ],
+  "ans": {
+   "potassium_checked_6m": false
+  },
+  "ask": {
+   "potassium_checked_6m": "Has blood potassium been checked at least every 6 months?"
   }
+ },
+ {
+  "id": "STOPP-B14",
+  "group": "A",
+  "topic": "Erection medicines with nitrates",
+  "source": "STOPP v3 B14 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Erection medicines with nitrates: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "pde5_inhibitor"
+  ],
+  "b": [
+   "nitrate"
+  ],
+  "note": "PARTIAL: the severe-heart-failure-with-low-BP branch needs BP value"
+ },
+ {
+  "id": "STOPP-B15",
+  "group": "D",
+  "topic": "QT-prolonging drugs with known QT prolongation",
+  "source": "STOPP v3 B15 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs ECG (QTc)"
+ },
+ {
+  "id": "STOPP-B16",
+  "group": "D",
+  "topic": "Statin for prevention in very old, frail people",
+  "source": "STOPP v3 B16 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs frailty and life-expectancy judgement"
+ },
+ {
+  "id": "STOPP-B17",
+  "group": "C",
+  "topic": "Long-term NSAID with heart or vascular disease",
+  "source": "STOPP v3 B17 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-term NSAID with heart or vascular disease: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "nsaid"
+  ],
+  "cond": [
+   "vascular_disease"
+  ],
+  "ans": {
+   "nsaid_long_term": true
+  },
+  "ask": {
+   "nsaid_long_term": "Is the pain medicine (NSAID) taken long term (more than 3 months)?"
+  }
+ },
+ {
+  "id": "STOPP-B18",
+  "group": "C",
+  "topic": "Long-term antipsychotic with vascular disease",
+  "source": "STOPP v3 B18 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-term antipsychotic with vascular disease: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antipsychotic"
+  ],
+  "cond": [
+   "vascular_disease"
+  ],
+  "ans": {
+   "antipsychotic_long_term": true
+  },
+  "ask": {
+   "antipsychotic_long_term": "Is the antipsychotic taken long term (more than 3 months)?"
+  }
+ },
+ {
+  "id": "STOPP-B19",
+  "group": "C",
+  "topic": "NSAID or steroid tablets with heart failure on water tablets",
+  "source": "STOPP v3 B19 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "NSAID or steroid tablets with heart failure on water tablets: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "nsaid",
+   "systemic_corticosteroid"
+  ],
+  "b": [
+   "loop_diuretic"
+  ],
+  "cond": [
+   "heart_failure"
+  ]
+ },
+ {
+  "id": "STOPP-B20",
+  "group": "C",
+  "topic": "Blood pressure medicines in severe aortic stenosis",
+  "source": "STOPP v3 B20 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Blood pressure medicines in severe aortic stenosis: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antihypertensive"
+  ],
+  "cond": [
+   "aortic_stenosis"
+  ],
+  "note": "BORDERLINE: severity and symptoms are clinical"
+ },
+ {
+  "id": "STOPP-B21",
+  "group": "D",
+  "topic": "Digoxin as first choice for long-term AF rate control",
+  "source": "STOPP v3 B21 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs treatment line, duration and indication"
+ },
+ {
+  "id": "STOPP-C1",
+  "group": "B",
+  "topic": "Long-term aspirin above 100 mg a day",
+  "source": "STOPP v3 C1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-term aspirin above 100 mg a day: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "aspirin"
+  ],
+  "ans": {
+   "aspirin_high_dose_long_term": true
+  },
+  "ask": {
+   "aspirin_high_dose_long_term": "Is aspirin taken long term at more than 100 mg a day?"
+  }
+ },
+ {
+  "id": "STOPP-C2",
+  "group": "C",
+  "topic": "Blood thinners with high bleeding risk",
+  "source": "STOPP v3 C2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Blood thinners with high bleeding risk: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antiplatelet",
+   "anticoagulant"
+  ],
+  "cond": [
+   "bleeding_disorder",
+   "recent_bleeding"
+  ],
+  "note": "PARTIAL: the uncontrolled-severe-hypertension part needs BP values"
+ },
+ {
+  "id": "STOPP-C3",
+  "group": "C",
+  "topic": "Aspirin plus clopidogrel beyond 4 weeks after stroke",
+  "source": "STOPP v3 C3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Aspirin plus clopidogrel beyond 4 weeks after stroke: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "aspirin"
+  ],
+  "b": [
+   "clopidogrel"
+  ],
+  "cond": [
+   "previous_stroke"
+  ],
+  "cond_none": [
+   "coronary_stent",
+   "acute_coronary_syndrome",
+   "severe_carotid_stenosis"
+  ],
+  "ans": {
+   "dual_antiplatelet_over_4_weeks": true
+  },
+  "ask": {
+   "dual_antiplatelet_over_4_weeks": "Have aspirin and clopidogrel been taken together for more than 4 weeks?"
+  },
+  "note": "Exceptions (recent stent, acute coronary event, severe carotid narrowing) need asking"
+ },
+ {
+  "id": "STOPP-C4",
+  "group": "C",
+  "topic": "Antiplatelet plus anticoagulant in AF without stent",
+  "source": "STOPP v3 C4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Antiplatelet plus anticoagulant in AF without stent: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "antiplatelet"
+  ],
+  "b": [
+   "anticoagulant"
+  ],
+  "cond": [
+   "atrial_fibrillation"
+  ],
+  "cond_none": [
+   "coronary_stent"
+  ],
+  "note": "Exception: coronary stent or high-grade coronary narrowing needs asking"
+ },
+ {
+  "id": "STOPP-C5",
+  "group": "C",
+  "topic": "Antiplatelet plus anticoagulant in stable artery disease",
+  "source": "STOPP v3 C5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Antiplatelet plus anticoagulant in stable artery disease: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "antiplatelet"
+  ],
+  "b": [
+   "anticoagulant"
+  ],
+  "cond": [
+   "vascular_disease"
+  ]
+ },
+ {
+  "id": "STOPP-C6",
+  "group": "A",
+  "topic": "Ticlopidine",
+  "source": "STOPP v3 C6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Ticlopidine: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "ticlopidine"
+  ]
+ },
+ {
+  "id": "STOPP-C7",
+  "group": "C",
+  "topic": "Antiplatelet instead of anticoagulant for AF stroke prevention",
+  "source": "STOPP v3 C7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Antiplatelet instead of anticoagulant for AF stroke prevention: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antiplatelet"
+  ],
+  "absent": [
+   "anticoagulant"
+  ],
+  "cond": [
+   "atrial_fibrillation"
+  ],
+  "note": "Needs 'no anticoagulant on list' logic"
+ },
+ {
+  "id": "STOPP-C8",
+  "group": "D",
+  "topic": "Blood thinner beyond 6 months after first leg clot",
+  "source": "STOPP v3 C8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs diagnosis, duration and whether risk factors continue"
+ },
+ {
+  "id": "STOPP-C9",
+  "group": "D",
+  "topic": "Blood thinner beyond 12 months after first lung clot",
+  "source": "STOPP v3 C9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs diagnosis, duration and whether risk factors continue"
+ },
+ {
+  "id": "STOPP-C10",
+  "group": "A",
+  "topic": "NSAID plus anticoagulant",
+  "source": "STOPP v3 C10 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "NSAID plus anticoagulant: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "nsaid"
+  ],
+  "b": [
+   "anticoagulant"
+  ]
+ },
+ {
+  "id": "STOPP-C11",
+  "group": "D",
+  "topic": "Warfarin-type drug as first choice for AF",
+  "source": "STOPP v3 C11 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs treatment line and exceptions (valve, kidney function)"
+ },
+ {
+  "id": "STOPP-C12",
+  "group": "C",
+  "topic": "SSRI with anticoagulant after major bleeding",
+  "source": "STOPP v3 C12 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "SSRI with anticoagulant after major bleeding: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "ssri"
+  ],
+  "b": [
+   "anticoagulant"
+  ],
+  "cond": [
+   "previous_major_bleeding"
+  ]
+ },
+ {
+  "id": "STOPP-C13",
+  "group": "A",
+  "topic": "Dabigatran with verapamil or diltiazem",
+  "source": "STOPP v3 C13 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Dabigatran with verapamil or diltiazem: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "dabigatran"
+  ],
+  "b": [
+   "verapamil",
+   "diltiazem"
+  ]
+ },
+ {
+  "id": "STOPP-C14",
+  "group": "A",
+  "topic": "Newer anticoagulants with P-gp inhibitor drugs",
+  "source": "STOPP v3 C14 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Newer anticoagulants with P-gp inhibitor drugs: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "apixaban",
+   "dabigatran",
+   "edoxaban",
+   "rivaroxaban"
+  ],
+  "b": [
+   "p_gp_inhibitor"
+  ]
+ },
+ {
+  "id": "STOPP-C15",
+  "group": "C",
+  "topic": "Oestrogen or androgen after a blood clot",
+  "source": "STOPP v3 C15 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Oestrogen or androgen after a blood clot: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_oestrogen",
+   "systemic_androgen"
+  ],
+  "cond": [
+   "previous_blood_clot"
+  ]
+ },
+ {
+  "id": "STOPP-C16",
+  "group": "B",
+  "topic": "Aspirin for first-time heart disease prevention",
+  "source": "STOPP v3 C16 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Aspirin for first-time heart disease prevention: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "aspirin"
+  ],
+  "ans": {
+   "has_vascular_disease": false
+  },
+  "ask": {
+   "has_vascular_disease": "Has the person had a heart attack, stroke, heart stent or narrowed leg arteries?"
+  },
+  "note": "Overlaps the Beers aspirin sample rule; keep one"
+ },
+ {
+  "id": "STOPP-D1",
+  "group": "C",
+  "topic": "TCA antidepressant with certain conditions",
+  "source": "STOPP v3 D1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "TCA antidepressant with certain conditions: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "tca"
+  ],
+  "cond": [
+   "dementia",
+   "narrow_angle_glaucoma",
+   "heart_conduction_problem",
+   "bph_symptoms",
+   "constipation",
+   "recurrent_falls",
+   "urinary_retention",
+   "low_bp_on_standing"
+  ]
+ },
+ {
+  "id": "STOPP-D2",
+  "group": "D",
+  "topic": "Starting a TCA as first antidepressant",
+  "source": "STOPP v3 D2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs treatment line (initiation)"
+ },
+ {
+  "id": "STOPP-D3",
+  "group": "D",
+  "topic": "SNRI with severe high blood pressure",
+  "source": "STOPP v3 D3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs BP values"
+ },
+ {
+  "id": "STOPP-D4",
+  "group": "C",
+  "topic": "Anticholinergic antipsychotic with prostate or urine retention problems",
+  "source": "STOPP v3 D4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Anticholinergic antipsychotic with prostate or urine retention problems: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antipsychotic_anticholinergic"
+  ],
+  "cond": [
+   "bph_symptoms",
+   "urinary_retention"
+  ]
+ },
+ {
+  "id": "STOPP-D5",
+  "group": "B",
+  "topic": "Dementia-behaviour antipsychotic, same dose over 3 months, no review",
+  "source": "STOPP v3 D5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Dementia-behaviour antipsychotic, same dose over 3 months, no review: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antipsychotic"
+  ],
+  "ans": {
+   "antipsychotic_dementia_unreviewed": true
+  },
+  "ask": {
+   "antipsychotic_dementia_unreviewed": "Is the antipsychotic for dementia-related behaviour, at an unchanged dose for over 3 months with no review?"
+  },
+  "note": "BORDERLINE: family may not know"
+ },
+ {
+  "id": "STOPP-D6",
+  "group": "D",
+  "topic": "SSRI with low sodium",
+  "source": "STOPP v3 D6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs blood sodium value"
+ },
+ {
+  "id": "STOPP-D7",
+  "group": "C",
+  "topic": "SSRI with recent significant bleeding",
+  "source": "STOPP v3 D7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "SSRI with recent significant bleeding: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "ssri"
+  ],
+  "cond": [
+   "recent_bleeding"
+  ]
+ },
+ {
+  "id": "STOPP-D8",
+  "group": "B",
+  "topic": "Benzodiazepine for 4 weeks or more",
+  "source": "STOPP v3 D8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Benzodiazepine for 4 weeks or more: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "benzodiazepine"
+  ],
+  "ans": {
+   "benzo_4_weeks": true
+  },
+  "ask": {
+   "benzo_4_weeks": "Has the benzodiazepine been taken for 4 weeks or more?"
+  }
+ },
+ {
+  "id": "STOPP-D9",
+  "group": "C",
+  "topic": "Benzodiazepine for dementia agitation",
+  "source": "STOPP v3 D9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Benzodiazepine for dementia agitation: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "benzodiazepine"
+  ],
+  "cond": [
+   "dementia"
+  ],
+  "ans": {
+   "benzo_for_agitation": true
+  },
+  "ask": {
+   "benzo_for_agitation": "Is the benzodiazepine used for agitation or psychotic symptoms?"
+  }
+ },
+ {
+  "id": "STOPP-D10",
+  "group": "B",
+  "topic": "Benzodiazepine for sleep for 2 weeks or more",
+  "source": "STOPP v3 D10 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Benzodiazepine for sleep for 2 weeks or more: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "benzodiazepine"
+  ],
+  "ans": {
+   "benzo_for_sleep_2_weeks": true
+  },
+  "ask": {
+   "benzo_for_sleep_2_weeks": "Is the benzodiazepine used for sleep, for 2 weeks or more?"
+  }
+ },
+ {
+  "id": "STOPP-D11",
+  "group": "B",
+  "topic": "Z-drug sleeping pill for 2 weeks or more",
+  "source": "STOPP v3 D11 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Z-drug sleeping pill for 2 weeks or more: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "z_drug"
+  ],
+  "ans": {
+   "zdrug_for_sleep_2_weeks": true
+  },
+  "ask": {
+   "zdrug_for_sleep_2_weeks": "Is the sleeping tablet (Z-drug) used for sleep, for 2 weeks or more?"
+  }
+ },
+ {
+  "id": "STOPP-D12",
+  "group": "C",
+  "topic": "Antipsychotic in Parkinson's or Lewy body dementia",
+  "source": "STOPP v3 D12 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Antipsychotic in Parkinson's or Lewy body dementia: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antipsychotic_except_clozapine_quetiapine"
+  ],
+  "cond": [
+   "parkinsonism",
+   "lewy_body_dementia"
+  ]
+ },
+ {
+  "id": "STOPP-D13",
+  "group": "A",
+  "topic": "Anticholinergic antiparkinson drug for antipsychotic side effects",
+  "source": "STOPP v3 D13 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Anticholinergic antiparkinson drug for antipsychotic side effects: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "antipsychotic"
+  ],
+  "b": [
+   "anticholinergic_antiparkinson"
+  ]
+ },
+ {
+  "id": "STOPP-D14",
+  "group": "C",
+  "topic": "Strongly anticholinergic drugs in dementia or delirium",
+  "source": "STOPP v3 D14 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Strongly anticholinergic drugs in dementia or delirium: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "potent_anticholinergic"
+  ],
+  "cond": [
+   "dementia",
+   "delirium"
+  ]
+ },
+ {
+  "id": "STOPP-D15",
+  "group": "D",
+  "topic": "Dementia-behaviour antipsychotic beyond 12 weeks",
+  "source": "STOPP v3 D15 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Exception depends on severity and failed non-drug care (clinical judgement)"
+ },
+ {
+  "id": "STOPP-D16",
+  "group": "B",
+  "topic": "Antipsychotic used as a sleeping pill",
+  "source": "STOPP v3 D16 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Antipsychotic used as a sleeping pill: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antipsychotic"
+  ],
+  "cond_none": [
+   "psychotic_illness",
+   "dementia"
+  ],
+  "ans": {
+   "antipsychotic_for_sleep": true
+  },
+  "ask": {
+   "antipsychotic_for_sleep": "Is the antipsychotic used to help with sleep?"
+  },
+  "note": "Exception (psychosis, dementia behaviour) needs asking"
+ },
+ {
+  "id": "STOPP-D17",
+  "group": "C",
+  "topic": "Dementia drug with slow heart rate, heart block or fainting",
+  "source": "STOPP v3 D17 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Dementia drug with slow heart rate, heart block or fainting: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "acetylcholinesterase_inhibitor"
+  ],
+  "cond": [
+   "heart_conduction_problem",
+   "fainting_history"
+  ],
+  "note": "PARTIAL: slow-pulse part needs measurement"
+ },
+ {
+  "id": "STOPP-D18",
+  "group": "A",
+  "topic": "Dementia drug with heart-slowing medicines",
+  "source": "STOPP v3 D18 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Dementia drug with heart-slowing medicines: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "acetylcholinesterase_inhibitor"
+  ],
+  "b": [
+   "beta_blocker",
+   "digoxin",
+   "diltiazem",
+   "verapamil"
+  ]
+ },
+ {
+  "id": "STOPP-D19",
+  "group": "C",
+  "topic": "Memantine with seizures",
+  "source": "STOPP v3 D19 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Memantine with seizures: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "memantine"
+  ],
+  "cond": [
+   "seizure_disorder"
+  ]
+ },
+ {
+  "id": "STOPP-D20",
+  "group": "C",
+  "topic": "Nootropics in dementia",
+  "source": "STOPP v3 D20 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Nootropics in dementia: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "nootropic"
+  ],
+  "cond": [
+   "dementia"
+  ]
+ },
+ {
+  "id": "STOPP-D21",
+  "group": "D",
+  "topic": "Phenothiazine as first choice for psychosis",
+  "source": "STOPP v3 D21 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs treatment line; exceptions for nausea, hiccups, palliative care"
+ },
+ {
+  "id": "STOPP-D22",
+  "group": "C",
+  "topic": "Parkinson drugs for plain essential tremor",
+  "source": "STOPP v3 D22 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Parkinson drugs for plain essential tremor: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "levodopa",
+   "dopamine_agonist"
+  ],
+  "cond": [
+   "essential_tremor"
+  ]
+ },
+ {
+  "id": "STOPP-D23",
+  "group": "C",
+  "topic": "Parkinson drugs for antipsychotic-caused parkinsonism",
+  "source": "STOPP v3 D23 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Parkinson drugs for antipsychotic-caused parkinsonism: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "levodopa",
+   "dopamine_agonist"
+  ],
+  "b": [
+   "antipsychotic"
+  ],
+  "cond": [
+   "drug_induced_parkinsonism"
+  ]
+ },
+ {
+  "id": "STOPP-D24",
+  "group": "A",
+  "topic": "First-generation antihistamine for allergy or itch",
+  "source": "STOPP v3 D24 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "First-generation antihistamine for allergy or itch: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "first_generation_antihistamine"
+  ],
+  "note": "'First-line' judgement not assessed; flags any use"
+ },
+ {
+  "id": "STOPP-D25",
+  "group": "B",
+  "topic": "First-generation antihistamine for sleep",
+  "source": "STOPP v3 D25 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "First-generation antihistamine for sleep: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "first_generation_antihistamine"
+  ],
+  "ans": {
+   "antihistamine_for_sleep": true
+  },
+  "ask": {
+   "antihistamine_for_sleep": "Is the antihistamine used to help with sleep?"
+  }
+ },
+ {
+  "id": "STOPP-E1",
+  "group": "D",
+  "topic": "Digoxin dose with poor kidney function",
+  "source": "STOPP v3 E1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E2",
+  "group": "D",
+  "topic": "Dabigatran with poor kidney function",
+  "source": "STOPP v3 E2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E3",
+  "group": "D",
+  "topic": "Factor Xa blocker with very poor kidney function",
+  "source": "STOPP v3 E3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E4",
+  "group": "D",
+  "topic": "NSAID with reduced kidney function",
+  "source": "STOPP v3 E4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E5",
+  "group": "D",
+  "topic": "Colchicine with very poor kidney function",
+  "source": "STOPP v3 E5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E6",
+  "group": "D",
+  "topic": "Metformin with poor kidney function",
+  "source": "STOPP v3 E6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E7",
+  "group": "D",
+  "topic": "Aldosterone blocker with poor kidney function",
+  "source": "STOPP v3 E7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E8",
+  "group": "D",
+  "topic": "Nitrofurantoin with reduced kidney function",
+  "source": "STOPP v3 E8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E9",
+  "group": "D",
+  "topic": "Bisphosphonate with poor kidney function",
+  "source": "STOPP v3 E9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-E10",
+  "group": "D",
+  "topic": "Methotrexate with poor kidney function",
+  "source": "STOPP v3 E10 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "STOPP-F1",
+  "group": "C",
+  "topic": "Nausea medicine with Parkinson's",
+  "source": "STOPP v3 F1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Nausea medicine with Parkinson's: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "prochlorperazine",
+   "metoclopramide"
+  ],
+  "cond": [
+   "parkinsonism"
+  ]
+ },
+ {
+  "id": "STOPP-F2",
+  "group": "D",
+  "topic": "Full-dose PPI over 8 weeks for simple ulcer",
+  "source": "STOPP v3 F2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs diagnosis, dose and duration"
+ },
+ {
+  "id": "STOPP-F3",
+  "group": "C",
+  "topic": "Constipating drugs with chronic constipation",
+  "source": "STOPP v3 F3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Constipating drugs with chronic constipation: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "constipating_drug"
+  ],
+  "cond": [
+   "constipation"
+  ],
+  "note": "Exception: no non-constipating alternative (clinical)"
+ },
+ {
+  "id": "STOPP-F4",
+  "group": "D",
+  "topic": "Oral iron above 200 mg elemental a day",
+  "source": "STOPP v3 F4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs total daily elemental iron calculation"
+ },
+ {
+  "id": "STOPP-F5",
+  "group": "C",
+  "topic": "Steroid tablets after ulcer or oesophagitis",
+  "source": "STOPP v3 F5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Steroid tablets after ulcer or oesophagitis: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_corticosteroid"
+  ],
+  "absent": [
+   "ppi"
+  ],
+  "cond": [
+   "peptic_ulcer_history",
+   "upper_gi_disease"
+  ],
+  "note": "Exception: a PPI is also taken"
+ },
+ {
+  "id": "STOPP-F6",
+  "group": "C",
+  "topic": "Blood thinner with GAVE",
+  "source": "STOPP v3 F6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Blood thinner with GAVE: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antiplatelet",
+   "anticoagulant"
+  ],
+  "cond": [
+   "gave"
+  ]
+ },
+ {
+  "id": "STOPP-F7",
+  "group": "C",
+  "topic": "Antipsychotic with swallowing difficulty",
+  "source": "STOPP v3 F7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Antipsychotic with swallowing difficulty: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antipsychotic"
+  ],
+  "cond": [
+   "swallowing_difficulty"
+  ]
+ },
+ {
+  "id": "STOPP-F8",
+  "group": "B",
+  "topic": "Megestrol to boost appetite",
+  "source": "STOPP v3 F8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Megestrol to boost appetite: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "megestrol"
+  ],
+  "ans": {
+   "megestrol_for_appetite": true
+  },
+  "ask": {
+   "megestrol_for_appetite": "Is megestrol used to increase appetite?"
+  }
+ },
+ {
+  "id": "STOPP-G1",
+  "group": "C",
+  "topic": "Theophylline alone for COPD",
+  "source": "STOPP v3 G1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Theophylline alone for COPD: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "theophylline"
+  ],
+  "absent": [
+   "lama",
+   "laba",
+   "inhaled_corticosteroid"
+  ],
+  "cond": [
+   "copd"
+  ],
+  "note": "Needs 'no other COPD medicine' logic"
+ },
+ {
+  "id": "STOPP-G2",
+  "group": "D",
+  "topic": "Steroid tablets instead of inhaled for COPD maintenance",
+  "source": "STOPP v3 G2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs COPD severity and treatment pattern"
+ },
+ {
+  "id": "STOPP-G3",
+  "group": "C",
+  "topic": "Long-acting inhaled anticholinergic with glaucoma or urine blockage",
+  "source": "STOPP v3 G3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-acting inhaled anticholinergic with glaucoma or urine blockage: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "lama"
+  ],
+  "cond": [
+   "narrow_angle_glaucoma",
+   "bladder_outflow_obstruction"
+  ]
+ },
+ {
+  "id": "STOPP-G4",
+  "group": "D",
+  "topic": "Benzodiazepine with respiratory failure",
+  "source": "STOPP v3 G4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs blood gas values"
+ },
+ {
+  "id": "STOPP-H1",
+  "group": "C",
+  "topic": "NSAID after ulcer or GI bleed without stomach protection",
+  "source": "STOPP v3 H1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "NSAID after ulcer or GI bleed without stomach protection: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "nsaid_non_cox2"
+  ],
+  "absent": [
+   "ppi",
+   "h2_blocker"
+  ],
+  "cond": [
+   "peptic_ulcer_history",
+   "gi_bleeding"
+  ],
+  "note": "Exception: PPI or H2 blocker also taken"
+ },
+ {
+  "id": "STOPP-H2",
+  "group": "D",
+  "topic": "NSAID with severe high blood pressure",
+  "source": "STOPP v3 H2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs BP values"
+ },
+ {
+  "id": "STOPP-H3",
+  "group": "B",
+  "topic": "NSAID over 3 months for joint pain, paracetamol untried",
+  "source": "STOPP v3 H3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "NSAID over 3 months for joint pain, paracetamol untried: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "nsaid"
+  ],
+  "ans": {
+   "nsaid_oa_over_3m_paracetamol_untried": true
+  },
+  "ask": {
+   "nsaid_oa_over_3m_paracetamol_untried": "Is the NSAID used for joint (osteoarthritis) pain for over 3 months, without paracetamol having been tried first?"
+  }
+ },
+ {
+  "id": "STOPP-H4",
+  "group": "C",
+  "topic": "Long-term steroid alone for rheumatoid arthritis",
+  "source": "STOPP v3 H4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-term steroid alone for rheumatoid arthritis: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_corticosteroid"
+  ],
+  "absent": [
+   "dmard"
+  ],
+  "cond": [
+   "rheumatoid_arthritis"
+  ],
+  "ans": {
+   "steroid_over_3_months": true
+  },
+  "ask": {
+   "steroid_over_3_months": "Have steroid tablets been taken for more than 3 months?"
+  }
+ },
+ {
+  "id": "STOPP-H5",
+  "group": "C",
+  "topic": "Steroid tablets for osteoarthritis",
+  "source": "STOPP v3 H5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Steroid tablets for osteoarthritis: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_corticosteroid"
+  ],
+  "cond": [
+   "osteoarthritis"
+  ]
+ },
+ {
+  "id": "STOPP-H6",
+  "group": "C",
+  "topic": "Long-term NSAID or colchicine for gout without allopurinol-type drug",
+  "source": "STOPP v3 H6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-term NSAID or colchicine for gout without allopurinol-type drug: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "nsaid",
+   "colchicine"
+  ],
+  "absent": [
+   "xanthine_oxidase_inhibitor"
+  ],
+  "cond": [
+   "gout"
+  ],
+  "ans": {
+   "gout_drug_over_3_months": true
+  },
+  "ask": {
+   "gout_drug_over_3_months": "Has this gout treatment (NSAID or colchicine) been taken for more than 3 months?"
+  },
+  "note": "Needs 'no xanthine-oxidase inhibitor on list' logic"
+ },
+ {
+  "id": "STOPP-H7",
+  "group": "A",
+  "topic": "NSAID with steroid tablets for arthritis",
+  "source": "STOPP v3 H7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "NSAID with steroid tablets for arthritis: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "nsaid"
+  ],
+  "b": [
+   "systemic_corticosteroid"
+  ]
+ },
+ {
+  "id": "STOPP-H8",
+  "group": "C",
+  "topic": "Bisphosphonate tablets with upper gut disease",
+  "source": "STOPP v3 H8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Bisphosphonate tablets with upper gut disease: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "oral_bisphosphonate"
+  ],
+  "cond": [
+   "swallowing_difficulty",
+   "upper_gi_disease",
+   "peptic_ulcer_history",
+   "gi_bleeding"
+  ]
+ },
+ {
+  "id": "STOPP-H9",
+  "group": "C",
+  "topic": "Long-term opioid for osteoarthritis",
+  "source": "STOPP v3 H9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-term opioid for osteoarthritis: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "opioid"
+  ],
+  "cond": [
+   "osteoarthritis"
+  ],
+  "ans": {
+   "opioid_long_term": true
+  },
+  "ask": {
+   "opioid_long_term": "Is the opioid taken long term (more than 3 months)?"
+  }
+ },
+ {
+  "id": "STOPP-I1",
+  "group": "C",
+  "topic": "Bladder antimuscarinic with dementia",
+  "source": "STOPP v3 I1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Bladder antimuscarinic with dementia: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_antimuscarinic"
+  ],
+  "cond": [
+   "dementia"
+  ]
+ },
+ {
+  "id": "STOPP-I2",
+  "group": "C",
+  "topic": "Bladder antimuscarinic with glaucoma",
+  "source": "STOPP v3 I2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Bladder antimuscarinic with glaucoma: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_antimuscarinic"
+  ],
+  "cond": [
+   "narrow_angle_glaucoma"
+  ]
+ },
+ {
+  "id": "STOPP-I3",
+  "group": "D",
+  "topic": "Bladder antimuscarinic with enlarged prostate and high residual urine",
+  "source": "STOPP v3 I3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs post-void residual volume"
+ },
+ {
+  "id": "STOPP-I4",
+  "group": "C",
+  "topic": "Bladder antimuscarinic with constipation",
+  "source": "STOPP v3 I4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Bladder antimuscarinic with constipation: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_antimuscarinic"
+  ],
+  "cond": [
+   "constipation"
+  ]
+ },
+ {
+  "id": "STOPP-I5",
+  "group": "C",
+  "topic": "Alpha blocker with fainting on standing",
+  "source": "STOPP v3 I5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Alpha blocker with fainting on standing: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "alpha_1_blocker_except_silodosin"
+  ],
+  "cond": [
+   "low_bp_on_standing",
+   "fainting_history"
+  ]
+ },
+ {
+  "id": "STOPP-I6",
+  "group": "D",
+  "topic": "Mirabegron with unstable or severe high blood pressure",
+  "source": "STOPP v3 I6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs BP values"
+ },
+ {
+  "id": "STOPP-I7",
+  "group": "C",
+  "topic": "Duloxetine with urge incontinence",
+  "source": "STOPP v3 I7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Duloxetine with urge incontinence: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "duloxetine"
+  ],
+  "cond": [
+   "urge_incontinence"
+  ]
+ },
+ {
+  "id": "STOPP-I8",
+  "group": "D",
+  "topic": "Antibiotic for urine bacteria without symptoms",
+  "source": "STOPP v3 I8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs urine test and symptom assessment"
+ },
+ {
+  "id": "STOPP-J1",
+  "group": "A",
+  "topic": "Long-acting sulfonylurea in type 2 diabetes",
+  "source": "STOPP v3 J1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Long-acting sulfonylurea in type 2 diabetes: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "long_half_life_sulfonylurea"
+  ],
+  "note": "Overlaps the Beers sulfonylurea sample rule; use the drugs the criterion names"
+ },
+ {
+  "id": "STOPP-J2",
+  "group": "C",
+  "topic": "Glitazone with heart failure",
+  "source": "STOPP v3 J2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Glitazone with heart failure: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "thiazolidinedione"
+  ],
+  "cond": [
+   "heart_failure"
+  ]
+ },
+ {
+  "id": "STOPP-J3",
+  "group": "C",
+  "topic": "Non-selective beta-blocker in diabetes with frequent lows",
+  "source": "STOPP v3 J3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Non-selective beta-blocker in diabetes with frequent lows: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "non_selective_beta_blocker"
+  ],
+  "cond_all": [
+   "diabetes",
+   "frequent_hypoglycaemia"
+  ]
+ },
+ {
+  "id": "STOPP-J4",
+  "group": "C",
+  "topic": "SGLT2 inhibitor with symptomatic low blood pressure",
+  "source": "STOPP v3 J4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "SGLT2 inhibitor with symptomatic low blood pressure: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "sglt2_inhibitor"
+  ],
+  "cond": [
+   "symptomatic_low_bp"
+  ]
+ },
+ {
+  "id": "STOPP-J5",
+  "group": "C",
+  "topic": "Oestrogen after breast cancer",
+  "source": "STOPP v3 J5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Oestrogen after breast cancer: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_oestrogen"
+  ],
+  "cond": [
+   "breast_cancer"
+  ]
+ },
+ {
+  "id": "STOPP-J6",
+  "group": "C",
+  "topic": "Oestrogen after a blood clot",
+  "source": "STOPP v3 J6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Oestrogen after a blood clot: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_oestrogen"
+  ],
+  "cond": [
+   "previous_blood_clot"
+  ]
+ },
+ {
+  "id": "STOPP-J7",
+  "group": "C",
+  "topic": "Hormone therapy with narrowed arteries",
+  "source": "STOPP v3 J7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Hormone therapy with narrowed arteries: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_oestrogen"
+  ],
+  "b": [
+   "progestogen"
+  ],
+  "cond": [
+   "vascular_disease"
+  ]
+ },
+ {
+  "id": "STOPP-J8",
+  "group": "B",
+  "topic": "Oestrogen without progestogen with womb present",
+  "source": "STOPP v3 J8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Oestrogen without progestogen with womb present: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_oestrogen"
+  ],
+  "absent": [
+   "progestogen"
+  ],
+  "ans": {
+   "has_uterus": true
+  },
+  "ask": {
+   "has_uterus": "Does she still have her womb (uterus)?"
+  }
+ },
+ {
+  "id": "STOPP-J9",
+  "group": "D",
+  "topic": "Levothyroxine for mildly raised TSH",
+  "source": "STOPP v3 J9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs thyroid test values"
+ },
+ {
+  "id": "STOPP-J10",
+  "group": "B",
+  "topic": "Desmopressin for bladder leakage or frequency",
+  "source": "STOPP v3 J10 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Desmopressin for bladder leakage or frequency: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "desmopressin"
+  ],
+  "ans": {
+   "desmopressin_for_bladder": true
+  },
+  "ask": {
+   "desmopressin_for_bladder": "Is desmopressin used for bladder leakage or frequent urination?"
+  }
+ },
+ {
+  "id": "STOPP-K1",
+  "group": "C",
+  "topic": "Benzodiazepine with repeated falls",
+  "source": "STOPP v3 K1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Benzodiazepine with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "benzodiazepine"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K2",
+  "group": "C",
+  "topic": "Antipsychotic with repeated falls",
+  "source": "STOPP v3 K2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Antipsychotic with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antipsychotic"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K3",
+  "group": "D",
+  "topic": "Vasodilator with falls and drop in standing blood pressure",
+  "source": "STOPP v3 K3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs standing blood pressure measurement"
+ },
+ {
+  "id": "STOPP-K4",
+  "group": "C",
+  "topic": "Z-drug with repeated falls",
+  "source": "STOPP v3 K4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Z-drug with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "z_drug"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K5",
+  "group": "C",
+  "topic": "Anti-epileptic with repeated falls",
+  "source": "STOPP v3 K5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Anti-epileptic with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antiepileptic"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K6",
+  "group": "C",
+  "topic": "First-generation antihistamine with repeated falls",
+  "source": "STOPP v3 K6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "First-generation antihistamine with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "first_generation_antihistamine"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K7",
+  "group": "C",
+  "topic": "Opioid with repeated falls",
+  "source": "STOPP v3 K7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Opioid with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "opioid"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K8",
+  "group": "C",
+  "topic": "Antidepressant with repeated falls",
+  "source": "STOPP v3 K8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Antidepressant with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "antidepressant"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K9",
+  "group": "C",
+  "topic": "Alpha blocker for blood pressure with repeated falls",
+  "source": "STOPP v3 K9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Alpha blocker for blood pressure with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "alpha_blocker_antihypertensive"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K10",
+  "group": "C",
+  "topic": "Alpha blocker for prostate symptoms with repeated falls",
+  "source": "STOPP v3 K10 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Alpha blocker for prostate symptoms with repeated falls: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "alpha_1_blocker_except_silodosin"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ]
+ },
+ {
+  "id": "STOPP-K11",
+  "group": "C",
+  "topic": "Centrally acting blood pressure drugs (falls section)",
+  "source": "STOPP v3 K11 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Centrally acting blood pressure drugs (falls section): doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "centrally_acting_antihypertensive"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ],
+  "note": "Appendix 1 gives no condition; presumed from section heading. Check the original"
+ },
+ {
+  "id": "STOPP-K12",
+  "group": "C",
+  "topic": "Bladder antimuscarinic (falls section)",
+  "source": "STOPP v3 K12 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Bladder antimuscarinic (falls section): doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "systemic_antimuscarinic"
+  ],
+  "cond": [
+   "recurrent_falls"
+  ],
+  "note": "Appendix 1 gives no condition; presumed from section heading. Check the original"
+ },
+ {
+  "id": "STOPP-L1",
+  "group": "D",
+  "topic": "Strong opioid as first choice for mild pain",
+  "source": "STOPP v3 L1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs pain severity and treatment line"
+ },
+ {
+  "id": "STOPP-L2",
+  "group": "B",
+  "topic": "Daily opioid without a laxative",
+  "source": "STOPP v3 L2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Daily opioid without a laxative: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "opioid"
+  ],
+  "absent": [
+   "laxative"
+  ],
+  "ans": {
+   "opioid_daily": true
+  },
+  "ask": {
+   "opioid_daily": "Is the opioid taken every day (not only when needed)?"
+  },
+  "note": "Needs 'no laxative on list' logic"
+ },
+ {
+  "id": "STOPP-L3",
+  "group": "D",
+  "topic": "Long-acting opioid without short-acting one for breakthrough pain",
+  "source": "STOPP v3 L3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs the tablet formulation (long- vs short-acting), which the ingredient table does not hold"
+ },
+ {
+  "id": "STOPP-L4",
+  "group": "C",
+  "topic": "Lidocaine patch for arthritis pain",
+  "source": "STOPP v3 L4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Lidocaine patch for arthritis pain: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "topical_lidocaine_patch"
+  ],
+  "cond": [
+   "osteoarthritis"
+  ]
+ },
+ {
+  "id": "STOPP-L5",
+  "group": "B",
+  "topic": "Gabapentin or pregabalin for non-nerve pain",
+  "source": "STOPP v3 L5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Gabapentin or pregabalin for non-nerve pain: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "gabapentinoid"
+  ],
+  "ans": {
+   "gabapentinoid_for_nerve_pain": false
+  },
+  "ask": {
+   "gabapentinoid_for_nerve_pain": "Is gabapentin or pregabalin used for nerve pain?"
+  }
+ },
+ {
+  "id": "STOPP-L6",
+  "group": "C",
+  "topic": "Paracetamol 3 g or more a day with liver disease or poor nutrition",
+  "source": "STOPP v3 L6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "age_risk",
+  "status": "drafted",
+  "message": "Paracetamol 3 g or more a day with liver disease or poor nutrition: doctors often review this in older adults.",
+  "question": "Is this still the right medicine for me, given my age and health?",
+  "a": [
+   "paracetamol"
+  ],
+  "cond": [
+   "chronic_liver_disease"
+  ],
+  "ans": {
+   "paracetamol_3g_daily": true
+  },
+  "ask": {
+   "paracetamol_3g_daily": "Is paracetamol taken at 3 g or more in 24 hours?"
+  },
+  "note": "PARTIAL: the low-BMI part needs measurement"
+ },
+ {
+  "id": "STOPP-M1",
+  "group": "A",
+  "topic": "Two or more anticholinergic-type medicines together",
+  "source": "STOPP v3 M1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "interaction",
+  "status": "drafted",
+  "message": "Two or more anticholinergic-type medicines together: these medicines may not be a good mix in older adults.",
+  "question": "Is it safe for me to take these medicines together?",
+  "a": [
+   "anticholinergic_burden_drugs"
+  ],
+  "count_min": 2
+ },
+ {
+  "id": "START-A1",
+  "group": "D",
+  "topic": "Any clearly indicated medicine missing",
+  "source": "START v3 A1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs clinical judgement of indication"
+ },
+ {
+  "id": "START-B1",
+  "group": "D",
+  "topic": "Blood pressure medicine for high readings",
+  "source": "START v3 B1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs BP values and frailty status"
+ },
+ {
+  "id": "START-B2",
+  "group": "C",
+  "topic": "Statin with vascular disease",
+  "source": "START v3 B2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Statin with vascular disease: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "statin"
+  ],
+  "cond": [
+   "vascular_disease"
+  ],
+  "note": "Exception: end of life or frailty"
+ },
+ {
+  "id": "START-B3",
+  "group": "C",
+  "topic": "ACE inhibitor with coronary artery disease",
+  "source": "START v3 B3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "ACE inhibitor with coronary artery disease: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "ace_inhibitor"
+  ],
+  "cond": [
+   "coronary_artery_disease"
+  ]
+ },
+ {
+  "id": "START-B4",
+  "group": "C",
+  "topic": "Beta-blocker with symptomatic coronary disease",
+  "source": "START v3 B4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Beta-blocker with symptomatic coronary disease: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "beta_blocker"
+  ],
+  "cond": [
+   "angina"
+  ]
+ },
+ {
+  "id": "START-B5",
+  "group": "D",
+  "topic": "ACE inhibitor for weak-pump heart failure",
+  "source": "START v3 B5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs ejection fraction"
+ },
+ {
+  "id": "START-B6",
+  "group": "D",
+  "topic": "Beta-blocker for stable weak-pump heart failure",
+  "source": "START v3 B6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs ejection fraction"
+ },
+ {
+  "id": "START-B7",
+  "group": "D",
+  "topic": "Aldosterone blocker in heart failure with adequate kidneys",
+  "source": "START v3 B7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs kidney function (eGFR)"
+ },
+ {
+  "id": "START-B8",
+  "group": "C",
+  "topic": "SGLT2 inhibitor in symptomatic heart failure",
+  "source": "START v3 B8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "SGLT2 inhibitor in symptomatic heart failure: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "sglt2_inhibitor"
+  ],
+  "cond": [
+   "heart_failure"
+  ]
+ },
+ {
+  "id": "START-B9",
+  "group": "D",
+  "topic": "Sacubitril/valsartan for persistent weak-pump heart failure",
+  "source": "START v3 B9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs ejection fraction and dose history"
+ },
+ {
+  "id": "START-B10",
+  "group": "D",
+  "topic": "Beta-blocker for AF with uncontrolled heart rate",
+  "source": "START v3 B10 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs heart rate"
+ },
+ {
+  "id": "START-B11",
+  "group": "D",
+  "topic": "IV iron in weak-pump heart failure with iron deficiency",
+  "source": "START v3 B11 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs ejection fraction and iron tests"
+ },
+ {
+  "id": "START-C1",
+  "group": "C",
+  "topic": "Anticoagulant for atrial fibrillation",
+  "source": "START v3 C1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Anticoagulant for atrial fibrillation: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "anticoagulant"
+  ],
+  "cond": [
+   "atrial_fibrillation"
+  ]
+ },
+ {
+  "id": "START-C2",
+  "group": "C",
+  "topic": "Antiplatelet with vascular disease",
+  "source": "START v3 C2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Antiplatelet with vascular disease: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "antiplatelet"
+  ],
+  "cond": [
+   "vascular_disease"
+  ]
+ },
+ {
+  "id": "START-D1",
+  "group": "C",
+  "topic": "Levodopa or dopamine agonist for disabling Parkinson's",
+  "source": "START v3 D1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Levodopa or dopamine agonist for disabling Parkinson's: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "levodopa",
+   "dopamine_agonist"
+  ],
+  "cond": [
+   "parkinsonism"
+  ],
+  "note": "Disability is a judgement"
+ },
+ {
+  "id": "START-D2",
+  "group": "C",
+  "topic": "Non-TCA antidepressant for major depression",
+  "source": "START v3 D2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Non-TCA antidepressant for major depression: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "non_tca_antidepressant"
+  ],
+  "cond": [
+   "major_depression"
+  ]
+ },
+ {
+  "id": "START-D3",
+  "group": "C",
+  "topic": "Dementia drug for mild-moderate Alzheimer's",
+  "source": "START v3 D3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Dementia drug for mild-moderate Alzheimer's: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "acetylcholinesterase_inhibitor"
+  ],
+  "cond": [
+   "alzheimers_dementia"
+  ],
+  "note": "Severity staging"
+ },
+ {
+  "id": "START-D4",
+  "group": "C",
+  "topic": "Rivastigmine for Lewy body or Parkinson's dementia",
+  "source": "START v3 D4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Rivastigmine for Lewy body or Parkinson's dementia: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "rivastigmine"
+  ],
+  "cond": [
+   "lewy_body_dementia",
+   "parkinson_disease_dementia"
+  ]
+ },
+ {
+  "id": "START-D5",
+  "group": "C",
+  "topic": "Anxiety medicine for severe persistent anxiety",
+  "source": "START v3 D5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Anxiety medicine for severe persistent anxiety: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "ssri",
+   "snri",
+   "pregabalin"
+  ],
+  "cond": [
+   "severe_anxiety"
+  ]
+ },
+ {
+  "id": "START-D6",
+  "group": "D",
+  "topic": "Dopamine agonist for restless legs",
+  "source": "START v3 D6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs iron and kidney tests"
+ },
+ {
+  "id": "START-D7",
+  "group": "C",
+  "topic": "Propranolol for disabling essential tremor",
+  "source": "START v3 D7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Propranolol for disabling essential tremor: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "propranolol"
+  ],
+  "cond": [
+   "essential_tremor"
+  ]
+ },
+ {
+  "id": "START-E1",
+  "group": "D",
+  "topic": "Calcitriol in severe kidney disease",
+  "source": "START v3 E1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs eGFR, calcium and PTH labs"
+ },
+ {
+  "id": "START-E2",
+  "group": "D",
+  "topic": "Phosphate binder in severe kidney disease",
+  "source": "START v3 E2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs eGFR and phosphate labs"
+ },
+ {
+  "id": "START-E3",
+  "group": "D",
+  "topic": "EPO drug for anaemia in severe kidney disease",
+  "source": "START v3 E3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs eGFR and haemoglobin"
+ },
+ {
+  "id": "START-E4",
+  "group": "D",
+  "topic": "ACE inhibitor or ARB for kidney disease with protein loss",
+  "source": "START v3 E4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs urine albumin value"
+ },
+ {
+  "id": "START-F1",
+  "group": "C",
+  "topic": "PPI for severe reflux or oesophageal stricture",
+  "source": "START v3 F1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "PPI for severe reflux or oesophageal stricture: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "ppi"
+  ],
+  "cond": [
+   "severe_reflux"
+  ]
+ },
+ {
+  "id": "START-F2",
+  "group": "C",
+  "topic": "PPI when on aspirin with ulcer or reflux history",
+  "source": "START v3 F2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "PPI when on aspirin with ulcer or reflux history: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "ppi"
+  ],
+  "req": [
+   "aspirin"
+  ],
+  "cond": [
+   "peptic_ulcer_history",
+   "upper_gi_disease"
+  ],
+  "note": "Aspirin must be on the list; PPI absent"
+ },
+ {
+  "id": "START-F3",
+  "group": "A",
+  "topic": "PPI with an NSAID",
+  "source": "START v3 F3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "PPI with an NSAID: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "ppi"
+  ],
+  "req": [
+   "nsaid"
+  ],
+  "note": "NSAID on list and no PPI on list"
+ },
+ {
+  "id": "START-F4",
+  "group": "C",
+  "topic": "Fibre for diverticular disease with constipation",
+  "source": "START v3 F4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Fibre for diverticular disease with constipation: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "fibre_supplement"
+  ],
+  "cond_all": [
+   "diverticular_disease",
+   "constipation"
+  ]
+ },
+ {
+  "id": "START-F5",
+  "group": "C",
+  "topic": "Osmotic laxative for chronic constipation",
+  "source": "START v3 F5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Osmotic laxative for chronic constipation: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "osmotic_laxative"
+  ],
+  "cond": [
+   "constipation"
+  ]
+ },
+ {
+  "id": "START-F6",
+  "group": "B",
+  "topic": "Probiotic alongside antibiotics",
+  "source": "START v3 F6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Probiotic alongside antibiotics: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "probiotic"
+  ],
+  "req": [
+   "antibiotic"
+  ],
+  "ans": {
+   "immunocompromised_or_very_frail": false
+  },
+  "ask": {
+   "immunocompromised_or_very_frail": "Is the person immunocompromised or severely debilitated?"
+  },
+  "note": "Antibiotic on list and no probiotic"
+ },
+ {
+  "id": "START-F7",
+  "group": "D",
+  "topic": "H. pylori treatment for active ulcer",
+  "source": "START v3 F7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Multi-drug short course is hard to recognise from a medicine list"
+ },
+ {
+  "id": "START-G1",
+  "group": "C",
+  "topic": "Long-acting inhaler for COPD or chronic asthma",
+  "source": "START v3 G1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Long-acting inhaler for COPD or chronic asthma: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "lama",
+   "laba"
+  ],
+  "cond": [
+   "copd",
+   "asthma"
+  ],
+  "note": "PARTIAL: severity stage"
+ },
+ {
+  "id": "START-G2",
+  "group": "D",
+  "topic": "Daily inhaled steroid for severe asthma or COPD",
+  "source": "START v3 G2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs lung function (FEV1) and flare-up history"
+ },
+ {
+  "id": "START-G3",
+  "group": "D",
+  "topic": "Home oxygen for chronic low oxygen",
+  "source": "START v3 G3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs oxygen measurements"
+ },
+ {
+  "id": "START-H1",
+  "group": "C",
+  "topic": "DMARD for active rheumatoid arthritis",
+  "source": "START v3 H1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "DMARD for active rheumatoid arthritis: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "dmard"
+  ],
+  "cond": [
+   "rheumatoid_arthritis"
+  ]
+ },
+ {
+  "id": "START-H2",
+  "group": "B",
+  "topic": "Bone protection with long-term steroid tablets",
+  "source": "START v3 H2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Bone protection with long-term steroid tablets: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "req": [
+   "systemic_corticosteroid"
+  ],
+  "missing_all": [
+   "bisphosphonate",
+   "vitamin_d",
+   "calcium"
+  ],
+  "ans": {
+   "steroid_long_term": true
+  },
+  "ask": {
+   "steroid_long_term": "Are steroid tablets taken long term?"
+  },
+  "note": "Steroid on list"
+ },
+ {
+  "id": "START-H3",
+  "group": "C",
+  "topic": "Vitamin D with osteoporosis or fragility fracture",
+  "source": "START v3 H3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Vitamin D with osteoporosis or fragility fracture: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "vitamin_d"
+  ],
+  "cond": [
+   "osteoporosis",
+   "fragility_fracture"
+  ]
+ },
+ {
+  "id": "START-H4",
+  "group": "C",
+  "topic": "Bone-strengthening drug for osteoporosis",
+  "source": "START v3 H4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Bone-strengthening drug for osteoporosis: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "bisphosphonate",
+   "teriparatide",
+   "denosumab"
+  ],
+  "cond": [
+   "osteoporosis",
+   "fragility_fracture"
+  ],
+  "note": "Exception: poor life expectancy (clinical)"
+ },
+ {
+  "id": "START-H5",
+  "group": "D",
+  "topic": "Vitamin D for confirmed deficiency in at-risk people",
+  "source": "START v3 H5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs vitamin D level and bone density"
+ },
+ {
+  "id": "START-H6",
+  "group": "D",
+  "topic": "Follow-on treatment after stopping denosumab",
+  "source": "START v3 H6 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs medicine history: a stopped medicine is not on the current list"
+ },
+ {
+  "id": "START-H7",
+  "group": "D",
+  "topic": "Follow-on treatment after stopping teriparatide",
+  "source": "START v3 H7 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs medicine history: a stopped medicine is not on the current list"
+ },
+ {
+  "id": "START-H8",
+  "group": "C",
+  "topic": "Allopurinol-type drug for recurrent gout",
+  "source": "START v3 H8 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Allopurinol-type drug for recurrent gout: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "xanthine_oxidase_inhibitor"
+  ],
+  "cond": [
+   "gout"
+  ]
+ },
+ {
+  "id": "START-H9",
+  "group": "A",
+  "topic": "Folic acid with methotrexate",
+  "source": "START v3 H9 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Folic acid with methotrexate: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "folic_acid"
+  ],
+  "req": [
+   "methotrexate"
+  ],
+  "note": "Methotrexate on list and no folic acid"
+ },
+ {
+  "id": "START-I1",
+  "group": "C",
+  "topic": "Alpha blocker for prostate urinary symptoms",
+  "source": "START v3 I1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Alpha blocker for prostate urinary symptoms: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "alpha_1_blocker"
+  ],
+  "cond": [
+   "bph_symptoms"
+  ],
+  "note": "Exception: surgery appropriate (clinical)"
+ },
+ {
+  "id": "START-I2",
+  "group": "C",
+  "topic": "5-alpha reductase inhibitor for prostate symptoms",
+  "source": "START v3 I2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "5-alpha reductase inhibitor for prostate symptoms: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "five_alpha_reductase_inhibitor"
+  ],
+  "cond": [
+   "bph_symptoms"
+  ],
+  "note": "Exception: surgery appropriate (clinical)"
+ },
+ {
+  "id": "START-I3",
+  "group": "C",
+  "topic": "Vaginal oestrogen for atrophic vaginitis",
+  "source": "START v3 I3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Vaginal oestrogen for atrophic vaginitis: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "vaginal_oestrogen"
+  ],
+  "cond": [
+   "atrophic_vaginitis"
+  ]
+ },
+ {
+  "id": "START-I4",
+  "group": "C",
+  "topic": "Vaginal oestrogen for recurrent urine infections",
+  "source": "START v3 I4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Vaginal oestrogen for recurrent urine infections: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "vaginal_oestrogen"
+  ],
+  "cond": [
+   "recurrent_uti"
+  ]
+ },
+ {
+  "id": "START-I5",
+  "group": "C",
+  "topic": "Erection medicine for distressing dysfunction",
+  "source": "START v3 I5 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Erection medicine for distressing dysfunction: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "pde5_inhibitor"
+  ],
+  "cond": [
+   "erectile_dysfunction"
+  ]
+ },
+ {
+  "id": "START-J1",
+  "group": "D",
+  "topic": "ACE inhibitor or ARB in diabetes with kidney disease",
+  "source": "START v3 J1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs urine protein tests and eGFR"
+ },
+ {
+  "id": "START-K1",
+  "group": "D",
+  "topic": "Strong opioid for moderate-severe non-arthritis pain",
+  "source": "START v3 K1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs pain severity and prior treatments"
+ },
+ {
+  "id": "START-K2",
+  "group": "B",
+  "topic": "Laxative with regular opioids",
+  "source": "START v3 K2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Laxative with regular opioids: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "laxative"
+  ],
+  "req": [
+   "opioid"
+  ],
+  "ans": {
+   "opioid_daily": true
+  },
+  "ask": {
+   "opioid_daily": "Is the opioid taken every day (not only when needed)?"
+  },
+  "note": "Opioid on list and no laxative"
+ },
+ {
+  "id": "START-K3",
+  "group": "C",
+  "topic": "Lidocaine patch for localized nerve pain",
+  "source": "START v3 K3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "missing",
+  "status": "drafted",
+  "message": "Lidocaine patch for localized nerve pain: a medicine usually considered in this situation was not found on the list.",
+  "question": "Should I be taking a medicine for this, or is there a reason I am not?",
+  "a": [
+   "topical_lidocaine_patch"
+  ],
+  "cond": [
+   "neuropathic_pain"
+  ]
+ },
+ {
+  "id": "START-L1",
+  "group": "D",
+  "topic": "Yearly flu vaccine",
+  "source": "START v3 L1 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs vaccination history; follow the Indian national schedule"
+ },
+ {
+  "id": "START-L2",
+  "group": "D",
+  "topic": "Pneumococcal vaccine",
+  "source": "START v3 L2 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs vaccination history; follow the Indian national schedule"
+ },
+ {
+  "id": "START-L3",
+  "group": "D",
+  "topic": "Shingles (varicella-zoster) vaccine",
+  "source": "START v3 L3 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs vaccination history; follow the Indian national schedule"
+ },
+ {
+  "id": "START-L4",
+  "group": "D",
+  "topic": "COVID-19 vaccine",
+  "source": "START v3 L4 (O'Mahony et al., Eur Geriatr Med 2023)",
+  "min_age": 65,
+  "category": "not_assessable",
+  "status": "not_assessable",
+  "reason": "Needs vaccination history; follow the Indian national schedule"
+ }
 ]
