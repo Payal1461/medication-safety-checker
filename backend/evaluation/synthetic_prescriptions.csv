@@ -1,0 +1,101 @@
+id,persona,age,medicines,conditions,answers
+P001,Diabetes and blood pressure,83,Forxiga;Telma H,diabetes,
+P002,Heart failure,86,Lasilactone;Telma;Concor;Lanoxin,heart_failure,beta_blocker_only_for_bp=yes;potassium_checked_6m=yes
+P003,Atrial fibrillation,67,Acitrom,atrial_fibrillation,
+P004,Coronary disease,92,Ecosprin 75;Rosuvas;Isordil;Concor;Cardace;Combiflam,coronary_artery_disease;vascular_disease,beta_blocker_only_for_bp=yes;nsaid_long_term=no;aspirin_high_dose_long_term=no;has_vascular_disease=no;nsaid_oa_over_3m_paracetamol_untried=yes
+P005,Osteoarthritis pain,83,Zerodol P,osteoarthritis,nsaid_oa_over_3m_paracetamol_untried=yes
+P006,Dementia,92,Aricept,dementia;parkinsonism,
+P007,Prostate and bladder,74,Veltam,bph_symptoms;urge_incontinence,
+P008,Parkinson's,84,Tidomet;Stemetil;Risperdal,parkinsonism,antipsychotic_dementia_unreviewed=no;antipsychotic_for_sleep=no
+P009,"Anxiety, sleep, mood",86,Zoloft;Avil,severe_anxiety,antihistamine_for_sleep=no
+P010,COPD or asthma,70,Alprax,copd,benzo_4_weeks=no;benzo_for_sleep_2_weeks=no
+P011,Gout and blood pressure,65,Zyloric;Lasix;Ecosprin 75,gout;vascular_disease,aspirin_high_dose_long_term=yes;has_vascular_disease=yes
+P012,Osteoporosis,86,Shelcal;Wysolone,osteoporosis,steroid_long_term=no
+P013,Epilepsy or nerve pain,69,Tegretol;Gabapin,,gabapentinoid_for_nerve_pain=no
+P014,Blood thinner and pain,83,Eliquis;Dolo 650;Nexito,atrial_fibrillation,
+P015,Simple list (control),77,Dolo 650;Shelcal;Pan 40,,
+P016,Diabetes and blood pressure,86,Glycomet;Cardace,diabetes;vascular_disease,
+P017,Heart failure,84,Lasilactone;Envas;Wysolone,heart_failure;atrial_fibrillation,potassium_checked_6m=yes;steroid_long_term=no
+P018,Atrial fibrillation,71,Eliquis;Met XL;Calaptin,atrial_fibrillation,beta_blocker_only_for_bp=yes
+P019,Coronary disease,78,Ecosprin 75;Clopilet;Cardace,coronary_artery_disease;vascular_disease;angina,aspirin_high_dose_long_term=no;has_vascular_disease=yes
+P020,Osteoarthritis pain,75,Voveran,osteoarthritis,nsaid_oa_over_3m_paracetamol_untried=no
+P021,Dementia,78,Exelon;Concor,dementia,beta_blocker_only_for_bp=no
+P022,Prostate and bladder,84,Urimax;Oxytol,bph_symptoms;constipation,
+P023,Parkinson's,78,Syndopa;Serenace,parkinsonism;recurrent_falls,antipsychotic_dementia_unreviewed=yes;antipsychotic_for_sleep=no
+P024,"Anxiety, sleep, mood",67,Rivotril;Avil;Telma,major_depression;severe_anxiety;recurrent_falls,benzo_4_weeks=yes;benzo_for_sleep_2_weeks=no;antihistamine_for_sleep=no
+P025,COPD or asthma,79,Spiriva;theophylline;Wysolone;Alprax,copd,benzo_4_weeks=no;benzo_for_sleep_2_weeks=no;steroid_long_term=no
+P026,Gout and blood pressure,86,Brufen;Amlokind,gout,nsaid_oa_over_3m_paracetamol_untried=yes;gout_drug_over_3_months=no
+P027,Osteoporosis,88,Uprise D3;Fosamax;Wysolone,osteoporosis;fragility_fracture,steroid_long_term=no
+P028,Epilepsy or nerve pain,82,Gabapin,recurrent_falls,gabapentinoid_for_nerve_pain=yes
+P029,Blood thinner and pain,84,Acitrom;Nexito,atrial_fibrillation,
+P030,Simple list (control),89,Dolo 650;Shelcal;Thyronorm;Pan 40,,
+P031,Diabetes and blood pressure,82,Forxiga;Envas,diabetes;vascular_disease;frequent_hypoglycaemia,
+P032,Heart failure,91,Lasilactone;Cardace,heart_failure,potassium_checked_6m=no
+P033,Atrial fibrillation,92,Acitrom;Clopilet;Met XL,atrial_fibrillation,beta_blocker_only_for_bp=yes
+P034,Coronary disease,80,Ecosprin 75;Atorva;Met XL;Cardace,coronary_artery_disease;vascular_disease,beta_blocker_only_for_bp=no;aspirin_high_dose_long_term=no;has_vascular_disease=yes
+P035,Osteoarthritis pain,90,Combiflam;Wysolone,osteoarthritis,nsaid_oa_over_3m_paracetamol_untried=yes;steroid_long_term=yes
+P036,Dementia,66,Exelon;Oxytol;Alprax,dementia,benzo_4_weeks=no;benzo_for_agitation=yes;benzo_for_sleep_2_weeks=no
+P037,Prostate and bladder,83,Urimax;Oxytol,bph_symptoms;urge_incontinence;constipation,
+P038,Parkinson's,88,Syndopa;Pacitane;Mirapex,parkinsonism;recurrent_falls,
+P039,"Anxiety, sleep, mood",82,Calmpose,,benzo_4_weeks=yes;benzo_for_sleep_2_weeks=no
+P040,COPD or asthma,85,Seroflo;theophylline,copd,
+P041,Gout and blood pressure,72,Lasix;Ecosprin 75,gout,aspirin_high_dose_long_term=yes;has_vascular_disease=no
+P042,Osteoporosis,81,Shelcal;Fosamax,fragility_fracture,
+P043,Epilepsy or nerve pain,67,Levipil,neuropathic_pain,
+P044,Blood thinner and pain,82,Eliquis;Dolo 650;Zoloft,atrial_fibrillation,
+P045,Simple list (control),76,Dolo 650;Shelcal;Thyronorm;Pan 40,,
+P046,Diabetes and blood pressure,91,Actos;Stamlo;Atorva;Ecosprin 75,diabetes,aspirin_high_dose_long_term=no;has_vascular_disease=yes
+P047,Heart failure,75,Lasilactone;Cardace;Concor;Aldactone,heart_failure,beta_blocker_only_for_bp=no;potassium_checked_6m=yes
+P048,Atrial fibrillation,71,Pradaxa,atrial_fibrillation,
+P049,Coronary disease,80,Ecosprin 75;Clopilet;Isordil;Concor,coronary_artery_disease;vascular_disease,beta_blocker_only_for_bp=yes;aspirin_high_dose_long_term=yes;has_vascular_disease=yes
+P050,Osteoarthritis pain,76,Zerodol P,osteoarthritis,nsaid_oa_over_3m_paracetamol_untried=yes
+P051,Dementia,78,Exelon;Risperdal;Concor,dementia;recurrent_falls,beta_blocker_only_for_bp=no;antipsychotic_dementia_unreviewed=no
+P052,Prostate and bladder,76,Urimax;Finast;Oxytol,bph_symptoms,
+P053,Parkinson's,73,Tidomet;Pacitane;Stemetil;Serenace,parkinsonism,antipsychotic_dementia_unreviewed=no;antipsychotic_for_sleep=yes
+P054,"Anxiety, sleep, mood",85,Calmpose;Telma,,benzo_4_weeks=no;benzo_for_sleep_2_weeks=no
+P055,COPD or asthma,84,Foracort,copd,
+P056,Gout and blood pressure,70,Uloric;Telma H,gout,
+P057,Osteoporosis,78,Uprise D3,osteoporosis;fragility_fracture,
+P058,Epilepsy or nerve pain,82,Keppra;Lyrica,seizure_disorder,gabapentinoid_for_nerve_pain=no
+P059,Blood thinner and pain,82,Eliquis,atrial_fibrillation,
+P060,Simple list (control),90,Dolo 650;Shelcal,,
+P061,Diabetes and blood pressure,69,Glycomet;Losar;Ecosprin 75,diabetes,aspirin_high_dose_long_term=yes;has_vascular_disease=yes
+P062,Heart failure,82,Lasix;Envas;Metolar,heart_failure,beta_blocker_only_for_bp=yes
+P063,Atrial fibrillation,92,Pradaxa;Ecosprin 75;Met XL,atrial_fibrillation;previous_stroke,beta_blocker_only_for_bp=no;aspirin_high_dose_long_term=no;has_vascular_disease=yes
+P064,Coronary disease,92,Ecosprin 75;Isordil;Met XL;Cardace;Brufen,coronary_artery_disease;vascular_disease,beta_blocker_only_for_bp=yes;nsaid_long_term=yes;aspirin_high_dose_long_term=no;has_vascular_disease=no;nsaid_oa_over_3m_paracetamol_untried=no
+P065,Osteoarthritis pain,71,Combiflam,osteoarthritis,nsaid_oa_over_3m_paracetamol_untried=yes
+P066,Dementia,85,Exelon;Risperdal;Metolar,dementia;parkinsonism,beta_blocker_only_for_bp=no;antipsychotic_dementia_unreviewed=no
+P067,Prostate and bladder,90,Veltam;Finast,bph_symptoms;constipation,
+P068,Parkinson's,86,Syndopa,parkinsonism,
+P069,"Anxiety, sleep, mood",68,Zolfresh;Avil,,zdrug_for_sleep_2_weeks=no;antihistamine_for_sleep=yes
+P070,COPD or asthma,83,Spiriva;theophylline,copd,
+P071,Gout and blood pressure,68,Losar H,gout;vascular_disease,
+P072,Osteoporosis,68,Shelcal;Wysolone,osteoporosis,steroid_long_term=no
+P073,Epilepsy or nerve pain,87,Lyrica,seizure_disorder;neuropathic_pain,gabapentinoid_for_nerve_pain=yes
+P074,Blood thinner and pain,89,Eliquis;Voveran;Nexito,atrial_fibrillation,nsaid_oa_over_3m_paracetamol_untried=yes
+P075,Simple list (control),90,Dolo 650;Shelcal;Thyronorm;Pan 40,,
+P076,Diabetes and blood pressure,92,Amaryl;Cardace;Rosuvas,diabetes,
+P077,Heart failure,78,Lasix;Cardace;Nebicard;Aldactone,heart_failure,beta_blocker_only_for_bp=yes;potassium_checked_6m=yes
+P078,Atrial fibrillation,66,Acitrom;Concor,atrial_fibrillation;previous_stroke;vascular_disease,beta_blocker_only_for_bp=yes
+P079,Coronary disease,92,Ecosprin 75;Atorva;Isordil,coronary_artery_disease;vascular_disease,aspirin_high_dose_long_term=no;has_vascular_disease=no
+P080,Osteoarthritis pain,80,Brufen;Pan 40;Shelcal,osteoarthritis,nsaid_oa_over_3m_paracetamol_untried=no
+P081,Dementia,65,Exelon;Oxytol;Rivotril;Metolar,dementia;recurrent_falls,beta_blocker_only_for_bp=yes;benzo_4_weeks=no;benzo_for_agitation=yes;benzo_for_sleep_2_weeks=no
+P082,Prostate and bladder,67,Urimax;Sorbitrate,bph_symptoms;constipation,
+P083,Parkinson's,92,Syndopa,parkinsonism,
+P084,"Anxiety, sleep, mood",86,Zolfresh;Mirtaz;Avil,major_depression,zdrug_for_sleep_2_weeks=no;antihistamine_for_sleep=no
+P085,COPD or asthma,74,Seroflo;Wysolone;Alprax,copd,benzo_4_weeks=no;benzo_for_sleep_2_weeks=no;steroid_long_term=no
+P086,Gout and blood pressure,72,Zyloric;Losar H,gout,
+P087,Osteoporosis,84,Shelcal,osteoporosis;fragility_fracture,
+P088,Epilepsy or nerve pain,79,Eptoin;Gabapin;Zoloft,neuropathic_pain,gabapentinoid_for_nerve_pain=no
+P089,Blood thinner and pain,79,Eliquis;Brufen,atrial_fibrillation,nsaid_oa_over_3m_paracetamol_untried=no
+P090,Simple list (control),91,Thyronorm,,
+P091,Diabetes and blood pressure,92,Forxiga;Stamlo;Rosuvas,diabetes,
+P092,Heart failure,74,Lasilactone;Cardace;Concor,heart_failure,beta_blocker_only_for_bp=no;potassium_checked_6m=no
+P093,Atrial fibrillation,86,Acitrom;Ecosprin 75;Concor;Calaptin,atrial_fibrillation,beta_blocker_only_for_bp=no;aspirin_high_dose_long_term=yes;has_vascular_disease=yes
+P094,Coronary disease,82,Ecosprin 75;Concor;Combiflam,coronary_artery_disease;vascular_disease,beta_blocker_only_for_bp=no;nsaid_long_term=no;aspirin_high_dose_long_term=no;has_vascular_disease=no;nsaid_oa_over_3m_paracetamol_untried=no
+P095,Osteoarthritis pain,77,Zerodol P;Omez,osteoarthritis;peptic_ulcer_history,nsaid_oa_over_3m_paracetamol_untried=no
+P096,Dementia,77,Aricept;Concor,dementia,beta_blocker_only_for_bp=yes
+P097,Prostate and bladder,85,Veltam;Oxytol;Sorbitrate,bph_symptoms;urge_incontinence,
+P098,Parkinson's,79,Syndopa;Pacitane;Perinorm,parkinsonism,
+P099,"Anxiety, sleep, mood",72,Alprax;Amlokind,major_depression;severe_anxiety;recurrent_falls,benzo_4_weeks=yes;benzo_for_sleep_2_weeks=yes
+P100,COPD or asthma,78,theophylline;Alprax,copd,benzo_4_weeks=no;benzo_for_sleep_2_weeks=yes
