@@ -29,3 +29,14 @@ def test_no_empty_classes_and_unique_drug_names():
     assert all(v for k, v in engine.CLASSES.items())
     names = [row["name"] for row in csv.DictReader(open(DATA / "drugs.csv", encoding="utf-8"))]
     assert len(names) == len(set(names))
+
+
+def test_every_assessable_rule_has_plain_why_and_structured_source():
+    for r in engine.RULES:
+        if r["category"] == "not_assessable":
+            continue
+        assert len(r["why"]) > 20, r["id"]
+        d = r["source_detail"]
+        assert d["code"] and d["section"] and d["citation"], r["id"]
+        if r["id"] != "DUP-001":
+            assert d["url"].startswith("https://"), r["id"]

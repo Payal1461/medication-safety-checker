@@ -112,3 +112,10 @@ def test_api_flow_questions_then_check():
     assert client.post("/check", json={"age": 72, "medicines": []}).status_code == 422
     assert len(client.get("/conditions").json()["conditions"]) > 50
     assert client.get("/coverage").json()["assessable"] > 100
+
+
+def test_flags_carry_why_and_source_detail():
+    r = check(["Ecosprin 75"], answers={"has_vascular_disease": False})
+    f = [x for x in r["flags"] if x["rule_id"] == "STOPP-C16"][0]
+    assert "no proven benefit" in f["why"]
+    assert f["source_detail"]["code"] == "STOPP C16" and f["source_detail"]["section"].startswith("Section C")

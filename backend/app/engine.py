@@ -110,7 +110,7 @@ def _flag(rule, medicines, ingredients, message=None):
         "rule_id": rule["id"], "type": "duplicate" if rule["category"] == "duplicate" else rule["category"],
         "medicines": medicines, "ingredients": ingredients,
         "message": message or rule["message"], "question": rule["question"],
-        "source": rule["source"], "review_status": rule["status"],
+        "source": rule["source"], "source_detail": rule["source_detail"], "why": rule["why"], "review_status": rule["status"],
     }
 
 

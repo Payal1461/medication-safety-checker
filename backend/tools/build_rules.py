@@ -5,6 +5,7 @@ from pathlib import Path
 from tools.criteria_topics import STOPP, START
 from tools.spec import SPEC
 from tools.make_data import ASK, CONDITIONS, CLASSES
+from tools.why import WHY, source_detail
 
 OUT = Path(__file__).resolve().parent.parent / "app" / "data"
 VERIFIED_FILE = Path(__file__).resolve().parent / "verified.json"
@@ -33,6 +34,7 @@ def build():
         "topic": "Same active ingredient in more than one medicine",
         "message": "These medicines may share the same active ingredient.",
         "question": "Do I need both of these medicines?", "min_age": 0,
+        "why": WHY["DUP-001"], "source_detail": source_detail("DUP-001", ""),
     }]
     not_assessable = []
     for fam, items in (("STOPP", STOPP), ("START", START)):
@@ -45,6 +47,8 @@ def build():
             msg, q = TEMPLATES[cat]
             rule = {**base, "category": cat, "status": "drafted", "message": msg.format(t=topic), "question": q}
             rule.update(spec)
+            rule["why"] = WHY[rid]
+            rule["source_detail"] = source_detail(rid, topic)
             if rule.get("ans"):
                 rule["ask"] = {k: ASK[k] for k in rule["ans"]}
             if note: rule["note"] = note
@@ -53,6 +57,10 @@ def build():
     for r in rules:
         if r["id"] in ver and r["category"] != "not_assessable":
             r["status"] = "verified"
+    missing_why = {r["id"] for r in rules if r["category"] != "not_assessable"} - set(WHY)
+    assert not missing_why, f"rules without a why: {missing_why}"
+    unused_why = set(WHY) - {r["id"] for r in rules}
+    assert not unused_why, f"why entries without a rule: {unused_why}"
     extra = set(SPEC) - {f"{f}-{r[0]}" for f, it in (("STOPP", STOPP), ("START", START)) for r in it if r[2] != "D"}
     assert not extra, f"spec entries without an assessable criterion: {extra}"
     return rules

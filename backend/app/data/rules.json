@@ -8,7 +8,15 @@
   "topic": "Same active ingredient in more than one medicine",
   "message": "These medicines may share the same active ingredient.",
   "question": "Do I need both of these medicines?",
-  "min_age": 0
+  "min_age": 0,
+  "why": "These medicines share an active ingredient, so taking both can mean taking more of it than intended.",
+  "source_detail": {
+   "code": "Own check",
+   "family": "Project",
+   "section": "Same active ingredient in more than one medicine",
+   "citation": "Rule written by the project team (not from a published criterion).",
+   "url": ""
+  }
  },
  {
   "id": "STOPP-A1",
@@ -52,6 +60,14 @@
   "ans": {
    "taken_daily": true
   },
+  "why": "Two medicines of the same type taken every day add up their effects. The criteria suggest getting the best from one medicine before adding another of the same kind.",
+  "source_detail": {
+   "code": "STOPP A3",
+   "family": "STOPP",
+   "section": "Section A: Indication of medication",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "taken_daily": "Are both taken every day (not only when needed)?"
   },
@@ -93,7 +109,15 @@
   "b": [
    "verapamil",
    "diltiazem"
-  ]
+  ],
+  "why": "Taken together, these two types of heart medicine can slow the heart too much and risk heart block.",
+  "source_detail": {
+   "code": "STOPP B3",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-B4",
@@ -120,6 +144,14 @@
   ],
   "ans": {
    "beta_blocker_only_for_bp": true
+  },
+  "why": "A beta-blocker used on its own for plain high blood pressure has no firm evidence that it works for that purpose.",
+  "source_detail": {
+   "code": "STOPP B5",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "beta_blocker_only_for_bp": "Is the beta-blocker the only blood pressure medicine, and taken only for high blood pressure (not for angina, heart rhythm or another heart problem)?"
@@ -172,6 +204,14 @@
   "cond": [
    "gout"
   ],
+  "why": "Thiazide water tablets can bring on gout attacks in people who have had gout.",
+  "source_detail": {
+   "code": "STOPP B9",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "PARTIAL: only the gout part is assessable; the blood-salt part needs lab values"
  },
  {
@@ -193,6 +233,14 @@
   "ans": {
    "loop_diuretic_for_bp": true
   },
+  "why": "A loop water tablet taken for blood pressure can make bladder leakage worse.",
+  "source_detail": {
+   "code": "STOPP B10",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "loop_diuretic_for_bp": "Is the water tablet (loop diuretic) taken for high blood pressure?"
   },
@@ -210,7 +258,15 @@
   "question": "Is this still the right medicine for me, given my age and health?",
   "a": [
    "centrally_acting_antihypertensive"
-  ]
+  ],
+  "why": "Blood pressure medicines that act on the brain are usually less well tolerated by older people than by younger people.",
+  "source_detail": {
+   "code": "STOPP B11",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-B12",
@@ -243,6 +299,14 @@
   "ans": {
    "potassium_checked_6m": false
   },
+  "why": "This combination can push blood potassium dangerously high. The criteria say potassium should be checked regularly, at least every 6 months.",
+  "source_detail": {
+   "code": "STOPP B13",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "potassium_checked_6m": "Has blood potassium been checked at least every 6 months?"
   }
@@ -263,6 +327,14 @@
   "b": [
    "nitrate"
   ],
+  "why": "Taken together, these can cause a sudden fall in blood pressure and circulation.",
+  "source_detail": {
+   "code": "STOPP B14",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "PARTIAL: the severe-heart-failure-with-low-BP branch needs BP value"
  },
  {
@@ -304,6 +376,14 @@
   "ans": {
    "nsaid_long_term": true
   },
+  "why": "In people with heart, brain or leg artery disease, long-term NSAID pain medicines can raise the risk of blood clots.",
+  "source_detail": {
+   "code": "STOPP B17",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "nsaid_long_term": "Is the pain medicine (NSAID) taken long term (more than 3 months)?"
   }
@@ -326,6 +406,14 @@
   ],
   "ans": {
    "antipsychotic_long_term": true
+  },
+  "why": "In people with heart, brain or leg artery disease, long-term antipsychotics can raise the risk of blood clots.",
+  "source_detail": {
+   "code": "STOPP B18",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "antipsychotic_long_term": "Is the antipsychotic taken long term (more than 3 months)?"
@@ -350,7 +438,15 @@
   ],
   "cond": [
    "heart_failure"
-  ]
+  ],
+  "why": "NSAIDs and steroid tablets can make heart failure worse.",
+  "source_detail": {
+   "code": "STOPP B19",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-B20",
@@ -368,6 +464,14 @@
   "cond": [
    "aortic_stenosis"
   ],
+  "why": "In severe, symptomatic aortic stenosis, blood pressure medicines can cause a severe drop in blood pressure and fainting.",
+  "source_detail": {
+   "code": "STOPP B20",
+   "family": "STOPP",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "BORDERLINE: severity and symptoms are clinical"
  },
  {
@@ -396,6 +500,14 @@
   "ans": {
    "aspirin_high_dose_long_term": true
   },
+  "why": "Aspirin above 100 mg a day, taken long term, raises the risk of bleeding without any proven extra benefit.",
+  "source_detail": {
+   "code": "STOPP C1",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "aspirin_high_dose_long_term": "Is aspirin taken long term at more than 100 mg a day?"
   }
@@ -418,6 +530,14 @@
    "bleeding_disorder",
    "recent_bleeding"
   ],
+  "why": "Blood thinners can cause serious bleeding when the person already has a high risk of major bleeding.",
+  "source_detail": {
+   "code": "STOPP C2",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "PARTIAL: the uncontrolled-severe-hypertension part needs BP values"
  },
  {
@@ -447,6 +567,14 @@
   "ans": {
    "dual_antiplatelet_over_4_weeks": true
   },
+  "why": "After a stroke, taking aspirin with clopidogrel for more than 4 weeks has no proven added long-term benefit over clopidogrel alone.",
+  "source_detail": {
+   "code": "STOPP C3",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "dual_antiplatelet_over_4_weeks": "Have aspirin and clopidogrel been taken together for more than 4 weeks?"
   },
@@ -474,6 +602,14 @@
   "cond_none": [
    "coronary_stent"
   ],
+  "why": "In atrial fibrillation, adding an antiplatelet to an anticoagulant gives no added benefit, unless there is a heart stent or a badly narrowed heart artery.",
+  "source_detail": {
+   "code": "STOPP C4",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: coronary stent or high-grade coronary narrowing needs asking"
  },
  {
@@ -494,7 +630,15 @@
   ],
   "cond": [
    "vascular_disease"
-  ]
+  ],
+  "why": "In stable artery disease, an antiplatelet together with an anticoagulant has no proven added benefit.",
+  "source_detail": {
+   "code": "STOPP C5",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-C6",
@@ -508,7 +652,15 @@
   "question": "Is this still the right medicine for me, given my age and health?",
   "a": [
    "ticlopidine"
-  ]
+  ],
+  "why": "Ticlopidine is not recommended because clopidogrel and prasugrel work as well, with stronger evidence and fewer side effects.",
+  "source_detail": {
+   "code": "STOPP C6",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-C7",
@@ -529,6 +681,14 @@
   "cond": [
    "atrial_fibrillation"
   ],
+  "why": "Antiplatelet medicines such as aspirin have not been shown to prevent stroke in atrial fibrillation. Anticoagulants are the proven option.",
+  "source_detail": {
+   "code": "STOPP C7",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Needs 'no anticoagulant on list' logic"
  },
  {
@@ -566,7 +726,15 @@
   ],
   "b": [
    "anticoagulant"
-  ]
+  ],
+  "why": "NSAID pain medicines taken with blood thinners raise the risk of major bleeding in the stomach and gut.",
+  "source_detail": {
+   "code": "STOPP C10",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-C11",
@@ -596,7 +764,15 @@
   ],
   "cond": [
    "previous_major_bleeding"
-  ]
+  ],
+  "why": "SSRI antidepressants affect the blood's clotting cells, which adds to the bleeding risk of blood thinners, especially after a previous major bleed.",
+  "source_detail": {
+   "code": "STOPP C12",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-C13",
@@ -614,7 +790,15 @@
   "b": [
    "verapamil",
    "diltiazem"
-  ]
+  ],
+  "why": "This combination raises the risk of bleeding.",
+  "source_detail": {
+   "code": "STOPP C13",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-C14",
@@ -634,7 +818,15 @@
   ],
   "b": [
    "p_gp_inhibitor"
-  ]
+  ],
+  "why": "Some medicines slow the way the body clears these blood thinners, which raises the risk of bleeding.",
+  "source_detail": {
+   "code": "STOPP C14",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-C15",
@@ -652,7 +844,15 @@
   ],
   "cond": [
    "previous_blood_clot"
-  ]
+  ],
+  "why": "These hormones can raise the chance of another blood clot in someone who has had one before.",
+  "source_detail": {
+   "code": "STOPP C15",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-C16",
@@ -669,6 +869,14 @@
   ],
   "ans": {
    "has_vascular_disease": false
+  },
+  "why": "The criteria say aspirin taken only to prevent a first heart attack or stroke, in someone who has not had one, has no proven benefit.",
+  "source_detail": {
+   "code": "STOPP C16",
+   "family": "STOPP",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "has_vascular_disease": "Has the person had a heart attack, stroke, heart stent or narrowed leg arteries?"
@@ -697,7 +905,15 @@
    "recurrent_falls",
    "urinary_retention",
    "low_bp_on_standing"
-  ]
+  ],
+  "why": "Tricyclic antidepressants can make several conditions worse, such as dementia, glaucoma, constipation, urine problems, low blood pressure on standing and falls.",
+  "source_detail": {
+   "code": "STOPP D1",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D2",
@@ -735,7 +951,15 @@
   "cond": [
    "bph_symptoms",
    "urinary_retention"
-  ]
+  ],
+  "why": "Some antipsychotics have strong drying effects that can leave a person unable to pass urine, especially with prostate problems.",
+  "source_detail": {
+   "code": "STOPP D4",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D5",
@@ -752,6 +976,14 @@
   ],
   "ans": {
    "antipsychotic_dementia_unreviewed": true
+  },
+  "why": "Taking an antipsychotic for dementia behaviour at the same dose for months without review raises the risk of movement side effects, worsening thinking, heart problems and stroke.",
+  "source_detail": {
+   "code": "STOPP D5",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "antipsychotic_dementia_unreviewed": "Is the antipsychotic for dementia-related behaviour, at an unchanged dose for over 3 months with no review?"
@@ -783,7 +1015,15 @@
   ],
   "cond": [
    "recent_bleeding"
-  ]
+  ],
+  "why": "SSRI antidepressants can make bleeding come back or get worse.",
+  "source_detail": {
+   "code": "STOPP D7",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D8",
@@ -800,6 +1040,14 @@
   ],
   "ans": {
    "benzo_4_weeks": true
+  },
+  "why": "Beyond 4 weeks, benzodiazepines add risk of drowsiness, confusion, poor balance, falls and road accidents, with no extra benefit.",
+  "source_detail": {
+   "code": "STOPP D8",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "benzo_4_weeks": "Has the benzodiazepine been taken for 4 weeks or more?"
@@ -824,6 +1072,14 @@
   "ans": {
    "benzo_for_agitation": true
   },
+  "why": "There is no evidence that benzodiazepines help agitation or psychotic symptoms in dementia.",
+  "source_detail": {
+   "code": "STOPP D9",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "benzo_for_agitation": "Is the benzodiazepine used for agitation or psychotic symptoms?"
   }
@@ -843,6 +1099,14 @@
   ],
   "ans": {
    "benzo_for_sleep_2_weeks": true
+  },
+  "why": "Used for sleep for 2 weeks or more, benzodiazepines carry a high risk of dependence, falls, fractures and road accidents.",
+  "source_detail": {
+   "code": "STOPP D10",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "benzo_for_sleep_2_weeks": "Is the benzodiazepine used for sleep, for 2 weeks or more?"
@@ -864,6 +1128,14 @@
   "ans": {
    "zdrug_for_sleep_2_weeks": true
   },
+  "why": "Z-drug sleeping tablets used for 2 weeks or more raise the risk of falls and fractures.",
+  "source_detail": {
+   "code": "STOPP D11",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "zdrug_for_sleep_2_weeks": "Is the sleeping tablet (Z-drug) used for sleep, for 2 weeks or more?"
   }
@@ -884,7 +1156,15 @@
   "cond": [
    "parkinsonism",
    "lewy_body_dementia"
-  ]
+  ],
+  "why": "Most antipsychotics can cause severe stiffness and movement side effects in Parkinson's disease or Lewy body dementia.",
+  "source_detail": {
+   "code": "STOPP D12",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D13",
@@ -901,7 +1181,15 @@
   ],
   "b": [
    "anticholinergic_antiparkinson"
-  ]
+  ],
+  "why": "Using a drying (anticholinergic) medicine to treat an antipsychotic's side effects risks anticholinergic toxicity.",
+  "source_detail": {
+   "code": "STOPP D13",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D14",
@@ -919,7 +1207,15 @@
   "cond": [
    "dementia",
    "delirium"
-  ]
+  ],
+  "why": "Strongly drying (anticholinergic) medicines can make confusion and memory problems worse in dementia or delirium.",
+  "source_detail": {
+   "code": "STOPP D14",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D15",
@@ -951,6 +1247,14 @@
   "ans": {
    "antipsychotic_for_sleep": true
   },
+  "why": "Antipsychotics are not recommended as sleeping tablets. They raise the risk of confusion, low blood pressure, movement side effects and falls.",
+  "source_detail": {
+   "code": "STOPP D16",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "antipsychotic_for_sleep": "Is the antipsychotic used to help with sleep?"
   },
@@ -973,6 +1277,14 @@
    "heart_conduction_problem",
    "fainting_history"
   ],
+  "why": "These dementia medicines can slow the heart further, risking heart conduction failure, fainting and injury.",
+  "source_detail": {
+   "code": "STOPP D17",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "PARTIAL: slow-pulse part needs measurement"
  },
  {
@@ -993,7 +1305,15 @@
    "digoxin",
    "diltiazem",
    "verapamil"
-  ]
+  ],
+  "why": "Taken with medicines that slow the heart, these dementia medicines risk heart conduction failure, fainting and injury.",
+  "source_detail": {
+   "code": "STOPP D18",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D19",
@@ -1010,7 +1330,15 @@
   ],
   "cond": [
    "seizure_disorder"
-  ]
+  ],
+  "why": "Memantine can raise the chance of seizures in people with epilepsy.",
+  "source_detail": {
+   "code": "STOPP D19",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D20",
@@ -1027,7 +1355,15 @@
   ],
   "cond": [
    "dementia"
-  ]
+  ],
+  "why": "There is no evidence that these brain-boosting products help in dementia.",
+  "source_detail": {
+   "code": "STOPP D20",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D21",
@@ -1055,7 +1391,15 @@
   ],
   "cond": [
    "essential_tremor"
-  ]
+  ],
+  "why": "There is no evidence that Parkinson's medicines help essential tremor.",
+  "source_detail": {
+   "code": "STOPP D22",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D23",
@@ -1076,7 +1420,15 @@
   ],
   "cond": [
    "drug_induced_parkinsonism"
-  ]
+  ],
+  "why": "Treating a side effect of one medicine with another medicine starts a prescribing cascade that the criteria say should be avoided.",
+  "source_detail": {
+   "code": "STOPP D23",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-D24",
@@ -1091,6 +1443,14 @@
   "a": [
    "first_generation_antihistamine"
   ],
+  "why": "Safer allergy medicines with fewer side effects are now widely available.",
+  "source_detail": {
+   "code": "STOPP D24",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "'First-line' judgement not assessed; flags any use"
  },
  {
@@ -1108,6 +1468,14 @@
   ],
   "ans": {
    "antihistamine_for_sleep": true
+  },
+  "why": "Old-type antihistamines used for sleep carry a high risk of side effects.",
+  "source_detail": {
+   "code": "STOPP D25",
+   "family": "STOPP",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "antihistamine_for_sleep": "Is the antihistamine used to help with sleep?"
@@ -1229,7 +1597,15 @@
   ],
   "cond": [
    "parkinsonism"
-  ]
+  ],
+  "why": "These anti-sickness medicines can make Parkinson's symptoms worse.",
+  "source_detail": {
+   "code": "STOPP F1",
+   "family": "STOPP",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-F2",
@@ -1257,6 +1633,14 @@
   "cond": [
    "constipation"
   ],
+  "why": "These medicines can make constipation worse.",
+  "source_detail": {
+   "code": "STOPP F3",
+   "family": "STOPP",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: no non-constipating alternative (clinical)"
  },
  {
@@ -1289,6 +1673,14 @@
    "peptic_ulcer_history",
    "upper_gi_disease"
   ],
+  "why": "Steroid tablets can bring back an ulcer or food-pipe inflammation unless a stomach-protecting medicine is also taken.",
+  "source_detail": {
+   "code": "STOPP F5",
+   "family": "STOPP",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: a PPI is also taken"
  },
  {
@@ -1307,7 +1699,15 @@
   ],
   "cond": [
    "gave"
-  ]
+  ],
+  "why": "Blood thinners and antiplatelets carry a risk of major gut bleeding in this condition.",
+  "source_detail": {
+   "code": "STOPP F6",
+   "family": "STOPP",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-F7",
@@ -1324,7 +1724,15 @@
   ],
   "cond": [
    "swallowing_difficulty"
-  ]
+  ],
+  "why": "Antipsychotics raise the risk of food or drink going into the lungs when swallowing is difficult.",
+  "source_detail": {
+   "code": "STOPP F7",
+   "family": "STOPP",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-F8",
@@ -1341,6 +1749,14 @@
   ],
   "ans": {
    "megestrol_for_appetite": true
+  },
+  "why": "Megestrol for appetite raises the risk of blood clots and death, and its benefit is unproven.",
+  "source_detail": {
+   "code": "STOPP F8",
+   "family": "STOPP",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "megestrol_for_appetite": "Is megestrol used to increase appetite?"
@@ -1367,6 +1783,14 @@
   "cond": [
    "copd"
   ],
+  "why": "Theophylline alone for COPD has a narrow safe dose range, and safer, more effective options exist.",
+  "source_detail": {
+   "code": "STOPP G1",
+   "family": "STOPP",
+   "section": "Section G: Respiratory system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Needs 'no other COPD medicine' logic"
  },
  {
@@ -1395,7 +1819,15 @@
   "cond": [
    "narrow_angle_glaucoma",
    "bladder_outflow_obstruction"
-  ]
+  ],
+  "why": "These inhalers can make glaucoma worse or cause urine retention.",
+  "source_detail": {
+   "code": "STOPP G3",
+   "family": "STOPP",
+   "section": "Section G: Respiratory system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-G4",
@@ -1428,6 +1860,14 @@
    "peptic_ulcer_history",
    "gi_bleeding"
   ],
+  "why": "NSAIDs can bring back a stomach ulcer in people with an ulcer or gut bleeding history, unless a stomach protector is also taken.",
+  "source_detail": {
+   "code": "STOPP H1",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: PPI or H2 blocker also taken"
  },
  {
@@ -1456,6 +1896,14 @@
   "ans": {
    "nsaid_oa_over_3m_paracetamol_untried": true
   },
+  "why": "For long-term joint pain, simple painkillers like paracetamol are usually as effective and safer.",
+  "source_detail": {
+   "code": "STOPP H3",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "nsaid_oa_over_3m_paracetamol_untried": "Is the NSAID used for joint (osteoarthritis) pain for over 3 months, without paracetamol having been tried first?"
   }
@@ -1482,6 +1930,14 @@
   "ans": {
    "steroid_over_3_months": true
   },
+  "why": "Long-term steroid tablets alone for rheumatoid arthritis risk the side effects of steroids.",
+  "source_detail": {
+   "code": "STOPP H4",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "steroid_over_3_months": "Have steroid tablets been taken for more than 3 months?"
   }
@@ -1501,7 +1957,15 @@
   ],
   "cond": [
    "osteoarthritis"
-  ]
+  ],
+  "why": "Steroid tablets for osteoarthritis expose the body to steroid side effects for little gain.",
+  "source_detail": {
+   "code": "STOPP H5",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-H6",
@@ -1526,6 +1990,14 @@
   "ans": {
    "gout_drug_over_3_months": true
   },
+  "why": "Allopurinol-type medicines are the preferred first choice for long-term gout prevention.",
+  "source_detail": {
+   "code": "STOPP H6",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "gout_drug_over_3_months": "Has this gout treatment (NSAID or colchicine) been taken for more than 3 months?"
   },
@@ -1546,7 +2018,15 @@
   ],
   "b": [
    "systemic_corticosteroid"
-  ]
+  ],
+  "why": "NSAIDs taken with steroid tablets raise the risk of stomach ulcers.",
+  "source_detail": {
+   "code": "STOPP H7",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-H8",
@@ -1566,7 +2046,15 @@
    "upper_gi_disease",
    "peptic_ulcer_history",
    "gi_bleeding"
-  ]
+  ],
+  "why": "Bisphosphonate tablets can inflame or ulcerate the food pipe in people with upper gut problems.",
+  "source_detail": {
+   "code": "STOPP H8",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-H9",
@@ -1587,6 +2075,14 @@
   "ans": {
    "opioid_long_term": true
   },
+  "why": "Long-term opioids for osteoarthritis lack evidence of benefit and raise the risk of serious side effects.",
+  "source_detail": {
+   "code": "STOPP H9",
+   "family": "STOPP",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "opioid_long_term": "Is the opioid taken long term (more than 3 months)?"
   }
@@ -1606,7 +2102,15 @@
   ],
   "cond": [
    "dementia"
-  ]
+  ],
+  "why": "Bladder antimuscarinic medicines can increase confusion and agitation in people with dementia.",
+  "source_detail": {
+   "code": "STOPP I1",
+   "family": "STOPP",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-I2",
@@ -1623,7 +2127,15 @@
   ],
   "cond": [
    "narrow_angle_glaucoma"
-  ]
+  ],
+  "why": "Bladder antimuscarinic medicines can trigger an acute glaucoma attack.",
+  "source_detail": {
+   "code": "STOPP I2",
+   "family": "STOPP",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-I3",
@@ -1650,7 +2162,15 @@
   ],
   "cond": [
    "constipation"
-  ]
+  ],
+  "why": "Bladder antimuscarinic medicines can make constipation worse.",
+  "source_detail": {
+   "code": "STOPP I4",
+   "family": "STOPP",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-I5",
@@ -1668,7 +2188,15 @@
   "cond": [
    "low_bp_on_standing",
    "fainting_history"
-  ]
+  ],
+  "why": "Alpha blockers can cause fainting when standing up, so they can bring on repeat fainting.",
+  "source_detail": {
+   "code": "STOPP I5",
+   "family": "STOPP",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-I6",
@@ -1695,7 +2223,15 @@
   ],
   "cond": [
    "urge_incontinence"
-  ]
+  ],
+  "why": "Duloxetine is meant for stress incontinence, not for urgency or urge incontinence.",
+  "source_detail": {
+   "code": "STOPP I7",
+   "family": "STOPP",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-I8",
@@ -1720,6 +2256,14 @@
   "a": [
    "long_half_life_sulfonylurea"
   ],
+  "why": "Long-acting sulfonylurea diabetes medicines can cause long-lasting low blood sugar.",
+  "source_detail": {
+   "code": "STOPP J1",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Overlaps the Beers sulfonylurea sample rule; use the drugs the criterion names"
  },
  {
@@ -1737,7 +2281,15 @@
   ],
   "cond": [
    "heart_failure"
-  ]
+  ],
+  "why": "Glitazone diabetes medicines can make heart failure worse.",
+  "source_detail": {
+   "code": "STOPP J2",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-J3",
@@ -1755,7 +2307,15 @@
   "cond_all": [
    "diabetes",
    "frequent_hypoglycaemia"
-  ]
+  ],
+  "why": "Non-selective beta-blockers can hide the warning signs of low blood sugar.",
+  "source_detail": {
+   "code": "STOPP J3",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-J4",
@@ -1772,7 +2332,15 @@
   ],
   "cond": [
    "symptomatic_low_bp"
-  ]
+  ],
+  "why": "SGLT2 inhibitors can make low blood pressure worse.",
+  "source_detail": {
+   "code": "STOPP J4",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-J5",
@@ -1789,7 +2357,15 @@
   ],
   "cond": [
    "breast_cancer"
-  ]
+  ],
+  "why": "Oestrogen can raise the chance of breast cancer coming back.",
+  "source_detail": {
+   "code": "STOPP J5",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-J6",
@@ -1806,7 +2382,15 @@
   ],
   "cond": [
    "previous_blood_clot"
-  ]
+  ],
+  "why": "Oestrogen can raise the chance of another blood clot.",
+  "source_detail": {
+   "code": "STOPP J6",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-J7",
@@ -1826,7 +2410,15 @@
   ],
   "cond": [
    "vascular_disease"
-  ]
+  ],
+  "why": "Hormone therapy can raise the risk of a sudden artery blockage in people with narrowed arteries.",
+  "source_detail": {
+   "code": "STOPP J7",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-J8",
@@ -1846,6 +2438,14 @@
   ],
   "ans": {
    "has_uterus": true
+  },
+  "why": "Oestrogen without a progestogen, in a woman who still has her womb, raises the risk of womb cancer.",
+  "source_detail": {
+   "code": "STOPP J8",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "has_uterus": "Does she still have her womb (uterus)?"
@@ -1877,6 +2477,14 @@
   "ans": {
    "desmopressin_for_bladder": true
   },
+  "why": "Desmopressin used for bladder leakage or frequent urination can cause low blood sodium with symptoms.",
+  "source_detail": {
+   "code": "STOPP J10",
+   "family": "STOPP",
+   "section": "Section J: Endocrine system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "desmopressin_for_bladder": "Is desmopressin used for bladder leakage or frequent urination?"
   }
@@ -1896,7 +2504,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because it can dull alertness and upset balance.",
+  "source_detail": {
+   "code": "STOPP K1",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K2",
@@ -1913,7 +2529,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because antipsychotics can cause Parkinson-like stiffness.",
+  "source_detail": {
+   "code": "STOPP K2",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K3",
@@ -1940,7 +2564,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because these sleeping tablets can cause daytime sedation and unsteadiness.",
+  "source_detail": {
+   "code": "STOPP K4",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K5",
@@ -1957,7 +2589,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because anti-epileptic medicines can dull alertness and affect balance.",
+  "source_detail": {
+   "code": "STOPP K5",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K6",
@@ -1974,7 +2614,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because old-type antihistamines can dull alertness.",
+  "source_detail": {
+   "code": "STOPP K6",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K7",
@@ -1991,7 +2639,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because opioids can dull alertness.",
+  "source_detail": {
+   "code": "STOPP K7",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K8",
@@ -2008,7 +2664,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because antidepressants can dull alertness.",
+  "source_detail": {
+   "code": "STOPP K8",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K9",
@@ -2025,7 +2689,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because alpha blockers can cause dizziness on standing.",
+  "source_detail": {
+   "code": "STOPP K9",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K10",
@@ -2042,7 +2714,15 @@
   ],
   "cond": [
    "recurrent_falls"
-  ]
+  ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because alpha blockers can cause dizziness on standing.",
+  "source_detail": {
+   "code": "STOPP K10",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-K11",
@@ -2060,6 +2740,14 @@
   "cond": [
    "recurrent_falls"
   ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because these blood pressure medicines can dull alertness and cause dizziness on standing.",
+  "source_detail": {
+   "code": "STOPP K11",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Appendix 1 gives no condition; presumed from section heading. Check the original"
  },
  {
@@ -2078,6 +2766,14 @@
   "cond": [
    "recurrent_falls"
   ],
+  "why": "This type of medicine can raise the chance of falling in a person who already falls repeatedly, because bladder antimuscarinics can dull alertness.",
+  "source_detail": {
+   "code": "STOPP K12",
+   "family": "STOPP",
+   "section": "Section K: Drug classes that raise the risk of falls",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Appendix 1 gives no condition; presumed from section heading. Check the original"
  },
  {
@@ -2109,6 +2805,14 @@
   "ans": {
    "opioid_daily": true
   },
+  "why": "Opioids taken every day without a laxative risk severe constipation.",
+  "source_detail": {
+   "code": "STOPP L2",
+   "family": "STOPP",
+   "section": "Section L: Analgesic drugs",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "opioid_daily": "Is the opioid taken every day (not only when needed)?"
   },
@@ -2139,7 +2843,15 @@
   ],
   "cond": [
    "osteoarthritis"
-  ]
+  ],
+  "why": "There is no evidence that lidocaine patches help osteoarthritis pain.",
+  "source_detail": {
+   "code": "STOPP L4",
+   "family": "STOPP",
+   "section": "Section L: Analgesic drugs",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "STOPP-L5",
@@ -2156,6 +2868,14 @@
   ],
   "ans": {
    "gabapentinoid_for_nerve_pain": false
+  },
+  "why": "There is no evidence that gabapentin or pregabalin help pain that is not nerve pain.",
+  "source_detail": {
+   "code": "STOPP L5",
+   "family": "STOPP",
+   "section": "Section L: Analgesic drugs",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "gabapentinoid_for_nerve_pain": "Is gabapentin or pregabalin used for nerve pain?"
@@ -2180,6 +2900,14 @@
   "ans": {
    "paracetamol_3g_daily": true
   },
+  "why": "At 3 g a day or more, paracetamol can harm the liver in people with liver disease or poor nutrition.",
+  "source_detail": {
+   "code": "STOPP L6",
+   "family": "STOPP",
+   "section": "Section L: Analgesic drugs",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "paracetamol_3g_daily": "Is paracetamol taken at 3 g or more in 24 hours?"
   },
@@ -2198,7 +2926,15 @@
   "a": [
    "anticholinergic_burden_drugs"
   ],
-  "count_min": 2
+  "count_min": 2,
+  "why": "Several medicines with drying (anticholinergic) effects add up, raising the risk of toxic effects such as confusion, constipation and trouble passing urine.",
+  "source_detail": {
+   "code": "STOPP M1",
+   "family": "STOPP",
+   "section": "Section M: Anticholinergic (antimuscarinic) drug burden",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-A1",
@@ -2236,6 +2972,14 @@
   "cond": [
    "vascular_disease"
   ],
+  "why": "People with heart, brain or leg artery disease are usually advised to take a statin, unless they are very frail or near the end of life.",
+  "source_detail": {
+   "code": "START B2",
+   "family": "START",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: end of life or frailty"
  },
  {
@@ -2253,7 +2997,15 @@
   ],
   "cond": [
    "coronary_artery_disease"
-  ]
+  ],
+  "why": "ACE inhibitors are recommended for people with coronary artery disease.",
+  "source_detail": {
+   "code": "START B3",
+   "family": "START",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-B4",
@@ -2270,7 +3022,15 @@
   ],
   "cond": [
    "angina"
-  ]
+  ],
+  "why": "Beta-blockers are recommended for coronary artery disease that causes symptoms such as angina.",
+  "source_detail": {
+   "code": "START B4",
+   "family": "START",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-B5",
@@ -2317,7 +3077,15 @@
   ],
   "cond": [
    "heart_failure"
-  ]
+  ],
+  "why": "SGLT2 inhibitors are recommended in heart failure with symptoms, whether or not the person has diabetes.",
+  "source_detail": {
+   "code": "START B8",
+   "family": "START",
+   "section": "Section B: Cardiovascular system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-B9",
@@ -2364,7 +3132,15 @@
   ],
   "cond": [
    "atrial_fibrillation"
-  ]
+  ],
+  "why": "Anticoagulant (blood thinner) treatment is recommended to prevent stroke in atrial fibrillation.",
+  "source_detail": {
+   "code": "START C1",
+   "family": "START",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-C2",
@@ -2381,7 +3157,15 @@
   ],
   "cond": [
    "vascular_disease"
-  ]
+  ],
+  "why": "Antiplatelet treatment is recommended in people with heart, brain or leg artery disease.",
+  "source_detail": {
+   "code": "START C2",
+   "family": "START",
+   "section": "Section C: Coagulation system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-D1",
@@ -2400,6 +3184,14 @@
   "cond": [
    "parkinsonism"
   ],
+  "why": "Levodopa or a dopamine agonist is recommended for Parkinson's disease that affects daily function.",
+  "source_detail": {
+   "code": "START D1",
+   "family": "START",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Disability is a judgement"
  },
  {
@@ -2417,7 +3209,15 @@
   ],
   "cond": [
    "major_depression"
-  ]
+  ],
+  "why": "A non-tricyclic antidepressant is recommended for major depression.",
+  "source_detail": {
+   "code": "START D2",
+   "family": "START",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-D3",
@@ -2435,6 +3235,14 @@
   "cond": [
    "alzheimers_dementia"
   ],
+  "why": "A cholinesterase-inhibitor dementia medicine is recommended for mild to moderate Alzheimer's disease.",
+  "source_detail": {
+   "code": "START D3",
+   "family": "START",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Severity staging"
  },
  {
@@ -2453,7 +3261,15 @@
   "cond": [
    "lewy_body_dementia",
    "parkinson_disease_dementia"
-  ]
+  ],
+  "why": "Rivastigmine is recommended for Lewy body dementia or Parkinson's disease dementia.",
+  "source_detail": {
+   "code": "START D4",
+   "family": "START",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-D5",
@@ -2472,7 +3288,15 @@
   ],
   "cond": [
    "severe_anxiety"
-  ]
+  ],
+  "why": "An SSRI (or alternatives) is recommended for severe, lasting anxiety that affects daily life.",
+  "source_detail": {
+   "code": "START D5",
+   "family": "START",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-D6",
@@ -2499,7 +3323,15 @@
   ],
   "cond": [
    "essential_tremor"
-  ]
+  ],
+  "why": "Propranolol is recommended for essential tremor that causes disability.",
+  "source_detail": {
+   "code": "START D7",
+   "family": "START",
+   "section": "Section D: Central nervous system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-E1",
@@ -2556,7 +3388,15 @@
   ],
   "cond": [
    "severe_reflux"
-  ]
+  ],
+  "why": "A stomach-acid medicine (PPI) is recommended for severe reflux or a narrowed food pipe that needs stretching.",
+  "source_detail": {
+   "code": "START F1",
+   "family": "START",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-F2",
@@ -2578,6 +3418,14 @@
    "peptic_ulcer_history",
    "upper_gi_disease"
   ],
+  "why": "A stomach-acid medicine (PPI) is recommended when low-dose aspirin is started in someone with an ulcer or reflux history.",
+  "source_detail": {
+   "code": "START F2",
+   "family": "START",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Aspirin must be on the list; PPI absent"
  },
  {
@@ -2596,6 +3444,14 @@
   "req": [
    "nsaid"
   ],
+  "why": "The criteria recommend a stomach-protecting medicine (a PPI) alongside an anti-inflammatory pain medicine (an NSAID).",
+  "source_detail": {
+   "code": "START F3",
+   "family": "START",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "NSAID on list and no PPI on list"
  },
  {
@@ -2614,7 +3470,15 @@
   "cond_all": [
    "diverticular_disease",
    "constipation"
-  ]
+  ],
+  "why": "Fibre supplements are recommended for diverticular disease with a history of constipation.",
+  "source_detail": {
+   "code": "START F4",
+   "family": "START",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-F5",
@@ -2631,7 +3495,15 @@
   ],
   "cond": [
    "constipation"
-  ]
+  ],
+  "why": "An osmotic laxative is recommended for constipation that lasts a long time.",
+  "source_detail": {
+   "code": "START F5",
+   "family": "START",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-F6",
@@ -2651,6 +3523,14 @@
   ],
   "ans": {
    "immunocompromised_or_very_frail": false
+  },
+  "why": "A probiotic is recommended with antibiotics, to help prevent C. difficile diarrhoea, in people who are not immunocompromised or severely debilitated.",
+  "source_detail": {
+   "code": "START F6",
+   "family": "START",
+   "section": "Section F: Gastrointestinal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
   },
   "ask": {
    "immunocompromised_or_very_frail": "Is the person immunocompromised or severely debilitated?"
@@ -2685,6 +3565,14 @@
    "copd",
    "asthma"
   ],
+  "why": "A long-acting inhaler is recommended for COPD or chronic asthma that causes symptoms.",
+  "source_detail": {
+   "code": "START G1",
+   "family": "START",
+   "section": "Section G: Respiratory system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "PARTIAL: severity stage"
  },
  {
@@ -2722,7 +3610,15 @@
   ],
   "cond": [
    "rheumatoid_arthritis"
-  ]
+  ],
+  "why": "A disease-modifying anti-rheumatic drug (DMARD) is recommended for active, disabling rheumatoid arthritis.",
+  "source_detail": {
+   "code": "START H1",
+   "family": "START",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-H2",
@@ -2745,6 +3641,14 @@
   "ans": {
    "steroid_long_term": true
   },
+  "why": "Bone protection (a bisphosphonate, vitamin D and calcium) is recommended with long-term steroid tablets, to prevent steroid-induced bone thinning.",
+  "source_detail": {
+   "code": "START H2",
+   "family": "START",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "steroid_long_term": "Are steroid tablets taken long term?"
   },
@@ -2766,7 +3670,15 @@
   "cond": [
    "osteoporosis",
    "fragility_fracture"
-  ]
+  ],
+  "why": "Vitamin D is recommended in osteoporosis or after a fracture from a minor fall.",
+  "source_detail": {
+   "code": "START H3",
+   "family": "START",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-H4",
@@ -2787,6 +3699,14 @@
    "osteoporosis",
    "fragility_fracture"
   ],
+  "why": "Bone-strengthening treatment is recommended in osteoporosis or after a fracture from a minor fall, unless it is not suitable.",
+  "source_detail": {
+   "code": "START H4",
+   "family": "START",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: poor life expectancy (clinical)"
  },
  {
@@ -2834,7 +3754,15 @@
   ],
   "cond": [
    "gout"
-  ]
+  ],
+  "why": "A xanthine-oxidase inhibitor such as allopurinol is recommended for repeated gout attacks.",
+  "source_detail": {
+   "code": "START H8",
+   "family": "START",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-H9",
@@ -2852,6 +3780,14 @@
   "req": [
    "methotrexate"
   ],
+  "why": "Folic acid is recommended for people taking methotrexate.",
+  "source_detail": {
+   "code": "START H9",
+   "family": "START",
+   "section": "Section H: Musculoskeletal system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Methotrexate on list and no folic acid"
  },
  {
@@ -2870,6 +3806,14 @@
   "cond": [
    "bph_symptoms"
   ],
+  "why": "An alpha blocker is recommended for prostate-related urinary symptoms when surgery is not suitable.",
+  "source_detail": {
+   "code": "START I1",
+   "family": "START",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: surgery appropriate (clinical)"
  },
  {
@@ -2888,6 +3832,14 @@
   "cond": [
    "bph_symptoms"
   ],
+  "why": "A 5-alpha-reductase inhibitor is recommended for prostate-related urinary symptoms when surgery is not suitable.",
+  "source_detail": {
+   "code": "START I2",
+   "family": "START",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "note": "Exception: surgery appropriate (clinical)"
  },
  {
@@ -2905,7 +3857,15 @@
   ],
   "cond": [
    "atrophic_vaginitis"
-  ]
+  ],
+  "why": "Vaginal oestrogen is recommended for vaginal dryness or irritation after menopause that causes symptoms.",
+  "source_detail": {
+   "code": "START I3",
+   "family": "START",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-I4",
@@ -2922,7 +3882,15 @@
   ],
   "cond": [
    "recurrent_uti"
-  ]
+  ],
+  "why": "Vaginal oestrogen is recommended for women with repeated urine infections.",
+  "source_detail": {
+   "code": "START I4",
+   "family": "START",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-I5",
@@ -2939,7 +3907,15 @@
   ],
   "cond": [
    "erectile_dysfunction"
-  ]
+  ],
+  "why": "An erection medicine is recommended for persistent erectile dysfunction that causes distress.",
+  "source_detail": {
+   "code": "START I5",
+   "family": "START",
+   "section": "Section I: Urogenital system",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-J1",
@@ -2980,6 +3956,14 @@
   "ans": {
    "opioid_daily": true
   },
+  "why": "A laxative is recommended for people who take opioids regularly.",
+  "source_detail": {
+   "code": "START K2",
+   "family": "START",
+   "section": "Section K: Analgesics",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  },
   "ask": {
    "opioid_daily": "Is the opioid taken every day (not only when needed)?"
   },
@@ -3000,7 +3984,15 @@
   ],
   "cond": [
    "neuropathic_pain"
-  ]
+  ],
+  "why": "A lidocaine 5% patch is recommended for localised nerve pain, for example after shingles.",
+  "source_detail": {
+   "code": "START K3",
+   "family": "START",
+   "section": "Section K: Analgesics",
+   "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med 2023;14(4):625-632.",
+   "url": "https://link.springer.com/doi/10.1007/s41999-023-00777-y"
+  }
  },
  {
   "id": "START-L1",
