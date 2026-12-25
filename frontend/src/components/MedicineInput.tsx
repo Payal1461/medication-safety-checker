@@ -49,7 +49,7 @@ function AgeStep({ age, setAge }: Pick<MedicineInputProps, 'age' | 'setAge'>) {
   );
 }
 
-function MedicineStep({ medicines, setMedicines }: Pick<MedicineInputProps, 'medicines' | 'setMedicines'>) {
+function MedicineStep({ medicines, setMedicines, age, setAge }: Pick<MedicineInputProps, 'medicines' | 'setMedicines' | 'age' | 'setAge'>) {
   const [name, setName] = useState('');
   const [paste, setPaste] = useState('');
 
@@ -70,7 +70,7 @@ function MedicineStep({ medicines, setMedicines }: Pick<MedicineInputProps, 'med
     <section>
       <h2 className="text-h2 text-navy">The medicines</h2>
 
-      <PhotoInput onAdd={(names) => addMedicines(names.join(','))} />
+      <PhotoInput age={age} onAge={setAge} onAdd={(names) => addMedicines(names.join(','))} />
 
       <label htmlFor="med-name" className="mt-3 block text-label font-bold text-navy">
         Add one medicine at a time

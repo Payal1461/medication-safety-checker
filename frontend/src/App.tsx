@@ -11,7 +11,7 @@ import { ConfirmList } from '@/components/ConfirmList';
 import { QuestionTiles } from '@/components/QuestionTiles';
 import { Report } from '@/components/Report';
 import { HowItWorksPage, SourcesPage, AboutPage, PrivacyPage } from '@/components/InfoPages';
-import { normalizeMedicines, fetchQuestions, runCheck } from '@/api';
+import { normalizeMedicines, fetchQuestions, runCheck, scanned } from '@/api';
 import type { AnswerValue, CheckResponse, NormalizedMedicine, Question } from '@/types';
 
 type Screen = 'input' | 'confirm' | 'questions' | 'report';
@@ -69,6 +69,7 @@ function Flow() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { report, setReport } = useReport();
+  useEffect(() => () => scanned.clear(), []);
 
   const goConfirm = async () => {
     setError(null);
@@ -107,6 +108,15 @@ function Flow() {
         answers,
       });
       setQuestions(qs);
+      // Pre-select "Yes" where the prescription shows a long course. Never pre-select "No".
+      const hinted = list.flatMap((m) => scanned.get(m.toLowerCase())?.suggests ?? []);
+      setAnswers((old) => {
+        const next = { ...old };
+        qs.forEach((q) => {
+          if (hinted.includes(q.key) && !(q.key in next)) next[q.key] = true;
+        });
+        return next;
+      });
       if (qs.length === 0) {
         await runReport(undefined, list);
       } else {

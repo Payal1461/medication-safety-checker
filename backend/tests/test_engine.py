@@ -125,3 +125,11 @@ def test_find_in_text_matches_known_names_only():
     from app.engine import find_in_text
     found = find_in_text("Rx: Tab. DOLO-650 twice daily\nCombiflam after food. Xyzzyq")
     assert sorted(found) == ["combiflam", "dolo 650"]
+
+
+def test_scan_reads_age_duration_and_merges_generic():
+    from app.scan import read
+    r = read("Age/Sex: 72/M\nDolo 650 (paracetamol) twice daily\nCombiflam for 6 months")
+    assert r["age"] == 72
+    assert sorted(r["found"]) == ["combiflam", "dolo 650"]
+    assert "nsaid_long_term" in r["details"][1]["suggests"]

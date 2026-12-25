@@ -1,3 +1,4 @@
+import { scanned } from '@/api';
 import type { AnswerValue, Question } from '@/types';
 
 interface QuestionTilesProps {
@@ -20,6 +21,9 @@ export function QuestionTiles({ questions, answers, setAnswers, onBack, onContin
           <li key={q.key} className="rounded-lg border-2 border-cardborder bg-card p-5">
             <fieldset>
               <legend className="text-label font-bold text-navy">{q.question}</legend>
+              {[...scanned.values()].some((d) => d.suggests.includes(q.key)) && (
+                <p className="mt-2 text-tiny text-secondary">Yes was filled in from the prescription. Change it if that is wrong.</p>
+              )}
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {(
                   [

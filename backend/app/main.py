@@ -1,3 +1,4 @@
+from app import scan
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -63,7 +64,7 @@ class ExtractRequest(BaseModel):
 @app.post("/extract")
 def extract(req: ExtractRequest):
     """Medicine names found in text read from a photo. Nothing is stored."""
-    return {"found": engine.find_in_text(req.text)}
+    return scan.read(req.text)
 
 
 @app.post("/check")
