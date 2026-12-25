@@ -226,4 +226,9 @@ export async function runCheck(body: {
   );
 }
 
+export async function extractMedicines(text: string): Promise<string[]> {
+  const data = await request<{ found: string[] }>('/extract', { text: text.slice(0, 5000) });
+  return data.found;
+}
+
 export { ApiError };

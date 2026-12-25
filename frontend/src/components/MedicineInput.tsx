@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Condition } from '@/types';
+import { PhotoInput } from '@/components/PhotoInput';
 import { fetchConditions } from '@/api';
 import { X, Search, Check } from 'lucide-react';
 
@@ -68,6 +69,8 @@ function MedicineStep({ medicines, setMedicines }: Pick<MedicineInputProps, 'med
   return (
     <section>
       <h2 className="text-h2 text-navy">The medicines</h2>
+
+      <PhotoInput onAdd={(names) => addMedicines(names.join(','))} />
 
       <label htmlFor="med-name" className="mt-3 block text-label font-bold text-navy">
         Add one medicine at a time
