@@ -19,7 +19,7 @@ export function MedicineInput(props: MedicineInputProps) {
       <AgeStep {...props} />
       <MedicineStep {...props} />
       <ConditionStep {...props} />
-      <ContinueRow onContinue={props.onContinue} canContinue={props.medicines.length > 0} />
+      <ContinueRow onContinue={props.onContinue} canContinue={props.medicines.length > 0 && !!props.age} />
     </div>
   );
 }
@@ -267,7 +267,7 @@ function ContinueRow({ onContinue, canContinue }: { onContinue: () => void; canC
         Continue
       </button>
       {!canContinue && (
-        <p className="mt-3 text-body text-secondary">Add at least one medicine to continue.</p>
+        <p className="mt-3 text-body text-secondary">Enter the age and at least one medicine to continue.</p>
       )}
     </div>
   );

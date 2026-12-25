@@ -24,7 +24,7 @@ export function LogoWordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-3">
       <Logo className={compact ? 'h-10 w-10 shrink-0' : 'h-12 w-12 shrink-0'} />
-      <span className={`font-heading font-bold text-white leading-tight ${compact ? 'text-lg' : 'text-xl'}`}>
+      <span className={`font-heading font-bold leading-tight ${compact ? 'text-lg' : 'text-xl'}`}>
         Medication Safety Checker
       </span>
     </span>

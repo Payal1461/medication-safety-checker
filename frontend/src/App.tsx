@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Hero } from '@/components/Hero';
 import { NavContext } from '@/nav';
 import { TextScaleProvider, useTextScale } from '@/context/TextScaleContext';
 import { ReportProvider, useReport } from '@/context/ReportContext';
@@ -142,6 +143,7 @@ function Flow() {
     return (
       <div>
         <StatusNote loading={loading} error={error} />
+        <Hero />
         <StepIndicator step={1} total={4} label="Check medicines" />
         <MedicineInput
           age={age}
@@ -232,6 +234,10 @@ function Shell() {
   const { factor } = useTextScale();
   const speech = useSpeech();
   const { report } = useReport();
+  // Tailwind sizes are in rem, so scale the root element
+  useEffect(() => {
+    document.documentElement.style.fontSize = `${factor * 100}%`;
+  }, [factor]);
 
   const readAloud = () => {
     if (speech.speaking) {
@@ -252,9 +258,9 @@ function Shell() {
 
   return (
     <NavContext.Provider value={{ path, navigate }}>
-      <div className="flex min-h-screen flex-col" style={{ fontSize: `${factor}rem` }}>
-        <Header onReadAloud={readAloud} readingAloud={speech.speaking} />
-        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+      <div className="flex min-h-screen flex-col">
+        <Header canRead={path === '/' && !!report} onReadAloud={readAloud} readingAloud={speech.speaking} />
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
           {content}
         </main>
         <Footer />
