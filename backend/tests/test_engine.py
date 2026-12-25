@@ -119,3 +119,9 @@ def test_flags_carry_why_and_source_detail():
     f = [x for x in r["flags"] if x["rule_id"] == "STOPP-C16"][0]
     assert "no proven benefit" in f["why"]
     assert f["source_detail"]["code"] == "STOPP C16" and f["source_detail"]["section"].startswith("Section C")
+
+
+def test_find_in_text_matches_known_names_only():
+    from app.engine import find_in_text
+    found = find_in_text("Rx: Tab. DOLO-650 twice daily\nCombiflam after food. Xyzzyq")
+    assert sorted(found) == ["combiflam", "dolo 650"]
