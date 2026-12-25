@@ -4,12 +4,11 @@ import { TextSizeControl } from '@/components/TextSizeControl';
 import { Volume2, Square } from 'lucide-react';
 
 interface HeaderProps {
-  canRead: boolean;
   onReadAloud: () => void;
   readingAloud: boolean;
 }
 
-export function Header({ canRead, onReadAloud, readingAloud }: HeaderProps) {
+export function Header({ onReadAloud, readingAloud }: HeaderProps) {
   const { path, navigate } = useNav();
 
   return (
@@ -25,7 +24,7 @@ export function Header({ canRead, onReadAloud, readingAloud }: HeaderProps) {
           </button>
           <div className="flex flex-wrap items-center gap-3">
             <TextSizeControl />
-            {canRead && <button
+            <button
               onClick={onReadAloud}
               aria-pressed={readingAloud}
               className="flex min-h-[56px] items-center gap-2 rounded-full border-2 border-navy px-5 text-lg font-bold text-navy hover:bg-card"
@@ -36,7 +35,7 @@ export function Header({ canRead, onReadAloud, readingAloud }: HeaderProps) {
                 <Volume2 className="h-6 w-6" aria-hidden="true" />
               )}
               {readingAloud ? 'Stop reading' : 'Read aloud'}
-            </button>}
+            </button>
           </div>
         </div>
         <nav aria-label="Main navigation" className="mt-2">

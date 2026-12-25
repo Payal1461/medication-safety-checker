@@ -244,9 +244,9 @@ function Shell() {
       speech.stop();
       return;
     }
-    if (report) {
-      speech.speak(reportToText(report));
-    }
+    // Read the report when it is on screen, otherwise the text of the current page
+    const onReport = path === '/' && report && document.querySelector('[data-step]') === null;
+    speech.speak(onReport ? reportToText(report) : document.querySelector('main')?.innerText ?? '');
   };
 
   let content: React.ReactNode;
@@ -259,7 +259,7 @@ function Shell() {
   return (
     <NavContext.Provider value={{ path, navigate }}>
       <div className="flex min-h-screen flex-col">
-        <Header canRead={path === '/' && !!report} onReadAloud={readAloud} readingAloud={speech.speaking} />
+        <Header onReadAloud={readAloud} readingAloud={speech.speaking} />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
           {content}
         </main>
