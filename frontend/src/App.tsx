@@ -227,8 +227,11 @@ function StatusNote({ loading, error }: { loading: boolean; error: string | null
 
 function Shell() {
   const [path, setPath] = useState('/');
+  const [homeKey, setHomeKey] = useState(0);
   const navigate = (to: string) => {
     setPath(to);
+    // A new key restarts the flow, so the logo returns to the first screen
+    if (to === '/') setHomeKey((k) => k + 1);
     window.scrollTo(0, 0);
   };
   const { factor } = useTextScale();
@@ -254,7 +257,7 @@ function Shell() {
   else if (path === '/sources') content = <SourcesPage />;
   else if (path === '/about') content = <AboutPage />;
   else if (path === '/privacy') content = <PrivacyPage />;
-  else content = <Flow />;
+  else content = <Flow key={homeKey} />;
 
   return (
     <NavContext.Provider value={{ path, navigate }}>
