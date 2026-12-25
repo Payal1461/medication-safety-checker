@@ -80,6 +80,21 @@ def normalize_one(raw: str) -> dict:
     return {"input": raw, "matched_name": None, "ingredients": [], "match_type": "unknown"}
 
 
+def find_in_text(text: str) -> list[str]:
+    """Known medicine names that appear exactly in OCR text. No fuzzy guessing."""
+    def squash(s):
+        return " ".join(re.sub(r"[^a-z0-9]+", " ", s.lower()).split())
+
+    hay = f" {squash(text)} "
+    found = []
+    for name in sorted(DRUGS, key=len, reverse=True):
+        needle = f" {squash(name)} "
+        if needle in hay:
+            found.append(name)
+            hay = hay.replace(needle, " | ")
+    return found
+
+
 def normalize(medicines: list[str]) -> list[dict]:
     return [normalize_one(m) for m in medicines]
 

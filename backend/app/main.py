@@ -56,6 +56,16 @@ def questions(req: QuestionsRequest):
     return {"questions": engine.required_questions(normalized, req.age, req.conditions, req.answers)}
 
 
+class ExtractRequest(BaseModel):
+    text: str = Field(max_length=5000)
+
+
+@app.post("/extract")
+def extract(req: ExtractRequest):
+    """Medicine names found in text read from a photo. Nothing is stored."""
+    return {"found": engine.find_in_text(req.text)}
+
+
 @app.post("/check")
 def check(req: CheckRequest):
     normalized = engine.normalize(req.medicines)
