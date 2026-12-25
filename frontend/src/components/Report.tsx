@@ -67,11 +67,6 @@ export function Report({ report, onRestart, onGoBackToConditions }: ReportProps)
             ))}
           </ul>
         )}
-        {report.prototype_notice && (
-          <p className="mt-4 border-l-4 border-copper pl-4 text-body font-bold text-navy">
-            {report.prototype_notice}
-          </p>
-        )}
       </section>
 
       {report.flags.length > 0 && (

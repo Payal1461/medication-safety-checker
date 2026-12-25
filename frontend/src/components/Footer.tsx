@@ -33,7 +33,7 @@ export function Footer() {
           </div>
         </div>
         <p className="mt-10 border-l-4 border-copper pl-4 font-bold">
-          Prototype: rules are pending pharmacist review. Always talk to your doctor or pharmacist.
+          Always talk to your doctor or pharmacist.
         </p>
         <p className="mt-6 text-tiny">Built for the SciX India Hackathon.</p>
       </div>

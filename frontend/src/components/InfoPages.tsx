@@ -85,7 +85,7 @@ export function SourcesPage() {
         project team rather than taken from a published criterion.
       </p>
       <p className="border-l-4 border-copper pl-4 font-bold">
-        Prototype: rules are pending pharmacist review. Always talk to your doctor or pharmacist.
+        Always talk to your doctor or pharmacist.
       </p>
     </InfoPage>
   );
@@ -104,8 +104,7 @@ export function AboutPage() {
         pharmacists, then explains the result in everyday words with the exact source for every flag.
       </p>
       <p>
-        The tool is a prototype. The rules behind its flags have not yet been reviewed by a pharmacist or
-        doctor. It never tells you to stop a medicine, and it stores nothing about you.
+        It never tells you to stop a medicine, and it stores nothing about you.
       </p>
     </InfoPage>
   );

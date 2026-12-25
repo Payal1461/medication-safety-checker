@@ -15,7 +15,6 @@ export const FLAG_TYPE_ORDER: FlagType[] = ['duplicate', 'interaction', 'age_ris
 
 export function FlagCard({ flag }: { flag: Flag }) {
   const meta = TYPE_META[flag.type];
-  const draft = flag.review_status !== 'verified';
 
   return (
     <article className="print-plain rounded-lg border-2 border-cardborder bg-card p-5">
@@ -25,11 +24,6 @@ export function FlagCard({ flag }: { flag: Flag }) {
           {meta.label}
         </span>
         <span className="text-lg font-bold text-secondary">Rule {flag.rule_id}</span>
-        {draft && (
-          <span className="rounded-lg border-2 border-flagreview px-3 py-1 text-base font-bold text-flagreview">
-            Draft: not yet reviewed by a pharmacist
-          </span>
-        )}
       </div>
 
       <h3 className={`mt-4 text-h2 ${meta.color}`}>{meta.title}</h3>
