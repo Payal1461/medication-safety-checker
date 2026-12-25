@@ -4,30 +4,31 @@ import { TextSizeControl } from '@/components/TextSizeControl';
 import { Volume2, Square } from 'lucide-react';
 
 interface HeaderProps {
+  canRead: boolean;
   onReadAloud: () => void;
   readingAloud: boolean;
 }
 
-export function Header({ onReadAloud, readingAloud }: HeaderProps) {
+export function Header({ canRead, onReadAloud, readingAloud }: HeaderProps) {
   const { path, navigate } = useNav();
 
   return (
-    <header className="no-print bg-navy text-white">
-      <div className="mx-auto max-w-4xl px-4 py-4">
+    <header className="no-print md:sticky md:top-0 z-20 px-3 pt-3">
+      <div className="mx-auto max-w-6xl rounded-3xl border border-cardborder bg-white/90 px-5 py-3 shadow-lg shadow-navy/5 backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate('/')}
-            className="rounded-lg text-left hover:opacity-90"
+            className="rounded-full text-left hover:opacity-90"
             aria-label="Go to the home page"
           >
             <LogoWordmark compact />
           </button>
           <div className="flex flex-wrap items-center gap-3">
             <TextSizeControl />
-            <button
+            {canRead && <button
               onClick={onReadAloud}
               aria-pressed={readingAloud}
-              className="flex min-h-[56px] items-center gap-2 rounded-lg border-2 border-white bg-transparent px-5 text-lg font-bold text-white hover:bg-white hover:text-navy"
+              className="flex min-h-[56px] items-center gap-2 rounded-full border-2 border-navy px-5 text-lg font-bold text-navy hover:bg-card"
             >
               {readingAloud ? (
                 <Square className="h-6 w-6" aria-hidden="true" />
@@ -35,20 +36,20 @@ export function Header({ onReadAloud, readingAloud }: HeaderProps) {
                 <Volume2 className="h-6 w-6" aria-hidden="true" />
               )}
               {readingAloud ? 'Stop reading' : 'Read aloud'}
-            </button>
+            </button>}
           </div>
         </div>
-        <nav aria-label="Main navigation" className="mt-4">
+        <nav aria-label="Main navigation" className="mt-2">
           <ul className="flex flex-wrap gap-2">
             {PAGES.filter((p) => p.nav).map((p) => (
               <li key={p.path}>
                 <button
                   onClick={() => navigate(p.path)}
                   aria-current={path === p.path ? 'page' : undefined}
-                  className={`min-h-[56px] rounded-lg border-2 px-5 text-lg font-bold ${
+                  className={`min-h-[56px] rounded-full border-2 px-5 text-lg font-bold ${
                     path === p.path
-                      ? 'border-copper bg-copper text-white'
-                      : 'border-white bg-transparent text-white hover:bg-white hover:text-navy'
+                      ? 'border-navy bg-navy text-white'
+                      : 'border-transparent text-navy hover:bg-card'
                   }`}
                 >
                   {p.name}

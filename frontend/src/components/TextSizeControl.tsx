@@ -14,7 +14,7 @@ export function TextSizeControl() {
     <div
       role="group"
       aria-label="Text size"
-      className="flex min-h-[56px] items-center gap-1 rounded-lg border-2 border-white px-2"
+      className="flex min-h-[56px] items-center gap-1 rounded-full border-2 border-cardborder px-2"
     >
       {OPTIONS.map((opt) => (
         <button
@@ -22,8 +22,8 @@ export function TextSizeControl() {
           onClick={() => setScale(opt.key)}
           aria-pressed={scale === opt.key}
           aria-label={`Text size: ${opt.key === 'normal' ? 'normal' : opt.key === 'large' ? 'large' : 'extra large'}`}
-          className={`min-h-[44px] min-w-[44px] rounded-lg font-bold leading-none ${opt.textClass} ${
-            scale === opt.key ? 'bg-white text-navy' : 'text-white hover:bg-white/20'
+          className={`min-h-[44px] min-w-[44px] rounded-full font-bold leading-none ${opt.textClass} ${
+            scale === opt.key ? 'bg-navy text-white' : 'text-navy hover:bg-card'
           }`}
         >
           {opt.label}
