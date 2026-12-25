@@ -6,10 +6,10 @@ export default {
       colors: {
         navy: '#17284A',
         navydark: '#0F1B36',
-        page: '#CBD6EA',
-        card: '#E6ECF6',
-        cardborder: '#8FA3C7',
-        secondary: '#3C4A66',
+        page: '#F2F3EC',
+        card: '#E8ECE3',
+        cardborder: '#C5CCBD',
+        secondary: '#465160',
         copper: '#B5471A',
         copperdark: '#93380F',
         flaginteraction: '#A8321B',
@@ -18,8 +18,8 @@ export default {
         flagmissing: '#5B4B9A',
       },
       fontFamily: {
-        body: ['"Atkinson Hyperlegible"', 'Arial', 'sans-serif'],
-        heading: ['"Source Serif 4"', 'Georgia', 'serif'],
+        body: ['"Lexend"', 'Arial', 'sans-serif'],
+        heading: ['"Newsreader"', 'Georgia', 'serif'],
       },
       fontSize: {
         tiny: ['1.125rem', { lineHeight: '1.6' }],
@@ -29,8 +29,8 @@ export default {
         h1: ['2.625rem', { lineHeight: '1.2' }],
       },
       borderRadius: {
-        lg: '8px',
-        xl: '12px',
+        lg: '16px',
+        xl: '24px',
       },
     },
   },
