@@ -1,3 +1,4 @@
+import { PrintReport } from '@/components/PrintReport';
 import { useMemo } from 'react';
 import type { CheckResponse, FlagType } from '@/types';
 import { FlagCard, FLAG_TYPE_ORDER } from '@/components/FlagCard';
@@ -51,11 +52,14 @@ export function Report({ report, onRestart, onGoBackToConditions }: ReportProps)
   const waLink = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   return (
-    <div className="space-y-10">
+    <>
+      <PrintReport report={report} />
+      <div className="no-print">
+      <div className="space-y-10">
       <section className="print-plain rounded-lg border-2 border-navy bg-card p-6">
         <h2 className="text-h1 text-navy">
           {report.flags.length === 0
-            ? 'We found nothing that needs a doctor visit right now'
+            ? 'No matching concern was found. This does not mean the list is safe.'
             : `We found ${report.flags.length} thing${report.flags.length > 1 ? 's' : ''} worth asking your doctor about`}
         </h2>
         {report.flags.length > 0 && (
@@ -166,5 +170,7 @@ export function Report({ report, onRestart, onGoBackToConditions }: ReportProps)
         </button>
       </div>
     </div>
+      </div>
+    </>
   );
 }
