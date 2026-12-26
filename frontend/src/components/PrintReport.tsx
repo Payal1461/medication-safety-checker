@@ -1,3 +1,4 @@
+import { Logo } from '@/components/Logo';
 import type { CheckResponse } from '@/types';
 
 const TITLES: Record<string, string> = {
@@ -13,7 +14,11 @@ export function PrintReport({ report }: { report: CheckResponse }) {
   const questions = [...new Set(report.flags.map((f) => f.question))];
   return (
     <article className="formal">
-      <h1>Medication Review Report</h1>
+      <hr />
+      <div className="head">
+        <Logo className="h-14 w-14" />
+        <h1>Medication Review Report</h1>
+      </div>
       <p className="sub">Medication Safety Checker · Screening summary for discussion with a doctor · {date}</p>
       <p>Patient name: ______________________ &nbsp; Age: ______ &nbsp; Doctor: ______________________</p>
 

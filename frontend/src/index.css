@@ -74,11 +74,14 @@ button:not(:disabled):active { transform: scale(.97); }
   body * { box-shadow: none !important; }
   footer, header { display: none !important; }
   main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
-  .formal { display: block; font-family: 'Times New Roman', 'Liberation Serif', serif; font-size: 10.5pt; line-height: 1.35; color: black; }
-  .formal h1 { font: bold 20pt 'Times New Roman', 'Liberation Serif', serif; color: black; }
+  .formal { display: block; font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-size: 10.5pt; line-height: 1.35; color: black; }
+  .formal img, .formal svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .formal hr { border: 0; border-top: 1.5px solid black; margin-bottom: 14pt; }
+  .formal .head { display: flex; align-items: center; gap: 10pt; }
+  .formal h1 { font: bold 20pt Helvetica, Arial, 'Liberation Sans', sans-serif; color: black; }
   .formal .sub { border-bottom: 2px solid black; padding-bottom: 6pt; margin-bottom: 10pt; }
-  .formal h2 { font: bold 13pt 'Times New Roman', 'Liberation Serif', serif; color: black; border-bottom: 1px solid #888; margin: 14pt 0 6pt; break-after: avoid; }
-  .formal h3 { font: bold 11pt 'Times New Roman', 'Liberation Serif', serif; color: black; margin: 8pt 0 2pt; }
+  .formal h2 { font: bold 13pt Helvetica, Arial, 'Liberation Sans', sans-serif; color: black; border-bottom: 1px solid #888; margin: 14pt 0 6pt; break-after: avoid; }
+  .formal h3 { font: bold 11pt Helvetica, Arial, 'Liberation Sans', sans-serif; color: black; margin: 8pt 0 2pt; }
   .formal section { break-inside: avoid; }
   .formal table { width: 100%; border-collapse: collapse; }
   .formal th, .formal td { border: 1px solid #888; padding: 3pt 6pt; text-align: left; }
