@@ -4,6 +4,7 @@ No machine learning on purpose: every flag traces to a written rule and its sour
 Rule categories (rules.json): duplicate | age_risk | interaction | missing | not_assessable.
 not_assessable rules never fire; they are kept so coverage is reported honestly."""
 import csv
+import gzip
 import json
 import os
 import re
@@ -37,6 +38,22 @@ def _load_drugs() -> dict[str, list[str]]:
 
 
 DRUGS = _load_drugs()
+
+
+def _load_india() -> dict[str, str]:
+    """Public Indian brand list. Exact match only, and the user confirms each one."""
+    path = DATA / "india_brands.csv.gz"
+    if not path.exists():
+        return {}
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        return dict(csv.reader(f))
+
+
+INDIA = _load_india()
+
+
+def _squash(s: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", s.lower()).split())
 CLASSES = {k: v for k, v in _load_json("classes.json").items() if not k.startswith("_")}
 CONDITIONS = _load_json("conditions.json")
 RULES = _load_json("rules.json")
@@ -74,6 +91,10 @@ def normalize_one(raw: str) -> dict:
     key = _clean(raw)
     if key in DRUGS:
         return {"input": raw, "matched_name": key, "ingredients": DRUGS[key], "match_type": "exact"}
+    brand = _squash(raw)
+    if brand in INDIA:
+        # "fuzzy" makes the app ask the user to confirm
+        return {"input": raw, "matched_name": brand, "ingredients": INDIA[brand].split("+"), "match_type": "fuzzy"}
     best = process.extractOne(key, list(DRUGS), scorer=fuzz.WRatio, score_cutoff=FUZZY_CUTOFF)
     if best:
         return {"input": raw, "matched_name": best[0], "ingredients": DRUGS[best[0]], "match_type": "fuzzy"}
@@ -87,6 +108,20 @@ def find_in_text(text: str) -> list[str]:
 
     hay = f" {squash(text)} "
     found = []
+    # Indian brands: two words or more, so ordinary words are not read as medicines
+    for line in [hay]:
+        words = line.split()
+        i = 0
+        while i < len(words):
+            for n in range(min(6, len(words) - i), 1, -1):
+                name = " ".join(words[i:i + n])
+                if name in INDIA and name not in DRUGS:
+                    found.append(name)
+                    hay = hay.replace(f" {name} ", " | ")
+                    i += n
+                    break
+            else:
+                i += 1
     for name in sorted(DRUGS, key=len, reverse=True):
         needle = f" {squash(name)} "
         if needle in hay:

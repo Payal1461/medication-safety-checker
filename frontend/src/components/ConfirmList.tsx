@@ -10,6 +10,7 @@ interface ConfirmListProps {
 
 export function ConfirmList({ medicines, onBack, onConfirm }: ConfirmListProps) {
   const [overrides, setOverrides] = useState<Record<number, string>>({});
+  const [checked, setChecked] = useState(false);
   const allResolved = medicines.every(
     (m, i) => m.match_type !== 'unknown' || (overrides[i] ?? '').trim().length > 0
   );
@@ -36,7 +37,7 @@ export function ConfirmList({ medicines, onBack, onConfirm }: ConfirmListProps) 
                 <MatchLine
                   tone="check"
                   icon={<AlertTriangle className="h-6 w-6" aria-hidden="true" />}
-                  text={`Looks like ${titleCase(m.matched_name ?? m.input)}. Is this right?`}
+                  text={`Looks like ${titleCase(m.matched_name ?? m.input)}. Contains: ${m.ingredients.map(titleCase).join(', ').replace(/_/g, ' ')}. Is this right?`}
                 />
               )}
               {m.match_type === 'unknown' && (
@@ -63,6 +64,18 @@ export function ConfirmList({ medicines, onBack, onConfirm }: ConfirmListProps) 
         ))}
       </ul>
 
+      <div className="rounded-xl border-4 border-flagreview bg-white p-5">
+        <p className="text-label font-bold text-navy">Check each strip before you continue</p>
+        <p className="mt-2 text-body">
+          Our list may miss an ingredient or be wrong. If a strip shows more, go back and add that
+          ingredient name as a separate medicine.
+        </p>
+        <label className="mt-3 flex min-h-[56px] items-center gap-4 text-body font-bold">
+          <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="h-7 w-7" />
+          I have compared the ingredients with the strips
+        </label>
+      </div>
+
       <div className="flex flex-col gap-4 sm:flex-row">
         <button
           onClick={onBack}
@@ -72,7 +85,8 @@ export function ConfirmList({ medicines, onBack, onConfirm }: ConfirmListProps) 
         </button>
         <button
           onClick={() => onConfirm(overrides)}
-          className="min-h-[56px] rounded-lg bg-copper px-8 text-label font-bold text-white hover:bg-copperdark"
+          disabled={!checked}
+          className="disabled:cursor-not-allowed disabled:opacity-50 min-h-[56px] rounded-lg bg-copper px-8 text-label font-bold text-white hover:bg-copperdark"
         >
           Looks right, continue
         </button>

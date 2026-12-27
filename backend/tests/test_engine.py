@@ -133,3 +133,11 @@ def test_scan_reads_age_duration_and_merges_generic():
     assert r["age"] == 72
     assert sorted(r["found"]) == ["combiflam", "dolo 650"]
     assert "nsaid_long_term" in r["details"][1]["suggests"]
+
+
+def test_indian_brand_is_found_and_needs_confirmation():
+    from app.engine import find_in_text, normalize
+    item = normalize(["Augmentin 625 Duo"])[0]
+    assert item["match_type"] == "fuzzy"
+    assert "amoxicillin" in item["ingredients"]
+    assert "augmentin 625 duo tablet" in find_in_text("1. Augmentin 625 Duo Tablet twice daily")
