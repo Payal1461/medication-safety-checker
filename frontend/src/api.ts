@@ -226,7 +226,7 @@ export async function runCheck(body: {
   );
 }
 
-export interface ScanDetail { name: string; line: string; suggests: string[] }
+export interface ScanDetail { name: string; ingredients: string[]; line: string; suggests: string[] }
 export interface Scan { found: string[]; age: number | null; details: ScanDetail[] }
 
 export function extractMedicines(text: string): Promise<Scan> {

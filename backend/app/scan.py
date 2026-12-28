@@ -40,5 +40,5 @@ def read(text):
             seen.add(n)
             suggests = [k for k, (c, limit) in LONG.items()
                         if days > limit and ings[n] & set(CLASSES.get(c, []))]
-            details.append({"name": n, "line": line.strip()[:120], "suggests": suggests})
+            details.append({"name": n, "ingredients": sorted(ings[n]), "line": line.strip()[:120], "suggests": suggests})
     return {"found": [d["name"] for d in details], "age": find_age(text), "details": details}
