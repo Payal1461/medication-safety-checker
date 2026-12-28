@@ -141,3 +141,8 @@ def test_indian_brand_is_found_and_needs_confirmation():
     assert item["match_type"] == "fuzzy"
     assert "amoxicillin" in item["ingredients"]
     assert "augmentin 625 duo tablet" in find_in_text("1. Augmentin 625 Duo Tablet twice daily")
+
+
+def test_stray_letters_in_photo_text_are_not_medicines():
+    from app.engine import find_in_text
+    assert find_in_text("o o p 40 |\nTelma 40") == ["telma 40"]

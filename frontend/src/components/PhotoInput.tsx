@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { extractMedicines, scanned, type ScanDetail } from '@/api';
 
-type Photo = { id: number; url: string; note: string; details: ScanDetail[] };
+type Photo = { id: number; url: string; note: string; details: ScanDetail[]; text: string };
 
 // Draws the photo turned by `deg` degrees, no larger than 2000px
 async function turned(file: File, deg: number): Promise<HTMLCanvasElement> {
@@ -24,11 +24,11 @@ async function readPhoto(file: File) {
   const { createWorker } = await import('tesseract.js');
   const worker = await createWorker('eng');
   try {
-    let best = { found: [] as string[], age: null as number | null, details: [] as ScanDetail[] };
+    let best = { found: [] as string[], age: null as number | null, details: [] as ScanDetail[], text: '' };
     for (const deg of [0, 90, 270, 180]) {
       const { data } = await worker.recognize(await turned(file, deg));
       const scan = await extractMedicines(data.text);
-      if (scan.details.length > best.details.length) best = scan;
+      if (deg === 0 || scan.details.length > best.details.length) best = { ...scan, text: data.text };
       else if (best.age === null) best = { ...best, age: scan.age };
       // A clear reading with medicines in it needs no more turning
       if (best.details.length && data.confidence > 70) break;
@@ -47,6 +47,7 @@ export function PhotoInput({ onAdd, age, onAge }: {
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [added, setAdded] = useState<string[]>([]);
   const [ageNote, setAgeNote] = useState('');
+  const [open, setOpen] = useState<number | null>(null);
   const nextId = useRef(0);
   const queue = useRef(Promise.resolve());
   const ageRef = useRef(age);
@@ -62,13 +63,13 @@ export function PhotoInput({ onAdd, age, onAge }: {
       const id = nextId.current++;
       const url = URL.createObjectURL(file);
       urls.current.push(url);
-      setPhotos((list) => [...list, { id, url, note: 'Reading…', details: [] }]);
+      setPhotos((list) => [...list, { id, url, note: 'Reading…', details: [], text: '' }]);
       // one photo at a time, so a phone does not run out of memory
       queue.current = queue.current.then(async () => {
         try {
           const scan = await readPhoto(file);
           scan.details.forEach((d) => scanned.set(d.name, d));
-          update(id, { details: scan.details, note: scan.details.length ? `${scan.details.length} found` : 'Nothing found' });
+          update(id, { details: scan.details, text: scan.text, note: scan.details.length ? `${scan.details.length} found` : 'Nothing found' });
           if (scan.age && ageRef.current === null) {
             ageRef.current = scan.age;
             onAge(scan.age);
@@ -131,7 +132,9 @@ export function PhotoInput({ onAdd, age, onAge }: {
       <ul className="mt-4 flex flex-wrap gap-3" aria-live="polite">
         {photos.map((p, i) => (
           <li key={p.id} className="w-32">
-            <img src={p.url} alt={`Photo ${i + 1}`} className="h-32 w-32 rounded-xl border-2 border-cardborder object-cover" />
+            <button onClick={() => setOpen(p.id)} aria-label={`Open photo ${i + 1}`}>
+              <img src={p.url} alt={`Photo ${i + 1}`} className="h-32 w-32 rounded-xl border-2 border-cardborder object-cover" />
+            </button>
             <p className="text-tiny">{p.note}</p>
             <button onClick={() => setPhotos((l) => l.filter((x) => x.id !== p.id))} className="min-h-[48px] text-tiny underline">
               Remove
@@ -139,6 +142,24 @@ export function PhotoInput({ onAdd, age, onAge }: {
           </li>
         ))}
       </ul>
+
+      {photos.filter((p) => p.id === open).map((p) => (
+        <div key={p.id} role="dialog" aria-modal="true" aria-label="Photo and what was read" className="fixed inset-0 z-50 overflow-y-auto bg-white p-4">
+          <button autoFocus onClick={() => setOpen(null)} className="sticky top-0 min-h-[56px] rounded-full bg-navy px-8 font-bold text-white">
+            Close
+          </button>
+          <img src={p.url} alt="Your photo, full size" className="mx-auto mt-4 w-full max-w-2xl" />
+          <h3 className="mt-5 text-label font-bold">Medicines found in this photo</h3>
+          <ul className="mt-2">
+            {p.details.map((d) => (
+              <li key={d.name} className="text-body"><b>{d.name}</b>: {d.ingredients.join(', ')}</li>
+            ))}
+            {p.details.length === 0 && <li className="text-body">{p.note}</li>}
+          </ul>
+          <h3 className="mt-5 text-label font-bold">All the text read from it</h3>
+          <pre className="mt-2 whitespace-pre-wrap break-words text-tiny">{p.text || 'No text yet.'}</pre>
+        </div>
+      ))}
 
       {ageNote && <p role="status" className="mt-2 text-tiny text-secondary">{ageNote}</p>}
       {waiting.length > 0 && <p className="mt-3 text-tiny">Compare with your photos, then add the correct names.</p>}

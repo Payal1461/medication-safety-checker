@@ -52,6 +52,14 @@ def _load_india() -> dict[str, str]:
 INDIA = _load_india()
 
 
+FILLER = {"tablet", "tablets", "tab", "capsule", "capsules", "cap", "syrup", "the", "and", "for", "not"}
+
+
+def _looks_like_brand(name: str) -> bool:
+    """Stray letters in OCR text ("o o", "p 40") must not count as a medicine."""
+    return any(sum(c.isalpha() for c in w) >= 3 and w not in FILLER for w in name.split())
+
+
 def _squash(s: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s.lower()).split())
 CLASSES = {k: v for k, v in _load_json("classes.json").items() if not k.startswith("_")}
@@ -115,7 +123,7 @@ def find_in_text(text: str) -> list[str]:
         while i < len(words):
             for n in range(min(6, len(words) - i), 1, -1):
                 name = " ".join(words[i:i + n])
-                if name in INDIA and name not in DRUGS:
+                if name in INDIA and name not in DRUGS and _looks_like_brand(name):
                     found.append(name)
                     hay = hay.replace(f" {name} ", " | ")
                     i += n
