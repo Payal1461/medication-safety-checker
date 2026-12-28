@@ -96,6 +96,19 @@ def _clean(raw: str) -> str:
 
 
 def normalize_one(raw: str) -> dict:
+    # "name (2)" is a second medicine with the same name, so it keeps its own label
+    second = re.fullmatch(r"(.*\S)\s*\((\d)\)", raw.strip())
+    if second:
+        item = normalize_one(second.group(1))
+        name = item["matched_name"] or second.group(1)
+        return {**item, "input": raw, "matched_name": f"{name} ({second.group(2)})"}
+    # "a + b" is one medicine containing both
+    if "+" in raw:
+        parts = [normalize_one(p) for p in raw.split("+") if p.strip()]
+        if parts and all(p["ingredients"] for p in parts):
+            return {"input": raw, "matched_name": " + ".join(p["matched_name"] for p in parts),
+                    "ingredients": list(dict.fromkeys(i for p in parts for i in p["ingredients"])),
+                    "match_type": "exact" if all(p["match_type"] == "exact" for p in parts) else "fuzzy"}
     key = _clean(raw)
     if key in DRUGS:
         return {"input": raw, "matched_name": key, "ingredients": DRUGS[key], "match_type": "exact"}

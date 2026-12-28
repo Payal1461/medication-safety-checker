@@ -146,3 +146,13 @@ def test_indian_brand_is_found_and_needs_confirmation():
 def test_stray_letters_in_photo_text_are_not_medicines():
     from app.engine import find_in_text
     assert find_in_text("o o p 40 |\nTelma 40") == ["telma 40"]
+
+
+def test_two_medicines_sharing_an_ingredient_raise_duplicate():
+    from app import engine
+    meds = engine.normalize(["pantoprazole + domperidone", "pantoprazole"])
+    r = engine.run_checks(meds, 72, [], {})
+    assert any(f["type"] == "duplicate" for f in r["flags"])
+    meds = engine.normalize(["pantoprazole", "pantoprazole (2)"])
+    r = engine.run_checks(meds, 72, [], {})
+    assert any(f["type"] == "duplicate" for f in r["flags"])

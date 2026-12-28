@@ -39,13 +39,13 @@ async function readPhoto(file: File) {
   }
 }
 
-export function PhotoInput({ onAdd, age, onAge }: {
+export function PhotoInput({ onAdd, age, onAge, medicines }: {
+  medicines: string[];
   onAdd: (names: string[]) => void;
   age: number | null;
   onAge: (n: number) => void;
 }) {
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [added, setAdded] = useState<string[]>([]);
   const [ageNote, setAgeNote] = useState('');
   const [open, setOpen] = useState<number | null>(null);
   const nextId = useRef(0);
@@ -83,25 +83,23 @@ export function PhotoInput({ onAdd, age, onAge }: {
       });
     });
 
-  const all = new Map<string, ScanDetail>();
-  const insideOf = new Map<string, string>();
-  photos.forEach((p) =>
-    p.details.forEach((d) => {
-      all.set(d.name, d);
-      // an ingredient printed under its brand on the same strip is probably not a second medicine
-      const brand = p.details.find(
-        (o) => o.name !== d.name && d.ingredients.every((i) => o.ingredients.includes(i)) &&
-          (o.ingredients.length > d.ingredients.length || d.ingredients.includes(d.name))
-      );
-      if (brand) insideOf.set(d.name, brand.name);
-    })
-  );
-  const waiting = [...all.values()].filter((d) => !added.includes(d.name));
-  const safe = waiting.filter((d) => !insideOf.has(d.name)).map((d) => d.name);
-
-  const add = (names: string[]) => {
+  // Each photo is handled by itself, so the same ingredient in two medicines is not merged
+  const [done, setDone] = useState<number[]>([]);
+  const addFrom = (id: number, names: string[]) => {
     onAdd(names);
-    setAdded((list) => [...list, ...names]);
+    setDone((list) => [...list, id]);
+  };
+  // the brand if there is one, otherwise all ingredients as one medicine
+  const main = (p: Photo) =>
+    p.details.filter((d) => !p.details.some(
+      (o) => o !== d && d.ingredients.every((i) => o.ingredients.includes(i)) && o.ingredients.length > d.ingredients.length
+    ) && !(d.ingredients.includes(d.name) && p.details.some((o) => o !== d && !o.ingredients.includes(o.name) && d.ingredients.every((i) => o.ingredients.includes(i)))));
+  const nextLabel = (label: string) => {
+    const have = new Set(medicines.map((m) => m.toLowerCase()));
+    let n = 1;
+    let out = label;
+    while (have.has(out)) out = `${label} (${++n})`;
+    return out;
   };
 
   const picker = (label: string, camera: boolean) => (
@@ -162,26 +160,32 @@ export function PhotoInput({ onAdd, age, onAge }: {
       ))}
 
       {ageNote && <p role="status" className="mt-2 text-tiny text-secondary">{ageNote}</p>}
-      {waiting.length > 0 && <p className="mt-3 text-tiny">Compare with your photos, then add the correct names.</p>}
-      {safe.length > 1 && (
-        <button onClick={() => add(safe)} className="mt-3 min-h-[56px] rounded-full bg-navy px-6 font-bold text-white">
-          Add all {safe.length}
-        </button>
-      )}
-      <ul className="mt-3 flex flex-wrap gap-3">
-        {waiting.map((d) => (
-          <li key={d.name}>
-            <button onClick={() => add([d.name])} className="min-h-[56px] rounded-full border-2 border-navy px-5 font-bold hover:bg-card">
-              Add {d.name}
-              <span className="block text-tiny font-normal">
-                {insideOf.has(d.name)
-                  ? `May be part of ${insideOf.get(d.name)}. Add only if separate.`
-                  : d.ingredients.join(', ')}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {photos.map((p, i) => {
+        if (!p.details.length || done.includes(p.id)) return null;
+        const names = main(p).map((d) => d.name);
+        const label = names.join(' + ');
+        const repeat = nextLabel(label) !== label;
+        return (
+          <div key={p.id} className="mt-4 rounded-xl bg-card p-4">
+            <p className="font-bold">Photo {i + 1}: {p.details.map((d) => d.name).join(', ')}</p>
+            {repeat && (
+              <p className="mt-2 text-tiny">
+                This is already in your list. Add it again only if it is a different medicine, not the same strip.
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-3">
+              <button onClick={() => addFrom(p.id, [nextLabel(label)])} className="min-h-[56px] rounded-full bg-navy px-6 font-bold text-white">
+                {repeat ? 'Add as a second medicine' : 'Add as one medicine (strip)'}
+              </button>
+              {names.length > 1 && (
+                <button onClick={() => addFrom(p.id, names)} className="min-h-[56px] rounded-full border-2 border-navy bg-white px-6 font-bold">
+                  Add separately (prescription)
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

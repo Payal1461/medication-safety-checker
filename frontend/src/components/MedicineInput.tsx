@@ -70,7 +70,7 @@ function MedicineStep({ medicines, setMedicines, age, setAge }: Pick<MedicineInp
     <section>
       <h2 className="text-h2 text-navy">The medicines</h2>
 
-      <PhotoInput age={age} onAge={setAge} onAdd={(names) => addMedicines(names.join(','))} />
+      <PhotoInput medicines={medicines} age={age} onAge={setAge} onAdd={(names) => addMedicines(names.join(','))} />
 
       <label htmlFor="med-name" className="mt-3 block text-label font-bold text-navy">
         Add one medicine at a time
