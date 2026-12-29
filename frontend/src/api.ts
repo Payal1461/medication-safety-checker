@@ -227,7 +227,7 @@ export async function runCheck(body: {
 }
 
 export interface ScanDetail { name: string; ingredients: string[]; line: string; suggests: string[] }
-export interface Scan { found: string[]; age: number | null; details: ScanDetail[] }
+export interface Scan { found: string[]; age: number | null; details: ScanDetail[]; brand: string | null }
 
 export function extractMedicines(text: string): Promise<Scan> {
   return request<Scan>('/extract', { text: text.slice(0, 5000) });

@@ -102,6 +102,17 @@ def normalize_one(raw: str) -> dict:
         item = normalize_one(second.group(1))
         name = item["matched_name"] or second.group(1)
         return {**item, "input": raw, "matched_name": f"{name} ({second.group(2)})"}
+    # "brand = a + b": an unlisted brand with the ingredients the user read from the pack
+    if "=" in raw:
+        brand, _, listed = raw.partition("=")
+        parts = [normalize_one(p) for p in listed.split("+") if p.strip()]
+        ings = list(dict.fromkeys(i for p in parts for i in p["ingredients"]))
+        if ings:
+            missed = [p["input"].strip() for p in parts if not p["ingredients"]]
+            label = brand.strip().lower() + (f" (not checked: {', '.join(missed)})" if missed else "")
+            sure = all(p["match_type"] == "exact" for p in parts)
+            return {"input": raw, "matched_name": label, "ingredients": ings, "match_type": "exact" if sure else "fuzzy"}
+        return {"input": raw, "matched_name": None, "ingredients": [], "match_type": "unknown"}
     # "a + b" is one medicine containing both
     if "+" in raw:
         parts = [normalize_one(p) for p in raw.split("+") if p.strip()]

@@ -22,6 +22,19 @@ def find_age(text):
     return None
 
 
+NOT_BRAND = {"tablets", "tablet", "capsules", "capsule", "code", "below", "road", "block", "sector",
+             "batch", "price", "store", "dose", "age", "plot", "phase", "schedule", "mfg", "exp", "date"}
+
+
+def guess_brand(text):
+    """An unlisted brand such as "Pretop-DSR": the most repeated name followed by a suffix or strength."""
+    seen = {}
+    for m in re.finditer(r"\b([A-Z][A-Za-z]{2,14})([- ])(DSR|SR|XR|MR|SP|DS|LS|AM|CV|MD|D|H|\d{2,4})\b", text):
+        if m.group(1).lower() not in NOT_BRAND:
+            seen[m.group(0)] = seen.get(m.group(0), 0) + 1
+    return max(seen, key=seen.get) if seen else None
+
+
 def read(text):
     details, seen = [], set()
     for line in text.splitlines():
@@ -41,4 +54,5 @@ def read(text):
             suggests = [k for k, (c, limit) in LONG.items()
                         if days > limit and ings[n] & set(CLASSES.get(c, []))]
             details.append({"name": n, "ingredients": sorted(ings[n]), "line": line.strip()[:120], "suggests": suggests})
-    return {"found": [d["name"] for d in details], "age": find_age(text), "details": details}
+    return {"found": [d["name"] for d in details], "age": find_age(text), "details": details,
+            "brand": guess_brand(text)}

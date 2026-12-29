@@ -156,3 +156,12 @@ def test_two_medicines_sharing_an_ingredient_raise_duplicate():
     meds = engine.normalize(["pantoprazole", "pantoprazole (2)"])
     r = engine.run_checks(meds, 72, [], {})
     assert any(f["type"] == "duplicate" for f in r["flags"])
+
+
+def test_unlisted_brand_is_read_and_checked_with_typed_ingredients():
+    from app import engine
+    from app.scan import guess_brand
+    assert guess_brand("Pretop-DSR Capsules\nPretop-DSR pin code-121003") == "Pretop-DSR"
+    item = engine.normalize(["pretop-dsr = pantoprazole + domperidone"])[0]
+    assert item["matched_name"] == "pretop-dsr"
+    assert set(item["ingredients"]) == {"pantoprazole", "domperidone"}

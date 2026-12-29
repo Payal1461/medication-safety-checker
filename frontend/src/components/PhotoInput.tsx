@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { extractMedicines, scanned, type ScanDetail } from '@/api';
 
-type Photo = { id: number; url: string; note: string; details: ScanDetail[]; text: string };
+type Photo = { id: number; url: string; note: string; details: ScanDetail[]; text: string; brand: string };
 
 // Draws the photo turned by `deg` degrees, no larger than 2000px
 async function turned(file: File, deg: number): Promise<HTMLCanvasElement> {
@@ -24,12 +24,12 @@ async function readPhoto(file: File) {
   const { createWorker } = await import('tesseract.js');
   const worker = await createWorker('eng');
   try {
-    let best = { found: [] as string[], age: null as number | null, details: [] as ScanDetail[], text: '' };
+    let best = { found: [] as string[], age: null as number | null, details: [] as ScanDetail[], text: '', brand: null as string | null };
     for (const deg of [0, 90, 270, 180]) {
       const { data } = await worker.recognize(await turned(file, deg));
       const scan = await extractMedicines(data.text);
       if (deg === 0 || scan.details.length > best.details.length) best = { ...scan, text: data.text };
-      else if (best.age === null) best = { ...best, age: scan.age };
+      else best = { ...best, age: best.age ?? scan.age, brand: best.brand ?? scan.brand };
       // A clear reading with medicines in it needs no more turning
       if (best.details.length && data.confidence > 70) break;
     }
@@ -37,6 +37,68 @@ async function readPhoto(file: File) {
   } finally {
     await worker.terminate();
   }
+}
+
+function PhotoCard({ number, brands, names, guess, nextLabel, onBrand, onAdd }: {
+  number: number;
+  brands: ScanDetail[];
+  names: string[];
+  guess: string;
+  nextLabel: (label: string) => string;
+  onBrand: (brand: string) => void;
+  onAdd: (names: string[]) => void;
+}) {
+  const known = brands.length > 0;
+  const [typed, setTyped] = useState<string | null>(null);
+  // found ingredients are filled in, and the user can correct them
+  const ingredients = typed ?? names.join(' + ');
+  const clean = (v: string) => v.replace(/[,=]/g, ' + ').trim();
+  const label = known
+    ? names.join(' + ')
+    : guess.trim() && ingredients.trim()
+      ? `${guess.replace(/[,=+]/g, ' ').trim()} = ${clean(ingredients)}`
+      : clean(ingredients) || guess.replace(/[,=+]/g, ' ').trim();
+  const repeat = label !== '' && nextLabel(label) !== label;
+
+  return (
+    <div className="mt-4 rounded-xl bg-card p-4">
+      <p className="font-bold">Photo {number}</p>
+      {known ? (
+        <ul className="mt-2 text-body">
+          {brands.map((b) => (
+            <li key={b.name}>Brand: <b>{b.name}</b>. Ingredients in our list: {b.ingredients.join(', ')}</li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          <label className="mt-2 block text-tiny font-bold">
+            Brand name (if you can see it)
+            <input value={guess} onChange={(e) => onBrand(e.target.value)} className="mt-1 block w-full rounded-lg border-2 border-cardborder bg-white p-3" />
+          </label>
+          <label className="mt-3 block text-tiny font-bold">
+            Ingredients printed on the pack
+            <input value={ingredients} onChange={(e) => setTyped(e.target.value)} placeholder="for example: pantoprazole + domperidone" className="mt-1 block w-full rounded-lg border-2 border-cardborder bg-white p-3" />
+          </label>
+          {!ingredients.trim() && (
+            <p className="mt-2 text-tiny">
+              No ingredients were read. Photograph the side that lists them, or type them. A brand name alone may not be checked.
+            </p>
+          )}
+        </>
+      )}
+      {repeat && <p className="mt-2 text-tiny">Already in your list. Add again only if it is a different medicine.</p>}
+      <div className="mt-3 flex flex-wrap gap-3">
+        <button disabled={!label} onClick={() => onAdd([nextLabel(label)])} className="min-h-[56px] rounded-full bg-navy px-6 font-bold text-white disabled:opacity-50">
+          {repeat ? 'Add as a second medicine' : 'Add as one medicine'}
+        </button>
+        {names.length > 1 && (
+          <button onClick={() => onAdd(names)} className="min-h-[56px] rounded-full border-2 border-navy bg-white px-6 font-bold">
+            Add separately (prescription)
+          </button>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export function PhotoInput({ onAdd, age, onAge, medicines }: {
@@ -63,13 +125,13 @@ export function PhotoInput({ onAdd, age, onAge, medicines }: {
       const id = nextId.current++;
       const url = URL.createObjectURL(file);
       urls.current.push(url);
-      setPhotos((list) => [...list, { id, url, note: 'Reading…', details: [], text: '' }]);
+      setPhotos((list) => [...list, { id, url, note: 'Reading…', details: [], text: '', brand: '' }]);
       // one photo at a time, so a phone does not run out of memory
       queue.current = queue.current.then(async () => {
         try {
           const scan = await readPhoto(file);
           scan.details.forEach((d) => scanned.set(d.name, d));
-          update(id, { details: scan.details, text: scan.text, note: scan.details.length ? `${scan.details.length} found` : 'Nothing found' });
+          update(id, { details: scan.details, text: scan.text, brand: scan.brand ?? '', note: scan.details.length ? `${scan.details.length} found` : 'Nothing found' });
           if (scan.age && ageRef.current === null) {
             ageRef.current = scan.age;
             onAge(scan.age);
@@ -161,29 +223,20 @@ export function PhotoInput({ onAdd, age, onAge, medicines }: {
 
       {ageNote && <p role="status" className="mt-2 text-tiny text-secondary">{ageNote}</p>}
       {photos.map((p, i) => {
-        if (!p.details.length || done.includes(p.id)) return null;
+        if (p.note === 'Reading…' || done.includes(p.id)) return null;
         const names = main(p).map((d) => d.name);
-        const label = names.join(' + ');
-        const repeat = nextLabel(label) !== label;
+        const brands = main(p).filter((d) => !d.ingredients.includes(d.name));
         return (
-          <div key={p.id} className="mt-4 rounded-xl bg-card p-4">
-            <p className="font-bold">Photo {i + 1}: {p.details.map((d) => d.name).join(', ')}</p>
-            {repeat && (
-              <p className="mt-2 text-tiny">
-                This is already in your list. Add it again only if it is a different medicine, not the same strip.
-              </p>
-            )}
-            <div className="mt-3 flex flex-wrap gap-3">
-              <button onClick={() => addFrom(p.id, [nextLabel(label)])} className="min-h-[56px] rounded-full bg-navy px-6 font-bold text-white">
-                {repeat ? 'Add as a second medicine' : 'Add as one medicine (strip)'}
-              </button>
-              {names.length > 1 && (
-                <button onClick={() => addFrom(p.id, names)} className="min-h-[56px] rounded-full border-2 border-navy bg-white px-6 font-bold">
-                  Add separately (prescription)
-                </button>
-              )}
-            </div>
-          </div>
+          <PhotoCard
+            key={p.id}
+            number={i + 1}
+            brands={brands}
+            names={names}
+            guess={p.brand}
+            nextLabel={nextLabel}
+            onBrand={(brand) => update(p.id, { brand })}
+            onAdd={(list) => addFrom(p.id, list)}
+          />
         );
       })}
     </div>
