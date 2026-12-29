@@ -1,6 +1,5 @@
 import { useNav, PAGES } from '@/nav';
 import { LogoWordmark } from '@/components/Logo';
-import { TextSizeControl } from '@/components/TextSizeControl';
 import { Volume2, Square } from 'lucide-react';
 
 interface HeaderProps {
@@ -23,7 +22,6 @@ export function Header({ onReadAloud, readingAloud }: HeaderProps) {
             <LogoWordmark compact />
           </button>
           <div className="flex flex-wrap items-center gap-3">
-            <TextSizeControl />
             <button
               onClick={onReadAloud}
               aria-pressed={readingAloud}
@@ -43,7 +41,13 @@ export function Header({ onReadAloud, readingAloud }: HeaderProps) {
             {PAGES.filter((p) => p.nav).map((p) => (
               <li key={p.path}>
                 <button
-                  onClick={() => navigate(p.path)}
+                  onClick={() => {
+                    navigate(p.path);
+                    // "Check medicines" goes straight down to the form
+                    if (p.path === '/') {
+                      setTimeout(() => document.getElementById('age-input')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+                    }
+                  }}
                   aria-current={path === p.path ? 'page' : undefined}
                   className={`min-h-[56px] rounded-full border-2 px-5 text-lg font-bold ${
                     path === p.path

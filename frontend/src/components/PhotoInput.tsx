@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Camera, Images } from 'lucide-react';
 import { extractMedicines, scanned, type ScanDetail } from '@/api';
 
 type Photo = { id: number; url: string; note: string; details: ScanDetail[]; text: string; brand: string };
@@ -86,6 +87,7 @@ function PhotoCard({ number, brands, names, guess, nextLabel, onBrand, onAdd }: 
           )}
         </>
       )}
+      {!known && <p className="mt-2 text-tiny font-bold">Check your strip. Add any missing ingredient with a + sign.</p>}
       {repeat && <p className="mt-2 text-tiny">Already in your list. Add again only if it is a different medicine.</p>}
       <div className="mt-3 flex flex-wrap gap-3">
         <button disabled={!label} onClick={() => onAdd([nextLabel(label)])} className="min-h-[56px] rounded-full bg-navy px-6 font-bold text-white disabled:opacity-50">
@@ -165,7 +167,8 @@ export function PhotoInput({ onAdd, age, onAge, medicines }: {
   };
 
   const picker = (label: string, camera: boolean) => (
-    <label className="flex min-h-[56px] cursor-pointer items-center rounded-full bg-navy px-6 font-bold text-white focus-within:ring-4 focus-within:ring-copper">
+    <label className="flex min-h-[56px] cursor-pointer items-center gap-3 rounded-full bg-navy px-6 font-bold text-white focus-within:ring-4 focus-within:ring-copper">
+      {camera ? <Camera className="h-6 w-6" aria-hidden="true" /> : <Images className="h-6 w-6" aria-hidden="true" />}
       {label}
       <input
         type="file"
