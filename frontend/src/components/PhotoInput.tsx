@@ -69,6 +69,14 @@ function PhotoCard({ number, brands, names, guess, nextLabel, onBrand, onAdd }: 
           {brands.map((b) => (
             <li key={b.name}>Brand: <b>{b.name}</b>. Ingredients in our list: {b.ingredients.join(', ')}</li>
           ))}
+          {names.filter((n) => !brands.some((b) => b.name === n)).map((n) => (
+            <li key={n}>Also read on the pack: <b>{n}</b></li>
+          ))}
+          {names.filter((n) => !brands.some((b) => b.name === n)).map((n) => (
+            <li key={n} className="mt-2 font-bold">
+              Also read on the pack: {n}. Check that the brand name above is complete.
+            </li>
+          ))}
         </ul>
       ) : (
         <>
